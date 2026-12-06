@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Shega Kitchen Hisab</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1f2a24;--mu:#6b7770;--ac:#1d6b4f;--acx:#fff;--bd:#dcdad2;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#151a17;--card:#1e2521;--tx:#e8ece9;--mu:#9aa6a0;--ac:#4fb68d;--acx:#08140e;--bd:#33403a;--bad:#f2867f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 80px}
+header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto}
+h1{font-size:20px;margin:0}.sub{color:var(--mu);font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;padding:12px 4px;border:0;background:none;color:var(--mu);font-size:14px;font-weight:600}nav button.on{color:var(--ac)}
+main{padding:8px 12px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px}
+input:disabled{opacity:.7}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:var(--ac);color:var(--acx);font-size:16px;font-weight:700;margin-top:12px}
+.btn.s{background:none;border:1px solid var(--bd);color:var(--tx);font-weight:500}
+.lo{padding:6px 10px;border:1px solid var(--bd);background:none;border-radius:8px;color:var(--tx);font-size:13px}
+.it{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd)}.it:last-child{border:0}
+.it .n{flex:1}.it .m{color:var(--mu);font-size:13px}
+.x{border:0;background:none;color:var(--bad);font-size:20px;padding:4px 8px}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:600}
+.neg{color:var(--ac)}.pos{color:var(--bad)}.hide{display:none}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px}.chk input{width:auto}
+.small{font-size:12px;color:var(--mu)}.err{color:var(--bad);font-size:14px;margin-top:8px}
+#login{max-width:420px;margin:60px auto;padding:0 14px}
+</style>
+</head>
+<body>
+<div id="login" class="hide">
+  <div class="card"><h1>🍲 Shega Kitchen Hisab</h1><div class="sub">Ibn Al Arabi – Manfuhah</div>
+    <label>Email</label><input id="lEmail" type="email" autocomplete="username">
+    <label>Password</label><input id="lPass" type="password" autocomplete="current-password">
+    <button class="btn" onclick="doLogin()">Login</button><div class="err" id="lErr"></div>
+    <div class="small" style="margin-top:10px">Account admin banata hai. Login nahi hai to admin se kaho.</div></div>
+</div>
+<div id="app" class="hide">
+<header><div><h1>🍲 Shega Kitchen Hisab</h1><div class="sub" id="who"></div></div><button class="lo" onclick="auth.signOut()">Logout</button></header>
+<main>
+<section id="t-daily">
+  <div class="card">
+    <div class="row"><div><label>Tareekh</label><input type="date" id="dDate"></div><div><label>Raqam (SAR)</label><input type="number" id="dAmt" inputmode="decimal" placeholder="0"></div></div>
+    <label>Saman / Item</label><input id="dItem" placeholder="e.g. Chawal, Gosht, Sabzi">
+    <label>Kis ne liya (Paid by)</label><select id="dBy"></select>
+    <button class="btn" onclick="addExp()">+ Kharcha Save Karo</button>
+  </div>
+  <div class="card"><label>Mahina</label><input type="month" id="dMonth" onchange="renderDaily()">
+    <div id="dList"></div><div class="tot"><span>Kul Kharcha</span><span id="dTot">0</span></div></div>
+</section>
+<section id="t-month" class="hide">
+  <div class="card"><label>Mahina</label><input type="month" id="mMonth" onchange="renderMonth()">
+    <div class="row"><div><label>Shega Rent (kul)</label><input type="number" id="bRent" inputmode="decimal" onchange="saveBills()"></div><div><label>Bijli (kul)</label><input type="number" id="bElec" inputmode="decimal" onchange="saveBills()"></div></div>
+    <div class="row"><div><label>Pani (kul)</label><input type="number" id="bWater" inputmode="decimal" onchange="saveBills()"></div><div><label>Wifi (kul)</label><input type="number" id="bWifi" inputmode="decimal" onchange="saveBills()"></div></div>
+    <label>Aakhri tareekh (Due date)</label><input type="date" id="mDue" onchange="mset({due:this.value})">
+    <div class="small" style="margin-top:6px">Bills "Bills" tick wale logon me barabar taqseem hongy. Ye sab sirf admin badal sakta hai.</div></div>
+  <div class="card"><b>Har bande ke din / pichla balance</b><div id="mInputs"></div></div>
+  <div class="card"><div class="small" id="mRate"></div>
+    <div class="scroll"><table id="mTable"></table></div>
+    <div class="small" style="margin-top:6px">Net &gt; 0 = us ne dene hain (laal). Net &lt; 0 = us ke paise wapis banty hain (hara).</div>
+    <button class="btn" onclick="makePdf()">📄 Monthly PDF Nikalo</button></div>
+</section>
+<section id="t-set" class="hide">
+  <div class="card"><b>Members</b><div id="memList"></div>
+    <div id="memAdmin"><label>Naya naam</label><input id="newMem" placeholder="Naam likho"><button class="btn s" onclick="addMem()">+ Member Add</button>
+    <button class="btn s" id="seedBtn" onclick="seed()">Purane 11 naam daalo</button></div></div>
+  <div class="card"><b>Backup</b><div class="small">Data online (Firebase) me mehfooz hai. Ek extra copy file me bhi le sakty ho.</div>
+    <button class="btn s" onclick="backup()">Backup File Download</button></div>
+</section>
+</main>
+<nav><button id="n-daily" class="on" onclick="tab('daily')">✏️ Rozana</button><button id="n-month" onclick="tab('month')">📊 Mahina</button><button id="n-set" onclick="tab('set')">👥 Members</button></nav>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<script>
+/* ====== YAHAN APNI FIREBASE CONFIG PASTE KARO ====== */
+var firebaseConfig={apiKey:"AIzaSyAOs6_f6_iIRGtywuaf9ppp1pWw9AXwXHM",authDomain:"kitchen-expenses.firebaseapp.com",projectId:"kitchen-expenses",storageBucket:"kitchen-expenses.firebasestorage.app",messagingSenderId:"519385991234",appId:"1:519385991234:web:9ad311016088a4861105db"};
+var ADMIN_EMAIL="bashubaloch7@gmail.com"; /* apni admin email likho (wahi jo Firebase Authentication me hai) */
+/* ===================================================== */
+firebase.initializeApp(firebaseConfig);
+var auth=firebase.auth(),db=firebase.firestore();
+var ME=null,ADMIN=false,members=[],exps=[],mdocs={},unsubs=[];
+var DEF=['Tahir','Khan zeb','Saifullah','Mubashir','Osama','Ahmadyar','Paras Khan','Muhammad Awais','Shehriyar','Murad','Azmat Ali'];
+function $(i){return document.getElementById(i)}
+function n2(v){return (Math.round((+v||0)*100)/100).toFixed(2)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function mname(id){var m=members.find(function(x){return x.id===id});return m?m.name:'?'}
+function fail(e){console.error(e);alert('Masla: '+(e.code==='permission-denied'?'Is kaam ki ijazat nahi.':e.message))}
+function doLogin(){$('lErr').textContent='';auth.signInWithEmailAndPassword($('lEmail').value.trim(),$('lPass').value).catch(function(){$('lErr').textContent='Email ya password ghalat hai.'})}
+auth.onAuthStateChanged(function(u){
+ unsubs.forEach(function(f){f()});unsubs=[];
+ if(!u){$('app').classList.add('hide');$('login').classList.remove('hide');return}
+ ME=u;ADMIN=(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();
+ $('login').classList.add('hide');$('app').classList.remove('hide');
+ $('who').textContent=u.email+(ADMIN?' (Admin)':'');
+ $('memAdmin').classList.toggle('hide',!ADMIN);
+ unsubs.push(db.collection('members').onSnapshot(function(s){members=s.docs.map(function(d){return{id:d.id,name:d.data().name,at:d.data().createdAt||0}}).sort(function(a,b){return a.at-b.at});fillBy();refresh()},fail));
+ unsubs.push(db.collection('expenses').onSnapshot(function(s){exps=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail));
+ unsubs.push(db.collection('months').onSnapshot(function(s){mdocs={};s.docs.forEach(function(d){mdocs[d.id]=d.data()});refresh()},fail));
+});
+function refresh(){renderDaily();renderMem();var a=document.activeElement;if(a&&a.tagName==='INPUT'&&$('t-month').contains(a))calcTable();else renderMonth()}
+function tab(t){['daily','month','set'].forEach(function(x){$('t-'+x).classList.toggle('hide',x!==t);$('n-'+x).classList.toggle('on',x===t)});refresh()}
+function fillBy(){var s=$('dBy'),v=s.value;s.innerHTML=members.map(function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'}).join('');if(v)s.value=v}
+/* ---- members ---- */
+function addMem(){var v=$('newMem').value.trim();if(!v)return;db.collection('members').add({name:v,createdAt:Date.now()}).then(function(){$('newMem').value=''}).catch(fail)}
+function seed(){if(members.length&&!confirm('Naam pehle se hain, phir bhi daalen?'))return;DEF.forEach(function(n,i){db.collection('members').add({name:n,createdAt:Date.now()+i}).catch(fail)})}
+function delMem(id){if(exps.some(function(e){return e.by===id})){alert('Is ke kharchay saved hain, delete nahi ho sakta.');return}
+ if(confirm('Member delete karna hai?'))db.collection('members').doc(id).delete().catch(fail)}
+function renderMem(){$('memList').innerHTML=members.map(function(m){return'<div class="it"><div class="n">'+esc(m.name)+'</div>'+(ADMIN?'<button class="x" onclick="delMem(\''+m.id+'\')">×</button>':'')+'</div>'}).join('');$('seedBtn').classList.toggle('hide',members.length>0)}
+/* ---- daily ---- */
+function addExp(){var a=parseFloat($('dAmt').value),it=$('dItem').value.trim(),by=$('dBy').value;
+ if(!a||a<=0){alert('Raqam likho');return}if(!it){alert('Saman ka naam likho');return}if(!by){alert('Pehle members add karo');return}
+ var dt=$('dDate').value||today();
+ db.collection('expenses').add({date:dt,item:it,amt:a,by:by,createdBy:ME.uid,createdAt:Date.now()}).then(function(){$('dAmt').value='';$('dItem').value='';$('dMonth').value=dt.slice(0,7)}).catch(fail)}
+function delExp(id){if(confirm('Ye kharcha delete karna hai?'))db.collection('expenses').doc(id).delete().catch(fail)}
+function monthExp(m){return exps.filter(function(e){return(e.date||'').slice(0,7)===m}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.createdAt||0)-(b.createdAt||0)})}
+function renderDaily(){var m=$('dMonth').value,l=monthExp(m),t=0;
+ $('dList').innerHTML=l.length?l.slice().reverse().map(function(e){t+=e.amt;var can=ADMIN||e.createdBy===ME.uid;return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' • '+esc(mname(e.by))+'</div></div><b>'+n2(e.amt)+'</b>'+(can?'<button class="x" onclick="delExp(\''+e.id+'\')">×</button>':'')+'</div>'}).join(''):'<div class="small" style="padding:10px 0">Is mahine koi kharcha nahi.</div>';
+ $('dTot').textContent=n2(t)+' SAR'}
+/* ---- month ---- */
+function curM(){return $('mMonth').value}
+function md(){return mdocs[curM()]||{}}
+function mset(o){if(!ADMIN)return;db.collection('months').doc(curM()).set(o,{merge:true}).catch(fail)}
+function saveBills(){mset({bills:{rent:$('bRent').value,elec:$('bElec').value,water:$('bWater').value,wifi:$('bWifi').value}})}
+function dayOf(id){var d=(md().days||{})[id];return d===undefined?30:d}
+function shareOf(id){var s=(md().share||{})[id];return s===undefined?true:s}
+function prevOf(id){return +((md().prev||{})[id])||0}
+function paidOf(id){return !!((md().paid||{})[id])}
+function setDay(id,v){var o={};o[id]=v===''?0:parseFloat(v);mset({days:o})}
+function setPrev(id,v){var o={};o[id]=parseFloat(v)||0;mset({prev:o})}
+function setShare(id,c){var o={};o[id]=c;mset({share:o})}
+function setPaid(id,c){var o={};o[id]=c;mset({paid:o})}
+function renderMonth(){var b=md().bills||{},dis=ADMIN?'':' disabled';
+ ['Rent','Elec','Water','Wifi'].forEach(function(k){$('b'+k).value=b[k.toLowerCase()]||'';$('b'+k).disabled=!ADMIN});
+ $('mDue').value=md().due||'';$('mDue').disabled=!ADMIN;
+ $('mInputs').innerHTML=members.map(function(x){return'<div class="it" style="flex-wrap:wrap"><div class="n"><b>'+esc(x.name)+'</b></div><div class="chk"><input type="checkbox"'+dis+(shareOf(x.id)?' checked':'')+' onchange="setShare(\''+x.id+'\',this.checked)">Bills</div><input style="width:70px" type="number" inputmode="decimal"'+dis+' value="'+dayOf(x.id)+'" onchange="setDay(\''+x.id+'\',this.value)"><input style="width:90px" type="number" inputmode="decimal" placeholder="Pichla"'+dis+' value="'+(prevOf(x.id)||'')+'" onchange="setPrev(\''+x.id+'\',this.value)"></div>'}).join('')+'<div class="small" style="margin-top:6px">Har line: Bills tick • Din (mess ke din) • Pichla balance (+ dene hain, − wapis banty hain)</div>';
+ calcTable()}
+function compute(){var m=curM(),b=md().bills||{},ex=monthExp(m);
+ var mess=ex.reduce(function(s,e){return s+e.amt},0),days=members.reduce(function(s,x){return s+(+dayOf(x.id)||0)},0),rate=days>0?mess/days:0;
+ var cnt=members.filter(function(x){return shareOf(x.id)}).length||1;
+ var per={rent:(+b.rent||0)/cnt,elec:(+b.elec||0)/cnt,water:(+b.water||0)/cnt,wifi:(+b.wifi||0)/cnt};
+ var rows=members.map(function(x){var sh=shareOf(x.id),dy=+dayOf(x.id)||0;
+  var r={id:x.id,name:x.name,days:dy,mess:dy*rate,rent:sh?per.rent:0,elec:sh?per.elec:0,water:sh?per.water:0,wifi:sh?per.wifi:0,prev:prevOf(x.id),paid:paidOf(x.id),spent:ex.filter(function(e){return e.by===x.id}).reduce(function(s,e){return s+e.amt},0)};
+  r.total=r.mess+r.rent+r.elec+r.water+r.wifi+r.prev;r.net=r.total-r.spent;return r});
+ return{m:m,mess:mess,days:days,rate:rate,rows:rows,ex:ex,due:md().due||''}}
+function late(c){return c.due&&today()>c.due}
+function statusOf(r,c){if(r.net<=0.005)return'Receives';if(r.paid)return'Paid';return late(c)?'UNPAID - LATE':'Unpaid'}
+function calcTable(){var c=compute();
+ $('mRate').textContent='Kul mess kharcha: '+n2(c.mess)+' • Kul din: '+c.days+' • Rate per din: '+n2(c.rate)+' SAR'+(c.due?' • Due: '+c.due:'');
+ var h='<tr><th>Naam</th><th>Din</th><th>Mess</th><th>Rent</th><th>Bijli</th><th>Pani</th><th>Wifi</th><th>Pichla</th><th>Total</th><th>Saman</th><th>Net</th><th>Paid</th></tr>';
+ var T={mess:0,rent:0,elec:0,water:0,wifi:0,prev:0,total:0,spent:0,net:0,days:0};
+ c.rows.forEach(function(r){for(var k in T)T[k]+=r[k];
+  var p=r.net<=0.005?'–':'<label class="chk"><input type="checkbox"'+(ADMIN?'':' disabled')+(r.paid?' checked':'')+' onchange="setPaid(\''+r.id+'\',this.checked)">'+(r.paid?'Paid':late(c)?'<span class="pos">Late</span>':'Baqi')+'</label>';
+  h+='<tr><td>'+esc(r.name)+'</td><td>'+r.days+'</td><td>'+n2(r.mess)+'</td><td>'+n2(r.rent)+'</td><td>'+n2(r.elec)+'</td><td>'+n2(r.water)+'</td><td>'+n2(r.wifi)+'</td><td>'+n2(r.prev)+'</td><td>'+n2(r.total)+'</td><td>'+n2(r.spent)+'</td><td class="'+(r.net>0?'pos':'neg')+'"><b>'+n2(r.net)+'</b></td><td>'+p+'</td></tr>'});
+ h+='<tr><th>Total</th><th>'+T.days+'</th><th>'+n2(T.mess)+'</th><th>'+n2(T.rent)+'</th><th>'+n2(T.elec)+'</th><th>'+n2(T.water)+'</th><th>'+n2(T.wifi)+'</th><th>'+n2(T.prev)+'</th><th>'+n2(T.total)+'</th><th>'+n2(T.spent)+'</th><th>'+n2(T.net)+'</th><th></th></tr>';
+ $('mTable').innerHTML=h}
+function monthTitle(m){var a=m.split('-');return['January','February','March','April','May','June','July','August','September','October','November','December'][+a[1]-1]+' '+a[0]}
+function makePdf(){var c=compute(),J=window.jspdf.jsPDF,doc=new J({orientation:'landscape',unit:'mm',format:'a4'});
+ doc.setFontSize(15);doc.text('Ibn Al Arabi - Manfuhah - Shega Expenses',14,14);
+ doc.setFontSize(10);doc.text('Month: '+monthTitle(c.m)+'    Mess total: '+n2(c.mess)+' SAR    Total days: '+c.days+'    Rate/day: '+n2(c.rate)+' SAR'+(c.due?'    Due date: '+c.due:''),14,21);
+ var T={days:0,mess:0,rent:0,elec:0,water:0,wifi:0,prev:0,total:0,spent:0,net:0};
+ var body=c.rows.map(function(r,i){for(var k in T)T[k]+=r[k];return[i+1,r.name,r.days,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),statusOf(r,c)]});
+ body.push(['','Total',T.days,n2(T.mess),n2(T.rent),n2(T.elec),n2(T.water),n2(T.wifi),n2(T.prev),n2(T.total),n2(T.spent),n2(T.net),'']);
+ doc.autoTable({startY:26,head:[['#','Name','Days','Mess','Rent','Electricity','Water','Wifi','Prev. Balance','Total','Bought','Net to Pay','Status']],body:body,styles:{fontSize:8.5,halign:'right'},columnStyles:{1:{halign:'left'},12:{halign:'left'}},headStyles:{fillColor:[29,107,79]},didParseCell:function(d){if(d.row.index===body.length-1)d.cell.styles.fontStyle='bold'}});
+ doc.setFontSize(9);doc.text('Net > 0: amount to be paid by member.  Net < 0: amount to be received by member.',14,doc.lastAutoTable.finalY+6);
+ doc.addPage();doc.setFontSize(13);doc.text('Daily purchase details - '+monthTitle(c.m),14,14);
+ var eb=c.ex.map(function(e,i){return[i+1,e.date,e.item,mname(e.by),n2(e.amt)]});eb.push(['','','','Total',n2(c.mess)]);
+ doc.autoTable({startY:19,head:[['#','Date','Item','Bought by','Amount (SAR)']],body:eb,styles:{fontSize:9},columnStyles:{4:{halign:'right'}},headStyles:{fillColor:[29,107,79]},didParseCell:function(d){if(d.row.index===eb.length-1)d.cell.styles.fontStyle='bold'}});
+ doc.save('Shega_Expense_'+c.m+'.pdf')}
+function backup(){var blob=new Blob([JSON.stringify({members:members,expenses:exps,months:mdocs},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shega_backup_'+today()+'.json';a.click()}
+$('dDate').value=today();$('dMonth').value=today().slice(0,7);$('mMonth').value=today().slice(0,7);
+</script>
+</body>
+</html>
