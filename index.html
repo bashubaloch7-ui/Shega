@@ -7,68 +7,94 @@
 <meta name="theme-color" content="#145a40">
 <title>Mess Ledger</title>
 <style>
-:root{--bg:#f3f5f2;--card:#fff;--tx:#17231d;--mu:#66756d;--ac:#1d6b4f;--acx:#fff;--bd:#e0e6e2;--bad:#c0392b;--ok:#1d8a5c;--warn:#b7791f;--sh:0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.04)}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#19211d;--tx:#e8eeea;--mu:#93a39a;--ac:#3fb487;--acx:#06130d;--bd:#2b3731;--bad:#f2867f;--ok:#59c79b;--warn:#e0b04f;--sh:none}}
+:root{--bg:#f3f5f2;--card:#fff;--tx:#17231d;--mu:#66756d;--ac:#1d6b4f;--acx:#fff;--bd:#e0e6e2;--bad:#c0392b;--ok:#1d8a5c;--warn:#b7791f;--sh:0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.04);--side:#10281f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#19211d;--tx:#e8eeea;--mu:#93a39a;--ac:#3fb487;--acx:#06130d;--bd:#2b3731;--bad:#f2867f;--ok:#59c79b;--warn:#e0b04f;--sh:none;--side:#0a1511}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
 .hide{display:none!important}
-.top{background:linear-gradient(135deg,#145a40,#2a8d68);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.top h1{font-size:18px;margin:0;font-weight:700}.top .s{font-size:12px;opacity:.85}
-.chip{display:flex;align-items:center;gap:8px;font-size:12px;text-align:right}.chip b{display:block;font-size:13px}
-.lo{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600}
-main{max-width:760px;margin:0 auto;padding:12px}
+a{color:var(--ac)}
+/* layout */
+.top{position:sticky;top:0;z-index:15;background:linear-gradient(135deg,#145a40,#2a8d68);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;align-items:center;gap:10px}
+.top h1{font-size:17px;margin:0;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .s{font-size:11px;opacity:.85;font-weight:400}
+.burger{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:9px;width:40px;height:38px;font-size:20px}
+.chip{font-size:12px;text-align:right;line-height:1.2}.chip b{display:block;font-size:13px}
+.main{max-width:820px;margin:0 auto;padding:12px 12px 40px}
+.side{position:fixed;top:0;bottom:0;left:0;width:268px;background:var(--side);color:#dfeee6;z-index:30;transform:translateX(-100%);transition:transform .22s;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 14px) 10px 20px;display:flex;flex-direction:column}
+.side.open{transform:none}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}
+.sbrand{padding:6px 10px 14px;font-weight:800;font-size:16px}.sbrand small{display:block;font-weight:400;opacity:.7;font-size:11px}
+.sitem{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#cfe3d8;padding:11px 12px;border-radius:10px;font-size:14.5px;font-weight:600;text-align:left;position:relative}
+.sitem i{font-style:normal;width:22px;text-align:center;font-size:17px}
+.sitem.on{background:rgba(63,180,135,.2);color:#fff}
+.sitem .dot{margin-left:auto;background:var(--bad);color:#fff;border-radius:99px;font-size:10px;padding:1px 7px;font-weight:700}
+.ssep{font-size:10px;letter-spacing:.8px;text-transform:uppercase;opacity:.5;padding:14px 12px 4px}
+.sfoot{margin-top:auto;padding:16px 10px 0;font-size:11px;opacity:.75;line-height:1.5}.sfoot a{color:#8fe0bd}
+@media(min-width:900px){.side{transform:none}#scrim{display:none!important}.burger{display:none}.top,.main{margin-left:268px}.main{max-width:860px}}
+/* components */
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:var(--sh)}
 .card h2{font-size:15px;margin:0 0 10px;font-weight:700}
 label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
-input,select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;min-width:0;max-width:100%}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;min-width:0;max-width:100%;font-family:inherit}
 input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;min-height:48px}
 input:disabled,select:disabled{opacity:.6}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;background:var(--ac);color:var(--acx);font-size:16px;font-weight:700;margin-top:14px}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:var(--ac);color:var(--acx);font-size:16px;font-weight:700;margin-top:14px;text-align:center;display:block;text-decoration:none}
 .btn.s{background:transparent;border:1px solid var(--bd);color:var(--tx);font-weight:600}
-.btn.sm{width:auto;padding:8px 12px;font-size:13px;margin:0}
+.btn.sm{width:auto;display:inline-block;padding:8px 12px;font-size:13px;margin:0}
 .btn.red{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.btn.wa{background:#25a244;color:#fff}
 .mstep{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px;margin-bottom:12px;box-shadow:var(--sh)}
 .mstep button{width:42px;height:38px;border:0;background:var(--bg);border-radius:9px;font-size:18px;color:var(--tx)}.mstep span{font-weight:700}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(min-width:600px){.stats.s3{grid-template-columns:repeat(3,1fr)}}
 .stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;box-shadow:var(--sh)}
 .stat .k{font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
 .stat .v{font-size:20px;font-weight:800;margin-top:2px}.stat .v small{font-size:12px;font-weight:600;color:var(--mu)}
 .it{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd)}.it:last-child{border:0}
-.it .n{flex:1;min-width:0}.it .n div:first-child{font-weight:600}
+.it .n{flex:1;min-width:0}.it .n>div:first-child{font-weight:600}
 .m{color:var(--mu);font-size:12px}.amt{font-weight:800}
-.ed{border:0;background:var(--bg);border-radius:8px;padding:7px 9px;color:var(--mu);font-size:14px}
+.ed{border:0;background:var(--bg);border-radius:8px;padding:7px 9px;color:var(--mu);font-size:13px;font-weight:600}
 .tot{display:flex;justify-content:space-between;font-weight:800;padding-top:12px;font-size:16px}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:640px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:760px}
 th,td{padding:8px 7px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--mu);font-weight:700;background:var(--bg);font-size:11px;text-transform:uppercase}
 tr.me td{background:rgba(42,141,104,.12);font-weight:700}
 .pos{color:var(--bad)}.neg{color:var(--ok)}
-.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}
-.b-ok{background:rgba(29,138,92,.15);color:var(--ok)}.b-bad{background:rgba(192,57,43,.15);color:var(--bad)}.b-w{background:rgba(183,121,31,.15);color:var(--warn)}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-ok{background:rgba(29,138,92,.15);color:var(--ok)}.b-bad{background:rgba(192,57,43,.15);color:var(--bad)}.b-w{background:rgba(183,121,31,.15);color:var(--warn)}.b-n{background:var(--bg);color:var(--mu)}
 .chk{display:flex;align-items:center;gap:6px;font-size:13px}.chk input{width:auto}
 .small{font-size:12px;color:var(--mu)}
 .note{background:rgba(183,121,31,.12);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
 .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:18px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;padding:9px 2px 10px;border:0;background:none;color:var(--mu);font-size:11px;font-weight:600;position:relative}
-nav button i{display:block;font-style:normal;font-size:20px;line-height:1.2}nav button.on{color:var(--ac)}
-nav .dot{position:absolute;top:4px;right:calc(50% - 22px);background:var(--bad);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px;font-weight:700}
 .page{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 32px) 16px 24px}
 .brand{text-align:center;margin-bottom:18px}.brand .lg{font-size:44px}.brand h1{margin:4px 0 2px;font-size:22px}
 .seg{display:flex;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:6px}
 .seg button{flex:1;border:0;background:none;padding:9px;border-radius:8px;font-weight:700;color:var(--mu);font-size:14px}
 .seg button.on{background:var(--card);color:var(--ac);box-shadow:var(--sh)}
 .link{background:none;border:0;color:var(--ac);font-size:13px;font-weight:600;padding:8px 0}
-.pw{text-align:center;color:var(--mu);font-size:12px;margin:18px 0 4px;letter-spacing:.3px}.pw b{color:var(--ac)}
+.pw{text-align:center;color:var(--mu);font-size:12px;margin:22px 0 6px;line-height:1.7}.pw b{color:var(--ac)}
 .code{font-size:26px;font-weight:800;letter-spacing:5px;text-align:center;padding:10px;background:var(--bg);border-radius:10px;margin:6px 0}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-#modal .sheet{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#17231d;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
-#toast.on{opacity:1}
 .sec-t{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin:16px 4px 8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.modal .sheet{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:90vh;overflow-y:auto}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#17231d;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+/* charts */
+.bars{display:flex;align-items:stretch;gap:8px;height:160px;margin-top:6px}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.bwrap{flex:1;width:100%;display:flex;align-items:flex-end;min-height:0}
+.bar{width:100%;background:var(--ac);opacity:.5;border-radius:6px 6px 0 0}.bar.cur{opacity:1}
+.bval{font-size:10px;color:var(--mu);font-weight:700}.blab{font-size:11px;color:var(--mu);margin-top:3px}
+.hb{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.hb .l{width:96px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t{flex:1;height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.hb .f{height:100%;background:var(--ac);border-radius:99px}
+.hb .v{width:78px;text-align:right;font-weight:700;flex:none}
+.prog{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:8px 0 4px}.prog>div{height:100%;background:var(--ok)}
+.trend{font-size:13px;font-weight:700;margin:4px 0 2px}
 </style>
 </head>
 <body>
@@ -84,7 +110,7 @@ nav .dot{position:absolute;top:4px;right:calc(50% - 22px);background:var(--bad);
     <div class="err" id="aErr"></div>
     <button class="link" id="aForgot" onclick="forgot()">Forgot password?</button>
   </div>
-  <div class="pw">Powered by <b>Mubashir Habib</b></div>
+  <div class="pw foot"></div>
 </div>
 
 <div id="onboard" class="page hide">
@@ -92,95 +118,192 @@ nav .dot{position:absolute;top:4px;right:calc(50% - 22px);background:var(--bad);
   <div class="card"><h2>Create a new group</h2><div class="small">For your own flat / room. You become the group admin.</div>
     <label>Group name</label><input id="gName" placeholder="e.g. Shega Flat 1">
     <button class="btn" onclick="createGroup()">Create Group</button></div>
-  <div class="card"><h2>Join an existing group</h2><div class="small">Ask your group admin for the 6-character join code.</div>
+  <div class="card"><h2>Join an existing group</h2><div class="small">Ask your group admin for the join code.</div>
     <label>Join code</label><input id="gCode" placeholder="e.g. K7M2QX" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:3px">
     <button class="btn s" onclick="joinGroup()">Request to Join</button></div>
   <div class="err" id="obErr"></div>
   <button class="btn s" onclick="auth.signOut()">Sign Out</button>
-  <div class="pw">Powered by <b>Mubashir Habib</b></div>
+  <div class="pw foot"></div>
 </div>
 
 <div id="pending" class="page hide">
   <div class="brand"><div class="lg">⏳</div><h1 id="pTitle">Awaiting approval</h1></div>
-  <div class="card"><div id="pText" style="font-size:14px"></div>
-    <button class="btn s" onclick="auth.signOut()">Sign Out</button></div>
-  <div class="pw">Powered by <b>Mubashir Habib</b></div>
+  <div class="card"><div id="pText" style="font-size:14px"></div><button class="btn s" onclick="auth.signOut()">Sign Out</button></div>
+  <div class="pw foot"></div>
 </div>
 
 <div id="app" class="hide">
-<div class="top"><div><h1 id="gTitle">Mess Ledger</h1><div class="s">Shared expense ledger · SAR</div></div>
-  <div class="chip"><div><b id="chipName"></b><span id="chipRole"></span></div><button class="lo" onclick="auth.signOut()">Sign Out</button></div></div>
-<main>
+<aside class="side" id="side">
+  <div class="sbrand"><span id="sGroup">Mess Ledger</span><small>Shared expense ledger · SAR</small></div>
+  <button class="sitem on" data-t="summary" onclick="tab('summary')"><i>🏠</i>Summary</button>
+  <button class="sitem" data-t="add" onclick="tab('add')"><i>➕</i>Add Expense</button>
+  <button class="sitem" data-t="statement" onclick="tab('statement')"><i>📊</i>Statement</button>
+  <button class="sitem" data-t="bills" onclick="tab('bills')"><i>🧾</i>Shared Bills</button>
+  <button class="sitem" data-t="dues" onclick="tab('dues')"><i>💰</i>Dues &amp; Payments</button>
+  <button class="sitem" data-t="records" onclick="tab('records')"><i>🗂️</i>Records</button>
+  <button class="sitem" data-t="reports" onclick="tab('reports')"><i>📄</i>Reports</button>
+  <button class="sitem" data-t="members" onclick="tab('members')"><i>👥</i>Members</button>
+  <div class="ssep adm">Admin</div>
+  <button class="sitem adm" data-t="requests" onclick="tab('requests')"><i>📥</i>Requests<span class="dot hide" id="pendDot">0</span></button>
+  <button class="sitem adm" data-t="log" onclick="tab('log')"><i>📜</i>Activity Log</button>
+  <button class="sitem adm" data-t="settings" onclick="tab('settings')"><i>⚙️</i>Settings</button>
+  <button class="sitem adm" data-t="backup" onclick="tab('backup')"><i>💾</i>Backup</button>
+  <div class="ssep">More</div>
+  <button class="sitem" data-t="help" onclick="tab('help')"><i>❓</i>Help &amp; About</button>
+  <button class="sitem" onclick="auth.signOut()"><i>🚪</i>Sign Out</button>
+  <div class="sfoot">Powered by <b>Mubashir Habib</b><br><a href="https://wa.me/966554317612" target="_blank" rel="noopener">WhatsApp +966 55 431 7612</a></div>
+</aside>
+<div id="scrim" class="hide" onclick="toggleSide(false)"></div>
 
-<section id="t-daily">
+<div class="top"><button class="burger" onclick="toggleSide()" aria-label="Menu">☰</button>
+  <h1><span id="gTitle">Mess Ledger</span><div class="s" id="pgTitle"></div></h1>
+  <div class="chip"><b id="chipName"></b><span id="chipRole"></span></div></div>
+
+<main class="main">
+
+<section id="t-summary">
   <div class="mstep"><button onclick="shiftM(-1)">‹</button><span class="mlabel"></span><button onclick="shiftM(1)">›</button></div>
-  <div class="stats" id="dStats"></div>
+  <div class="stats s3" id="sumStats"></div>
+  <div class="card"><h2>📈 Spending trend (6 months)</h2><div class="trend" id="trendTxt"></div><div id="trendChart"></div></div>
+  <div class="card"><h2>🥘 Spending by category</h2><div id="catChart"></div></div>
+  <div class="card"><h2>👤 Paid by member</h2><div id="memChart"></div></div>
+  <div class="card"><h2>Latest expenses</h2><div id="recent"></div></div>
+</section>
+
+<section id="t-add" class="hide">
+  <div class="mstep"><button onclick="shiftM(-1)">‹</button><span class="mlabel"></span><button onclick="shiftM(1)">›</button></div>
   <div class="card"><h2>Add Expense</h2>
     <div id="noLink" class="note hide">Your account is not linked to a member yet. Please contact your group admin.</div>
     <div id="lockedNote" class="note hide">This month is closed. Only the admin can reopen it.</div>
     <div class="row"><div><label>Date</label><input type="date" id="dDate"></div><div><label>Amount (SAR)</label><input type="number" id="dAmt" inputmode="decimal" placeholder="0.00"></div></div>
-    <label>Item</label><input id="dItem" placeholder="e.g. Rice, Meat, Vegetables">
-    <label>Paid by</label><select id="dBy"></select>
+    <label>Item</label><input id="dItem" placeholder="e.g. Rice, Chicken, Vegetables">
+    <div class="row"><div><label>Category</label><select id="dCat"></select></div><div><label>Paid by</label><select id="dBy"></select></div></div>
     <button class="btn" onclick="addExp()">Save Expense</button>
     <div class="small" id="lockNote" style="margin-top:8px"></div>
   </div>
   <div class="card"><h2>Expenses this month</h2><div id="dList"></div><div class="tot"><span>Total</span><span id="dTot">0.00 SAR</span></div></div>
 </section>
 
-<section id="t-month" class="hide">
+<section id="t-statement" class="hide">
   <div class="mstep"><button onclick="shiftM(-1)">‹</button><span class="mlabel"></span><button onclick="shiftM(1)">›</button></div>
   <div id="myCard"></div>
   <div class="card"><h2>Monthly Bills (SAR)</h2>
     <div class="row"><div><label>Rent</label><input type="number" id="bRent" inputmode="decimal" onchange="saveBills()"></div><div><label>Electricity</label><input type="number" id="bElec" inputmode="decimal" onchange="saveBills()"></div></div>
     <div class="row"><div><label>Water</label><input type="number" id="bWater" inputmode="decimal" onchange="saveBills()"></div><div><label>Wi-Fi</label><input type="number" id="bWifi" inputmode="decimal" onchange="saveBills()"></div></div>
     <label>Payment due date</label><input type="date" id="mDue" onchange="mset({due:this.value})">
-    <div class="small" style="margin-top:6px">Bills are split equally among members marked “Bills”.</div></div>
-  <div class="card hide" id="daysCard"><h2>Days &amp; Previous Balance</h2><div id="mInputs"></div></div>
+    <div class="small" style="margin-top:6px">These bills are split equally among members marked “Bills”. Other shared bills (gas, cleaning…) go in the Shared Bills section.</div></div>
+  <div class="card hide" id="daysCard"><h2>Days &amp; Previous Balance</h2>
+    <div class="small" style="margin-bottom:6px">New members start with 0 days. Set each member's days in mess for this month.</div>
+    <div class="row"><button class="btn s sm" onclick="allDays(30)">Set all to 30 days</button><button class="btn s sm" onclick="copyDays()">Copy last month's days</button></div>
+    <div id="mInputs"></div></div>
   <div class="card"><h2>Monthly Statement</h2><div class="small" id="mRate"></div>
     <div class="scroll"><table id="mTable"></table></div>
-    <div class="small" style="margin-top:8px">Net &gt; 0: amount payable by the member. Net &lt; 0: amount receivable.</div>
+    <div class="small" style="margin-top:8px">Net &gt; 0: payable by the member. Net &lt; 0: receivable.</div>
     <button class="btn" onclick="monthPdf(cur)">Download Statement (PDF)</button>
     <button class="btn s hide" id="lockBtn" onclick="toggleLock()"></button></div>
 </section>
 
-<section id="t-rec" class="hide">
+<section id="t-bills" class="hide">
+  <div class="mstep"><button onclick="shiftM(-1)">‹</button><span class="mlabel"></span><button onclick="shiftM(1)">›</button></div>
+  <div class="card"><h2>Shared bills &amp; personal charges</h2><div class="small" style="margin-bottom:6px">Shared bills (e.g. gas, cleaning, Wi-Fi top-up) are divided equally among the selected members. Personal charges go only to one member.</div><div id="billList"></div></div>
+  <div class="card hide" id="billForm"><h2>Add a bill / charge</h2>
+    <label>Name</label><input id="blName" placeholder="e.g. Gas cylinder, Cleaning, Recharge">
+    <div class="row"><div><label>Amount (SAR)</label><input id="blAmt" type="number" inputmode="decimal"></div><div><label>Type</label><select id="blType" onchange="billTypeUI()"><option value="all">Shared – all members</option><option value="sel">Shared – selected</option><option value="personal">Personal – one member</option></select></div></div>
+    <div id="blSel" class="hide"></div>
+    <button class="btn" onclick="addBill()">Add to this month</button></div>
+</section>
+
+<section id="t-dues" class="hide">
+  <div class="mstep"><button onclick="shiftM(-1)">‹</button><span class="mlabel"></span><button onclick="shiftM(1)">›</button></div>
+  <div class="stats s3" id="dueStats"></div>
+  <div id="dueList"></div>
+</section>
+
+<section id="t-records" class="hide">
   <div class="sec-t">Last 6 months</div>
   <div id="recList"></div>
-  <button class="btn" onclick="sixPdf()">Download 6-Month Report (PDF)</button>
-  <div class="small" style="margin:10px 4px">All records are stored securely online and are never deleted. This list shows the latest 6 months; use ‹ › in the Statement tab to open older months.</div>
+  <div class="small" style="margin:10px 4px">All records stay stored online and are never deleted. Use ‹ › in any month screen to open older months.</div>
 </section>
 
-<section id="t-admin" class="hide">
-  <div class="sec-t">Group join code</div>
-  <div class="card"><div class="small">Share this code with your roommates so they can join your group.</div><div class="code" id="jcode"></div>
-    <div class="row"><button class="btn s sm" onclick="copyCode()">Copy</button><button class="btn sm" onclick="shareCode()">Share on WhatsApp</button></div></div>
+<section id="t-reports" class="hide">
+  <div class="mstep"><button onclick="shiftM(-1)">‹</button><span class="mlabel"></span><button onclick="shiftM(1)">›</button></div>
+  <div class="card"><h2>Download reports</h2>
+    <button class="btn" onclick="monthPdf(cur)">Monthly Statement (PDF)</button>
+    <button class="btn s" onclick="sixPdf()">6-Month Report (PDF)</button>
+    <button class="btn s" onclick="stmtCsv()">Statement (Excel / CSV)</button>
+    <button class="btn s" onclick="expCsv()">Expenses list (Excel / CSV)</button>
+    <div class="small" style="margin-top:10px">The PDF contains the full statement, purchase list and a separate receipt for every member.</div></div>
+</section>
+
+<section id="t-members" class="hide">
+  <div class="card"><h2>Members</h2><div id="memList"></div></div>
+  <div class="card hide" id="memAdd"><h2>Add member</h2><label>Name</label><input id="newMem" placeholder="Member name"><button class="btn s" onclick="addMem()">+ Add Member</button>
+    <div class="small" style="margin-top:8px">New members start with 0 days until you set their days in the Statement section.</div></div>
+</section>
+
+<section id="t-requests" class="hide">
   <div class="sec-t">Join requests</div><div class="card" id="pendBox"></div>
   <div class="sec-t">Accounts</div><div class="card" id="userBox"></div>
-  <div class="sec-t">Members</div>
-  <div class="card"><div id="memList"></div>
-    <label>Add member</label><input id="newMem" placeholder="Member name"><button class="btn s" onclick="addMem()">+ Add Member</button></div>
-  <div class="sec-t">Deleted entries (recoverable)</div><div class="card" id="delBox"></div>
-  <div class="sec-t">Data &amp; backup</div>
-  <div class="card"><div class="small">Your data is stored online (Firebase). Entries are never permanently erased: “delete” only hides them. You can also download a full backup file.</div>
-    <button class="btn s" onclick="backup()">Download Full Backup</button>
+</section>
+
+<section id="t-log" class="hide">
+  <div class="card"><h2>Activity log</h2><div class="small" style="margin-bottom:8px">Latest 100 actions. Entries cannot be edited or erased.</div><div id="logList"></div>
+    <button class="btn s" onclick="loadLog()">Refresh</button></div>
+</section>
+
+<section id="t-settings" class="hide">
+  <div class="card"><h2>Group</h2><label>Group name</label><input id="sName"><button class="btn s" onclick="saveGroupName()">Save name</button></div>
+  <div class="card"><h2>Join code</h2><div class="small">Share this code with roommates. You can set your own code (4–12 letters/numbers).</div>
+    <div class="code" id="jcode"></div>
+    <label>New code</label><input id="sCode" placeholder="e.g. SHEGA2026" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:2px">
+    <button class="btn s" onclick="saveCode()">Change join code</button>
+    <div class="row" style="margin-top:12px"><button class="btn s sm" onclick="copyCode()">Copy</button><button class="btn wa sm" onclick="shareCode()">Share on WhatsApp</button></div></div>
+  <div class="card"><h2>Expense categories</h2><div class="small">Comma separated.</div><input id="sCats"><button class="btn s" onclick="saveCats()">Save categories</button></div>
+  <div class="card"><h2>Deleted entries (recoverable)</h2><div id="delBox"></div></div>
+</section>
+
+<section id="t-backup" class="hide">
+  <div class="card"><h2>Data &amp; backup</h2><div class="small">Your data is stored online (Firebase). Entries are never permanently erased: “delete” only hides them. You can also download a full backup file.</div>
+    <button class="btn" onclick="backup()">Download Full Backup</button>
     <button class="btn s hide" id="impBtn" onclick="importLegacy()">Import data from old version</button></div>
 </section>
-<div class="pw">Powered by <b>Mubashir Habib</b></div>
+
+<section id="t-help" class="hide">
+  <div class="card"><h2>About Mess Ledger</h2><div class="small" style="font-size:13px;line-height:1.6">Mess Ledger helps roommates record daily kitchen purchases, split monthly bills fairly and keep a clean record of who owes what. All amounts are in Saudi Riyal (SAR).</div></div>
+  <div class="card"><h2>How it works</h2><div class="small" style="font-size:13px;line-height:1.7">
+   • <b>Mess share</b> = total kitchen expenses ÷ total days × member's days.<br>
+   • <b>Bills</b> (rent, electricity, water, Wi-Fi) are split equally among members marked “Bills”.<br>
+   • <b>Net</b> = mess + bills + other charges + previous balance − what the member bought.<br>
+   • Net above zero means the member pays; below zero means the member gets money back.<br>
+   • Members can add their own expenses and view all reports. Only the admin can edit, delete or record payments.</div></div>
+  <div class="card"><h2>Contact the developer</h2><div class="small">Questions, new features or problems?</div>
+    <a class="btn wa" href="https://wa.me/966554317612" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+</section>
+
+<div class="pw">Powered by <b>Mubashir Habib</b><br><a href="https://wa.me/966554317612" target="_blank" rel="noopener">WhatsApp: +966 55 431 7612</a></div>
 </main>
-<nav>
-  <button id="n-daily" class="on" onclick="tab('daily')"><i>✏️</i>Expenses</button>
-  <button id="n-month" onclick="tab('month')"><i>📊</i>Statement</button>
-  <button id="n-rec" onclick="tab('rec')"><i>🗂️</i>Records</button>
-  <button id="n-admin" class="hide" onclick="tab('admin')"><i>🛠️</i>Admin<span class="dot hide" id="pendDot">0</span></button>
-</nav>
 </div>
 
-<div id="modal" class="hide" onclick="if(event.target===this)closeModal()"><div class="sheet">
+<!-- modals -->
+<div id="modal" class="modal hide" onclick="if(event.target===this)closeModal()"><div class="sheet">
   <h2 style="margin:0 0 4px">Edit expense</h2>
   <div class="row"><div><label>Date</label><input type="date" id="eDate"></div><div><label>Amount (SAR)</label><input type="number" id="eAmt" inputmode="decimal"></div></div>
-  <label>Item</label><input id="eItem"><label>Paid by</label><select id="eBy"></select>
+  <label>Item</label><input id="eItem"><div class="row"><div><label>Category</label><select id="eCat"></select></div><div><label>Paid by</label><select id="eBy"></select></div></div>
   <button class="btn" onclick="saveEdit()">Save Changes</button>
   <div class="row"><button class="btn s red" onclick="delEdit()">Delete</button><button class="btn s" onclick="closeModal()">Cancel</button></div>
+</div></div>
+<div id="payModal" class="modal hide" onclick="if(event.target===this)closePay()"><div class="sheet">
+  <h2 style="margin:0 0 4px" id="payTitle">Record payment</h2><div class="small" id="payInfo"></div>
+  <div class="row"><div><label>Amount (SAR)</label><input type="number" id="pAmt" inputmode="decimal"></div><div><label>Date</label><input type="date" id="pDate"></div></div>
+  <label>Note (optional)</label><input id="pNote" placeholder="e.g. cash, bank transfer">
+  <button class="btn" onclick="savePay()">Save Payment</button><button class="btn s" onclick="closePay()">Cancel</button>
+</div></div>
+<div id="mergeModal" class="modal hide" onclick="if(event.target===this)closeMerge()"><div class="sheet">
+  <h2 style="margin:0 0 4px">Remove member</h2><div class="small" id="mgInfo"></div>
+  <label>Move all this member's expenses, days and payments to</label><select id="mgTo"></select>
+  <button class="btn" onclick="doMerge(true)">Merge &amp; Remove</button>
+  <button class="btn s red" onclick="doMerge(false)">Just hide (keep history as is)</button>
+  <button class="btn s" onclick="closeMerge()">Cancel</button>
 </div></div>
 <div id="toast"></div>
 
@@ -192,25 +315,35 @@ nav .dot{position:absolute;top:4px;right:calc(50% - 22px);background:var(--bad);
 <script>
 var firebaseConfig={apiKey:"AIzaSyAOs6_f6_iIRGtywuaf9ppp1pWw9AXwXHM",authDomain:"kitchen-expenses.firebaseapp.com",projectId:"kitchen-expenses",storageBucket:"kitchen-expenses.firebasestorage.app",messagingSenderId:"519385991234",appId:"1:519385991234:web:9ad311016088a4861105db"};
 var LEGACY_ADMIN="bashubaloch7@gmail.com";
-var CREDIT="Powered by Mubashir Habib";
+var WA="966554317612",WA_TXT="+966 55 431 7612";
+var CREDIT="Powered by Mubashir Habib  |  WhatsApp "+WA_TXT;
+var DEFCATS=['Meat','Vegetables','Groceries','Oil & Spices','Gas','Other'];
 firebase.initializeApp(firebaseConfig);
-var auth=firebase.auth(),db=firebase.firestore();
-var ME=null,UD=null,GID=null,G={},ADMIN=false,members=[],exps=[],mdocs={},users=[],unsubs=[],userUnsub=null,started=false,mode='login',editId=null,curTab='daily';
+var auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue;
+var ME=null,UD=null,GID=null,G={},ADMIN=false,members=[],exps=[],mdocs={},bills=[],pays=[],users=[],unsubs=[],winUnsubs=[],userUnsub=null,started=false,mode='login',editId=null,curTab='summary',payFor=null,mergeFor=null;
 var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var TITLES={summary:'Summary',add:'Add Expense',statement:'Statement',bills:'Shared Bills',dues:'Dues & Payments',records:'Records',reports:'Reports',members:'Members',requests:'Join Requests',log:'Activity Log',settings:'Settings',backup:'Backup',help:'Help & About'};
+var ADMIN_TABS={requests:1,log:1,settings:1,backup:1};
 function $(i){return document.getElementById(i)}
 function n2(v){return (Math.round((+v||0)*100)/100).toFixed(2)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-var cur=today().slice(0,7);
+var cur=today().slice(0,7),winStart=null;
 function mtitle(m){var a=m.split('-');return MN[+a[1]-1]+' '+a[0]}
 function mshift(m,d){var a=m.split('-'),x=new Date(+a[0],+a[1]-1+d,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')}
 function last6(){var o=[];for(var i=0;i<6;i++)o.push(mshift(today().slice(0,7),-i));return o}
-function mname(id){var m=members.find(function(x){return x.id===id});return m?m.name:'—'}
-function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2400)}
+function memById(id){return members.find(function(x){return x.id===id})}
+function mname(id){var m=memById(id);return m?m.name:'—'}
+function cats(){return G.categories&&G.categories.length?G.categories:DEFCATS}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2600)}
 function fail(e){console.error(e);toast(e&&e.code==='permission-denied'?'You do not have permission for this action':'Error: '+(e&&e.message||e))}
 function myMid(){return UD&&UD.memberId||''}
 function gref(){return db.collection('groups').doc(GID)}
 function col(n){return gref().collection(n)}
+function logA(action,detail){if(!GID||!ME)return;col('log').add({ts:Date.now(),uid:ME.uid,user:(UD&&UD.name)||ME.email,action:action,detail:detail||''}).catch(function(){})}
+document.querySelectorAll('.foot').forEach(function(e){e.innerHTML='Powered by <b>Mubashir Habib</b><br><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp: '+WA_TXT+'</a>'});
+function dl(name,text,type){var b=new Blob([text],{type:type||'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)}
+function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 
 /* ---------- AUTH ---------- */
 function show(id){['auth','onboard','pending','app'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
@@ -231,7 +364,7 @@ function authSubmit(){var e=$('aEmail').value.trim(),p=$('aPass').value,n=$('aNa
  auth.createUserWithEmailAndPassword(e,p).then(function(c){return c.user.updateProfile({displayName:n})}).then(function(){var u=auth.currentUser;if(u)$('obWho').textContent=u.displayName||u.email}).catch(authErr)}
 function forgot(){var e=$('aEmail').value.trim();if(!e){$('aErr').textContent='Enter your email first, then tap “Forgot password?”.';return}
  auth.sendPasswordResetEmail(e).then(function(){$('aErr').textContent='';toast('Password reset link sent to your email')}).catch(authErr)}
-function stopAll(){unsubs.forEach(function(f){try{f()}catch(e){}});unsubs=[];started=false;members=[];exps=[];mdocs={};users=[];G={};GID=null}
+function stopAll(){unsubs.forEach(function(f){try{f()}catch(e){}});winUnsubs.forEach(function(f){try{f()}catch(e){}});unsubs=[];winUnsubs=[];started=false;members=[];exps=[];mdocs={};bills=[];pays=[];users=[];G={};GID=null}
 
 auth.onAuthStateChanged(function(u){
  if(userUnsub){userUnsub();userUnsub=null}
@@ -247,15 +380,21 @@ auth.onAuthStateChanged(function(u){
    $('pText').textContent=r?'Your access to this group was removed by the admin. Please contact your group admin.':'Your request has been sent to the group admin. You can add expenses after approval. Please check back shortly.'}
  },fail);
 });
+function subWindow(){winUnsubs.forEach(function(f){try{f()}catch(e){}});winUnsubs=[];var s=winStart;
+ winUnsubs.push(col('expenses').where('date','>=',s+'-01').onSnapshot(function(q){exps=q.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail));
+ winUnsubs.push(col('bills').where('month','>=',s).onSnapshot(function(q){bills=q.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail));
+ winUnsubs.push(col('payments').where('month','>=',s).onSnapshot(function(q){pays=q.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail))}
+function ensureWindow(m){if(m<winStart){winStart=mshift(m,-1);subWindow()}}
 function enter(gid){started=true;GID=gid;show('app');
  $('chipName').textContent=UD.name||ME.displayName||ME.email;$('chipRole').textContent=ADMIN?'Admin':'Member';
- $('n-admin').classList.toggle('hide',!ADMIN);$('dDate').value=today();
- unsubs.push(gref().onSnapshot(function(s){G=s.data()||{};$('gTitle').textContent=G.name||'Mess Ledger';refresh()},fail));
+ document.querySelectorAll('.adm').forEach(function(e){e.classList.toggle('hide',!ADMIN)});
+ $('dDate').value=today();winStart=mshift(today().slice(0,7),-7);
+ unsubs.push(gref().onSnapshot(function(s){G=s.data()||{};$('gTitle').textContent=G.name||'Mess Ledger';$('sGroup').textContent=G.name||'Mess Ledger';refresh()},fail));
  unsubs.push(col('members').onSnapshot(function(s){members=s.docs.map(function(d){return Object.assign({id:d.id,at:d.data().createdAt||0},d.data())}).sort(function(a,b){return a.at-b.at});refresh()},fail));
- unsubs.push(col('expenses').onSnapshot(function(s){exps=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail));
  unsubs.push(col('months').onSnapshot(function(s){mdocs={};s.docs.forEach(function(d){mdocs[d.id]=d.data()});refresh()},fail));
+ subWindow();
  if(ADMIN)unsubs.push(db.collection('users').where('groupId','==',gid).onSnapshot(function(s){users=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail));
-}
+ tab('summary')}
 function genCode(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
 function createGroup(){var n=$('gName').value.trim();$('obErr').textContent='';if(!n){$('obErr').textContent='Enter a group name.';return}
  var gid=db.collection('groups').doc().id,uname=ME.displayName||ME.email.split('@')[0];
@@ -263,51 +402,89 @@ function createGroup(){var n=$('gName').value.trim();$('obErr').textContent='';i
   if(d.exists&&k<5)return tryCode(k+1);
   var b=db.batch(),now=Date.now();
   b.set(db.collection('users').doc(ME.uid),{email:(ME.email||'').toLowerCase(),name:uname,groupId:gid,role:'admin',status:'approved',createdAt:now});
-  b.set(db.collection('groups').doc(gid),{name:n,ownerUid:ME.uid,joinCode:code,currency:'SAR',createdAt:now});
-  b.set(db.collection('joinCodes').doc(code),{groupId:gid,ownerUid:ME.uid});
+  b.set(db.collection('groups').doc(gid),{name:n,ownerUid:ME.uid,joinCode:code,currency:'SAR',categories:DEFCATS,createdAt:now});
+  b.set(db.collection('joinCodes').doc(code),{groupId:gid,ownerUid:ME.uid,active:true});
   return b.commit().then(function(){var mid=db.collection('groups').doc(gid).collection('members').doc();
    return mid.set({name:uname,createdAt:now}).then(function(){return db.collection('users').doc(ME.uid).update({memberId:mid.id})})});
  }).catch(function(e){$('obErr').textContent='Could not create the group. '+(e.message||'')})})(0)}
 function joinGroup(){var c=$('gCode').value.trim().toUpperCase();$('obErr').textContent='';if(c.length<4){$('obErr').textContent='Enter the join code.';return}
- db.collection('joinCodes').doc(c).get().then(function(d){if(!d.exists){$('obErr').textContent='Invalid join code.';return}
+ db.collection('joinCodes').doc(c).get().then(function(d){if(!d.exists||d.data().active===false){$('obErr').textContent='Invalid or inactive join code.';return}
   return db.collection('users').doc(ME.uid).set({email:(ME.email||'').toLowerCase(),name:ME.displayName||ME.email.split('@')[0],groupId:d.data().groupId,role:'member',status:'pending',createdAt:Date.now()})
  }).catch(function(e){$('obErr').textContent='Could not send request. '+(e.message||'')})}
 
 /* ---------- NAV ---------- */
-function tab(t){curTab=t;['daily','month','rec','admin'].forEach(function(x){$('t-'+x).classList.toggle('hide',x!==t);$('n-'+x).classList.toggle('on',x===t)});refresh();window.scrollTo(0,0)}
-function shiftM(d){cur=mshift(cur,d);refresh()}
+function toggleSide(f){var o=f===undefined?!$('side').classList.contains('open'):f;$('side').classList.toggle('open',o);$('scrim').classList.toggle('hide',!o)}
+function tab(t){if(ADMIN_TABS[t]&&!ADMIN)return;curTab=t;
+ Object.keys(TITLES).forEach(function(x){$('t-'+x).classList.toggle('hide',x!==t)});
+ document.querySelectorAll('.sitem[data-t]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
+ $('pgTitle').textContent=TITLES[t];toggleSide(false);if(t==='log')loadLog();refresh();window.scrollTo(0,0)}
+function shiftM(d){cur=mshift(cur,d);ensureWindow(cur);refresh()}
 function refresh(){if(!started)return;
  document.querySelectorAll('.mlabel').forEach(function(e){e.textContent=mtitle(cur)});
- fillBy();
- if(curTab==='daily')renderDaily();
- if(curTab==='month'){var a=document.activeElement;if(a&&a.tagName==='INPUT'&&$('t-month').contains(a))calcTable();else renderMonth()}
- if(curTab==='rec')renderRec();
- if(ADMIN){renderAdmin();var p=users.filter(function(u){return u.status==='pending'}).length;$('pendDot').textContent=p;$('pendDot').classList.toggle('hide',!p)}
+ fillBy();fillCats();
+ var t=curTab;
+ if(t==='summary')renderSummary();
+ if(t==='add')renderDaily();
+ if(t==='statement'){var a=document.activeElement;if(a&&a.tagName==='INPUT'&&$('t-statement').contains(a))calcTable();else renderMonth()}
+ if(t==='bills')renderBills();
+ if(t==='dues')renderDues();
+ if(t==='records')renderRec();
+ if(t==='members')renderMembers();
+ if(ADMIN){if(t==='requests')renderRequests();if(t==='settings')renderSettings();if(t==='backup')$('impBtn').classList.toggle('hide',(ME.email||'').toLowerCase()!==LEGACY_ADMIN);
+  var p=users.filter(function(u){return u.status==='pending'}).length;$('pendDot').textContent=p;$('pendDot').classList.toggle('hide',!p)}
 }
 
 /* ---------- DATA HELPERS ---------- */
 function md(m){return mdocs[m]||{}}
 function isLocked(m){return !!md(m).locked}
-function dayOf(m,id){var d=(md(m).days||{})[id];return d===undefined?30:d}
+function dayOf(m,id){var d=(md(m).days||{})[id];if(d!==undefined)return d;var x=memById(id);return x&&x.legacy?30:0}
 function shareOf(m,id){var s=(md(m).share||{})[id];return s===undefined?true:s}
 function prevOf(m,id){return +((md(m).prev||{})[id])||0}
-function paidOf(m,id){return !!((md(m).paid||{})[id])}
+function paidFlag(m,id){return !!((md(m).paid||{})[id])}
 function monthExp(m){return exps.filter(function(e){return !e.deleted&&(e.date||'').slice(0,7)===m}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.createdAt||0)-(b.createdAt||0)})}
-function activeIn(m,x,ex){return !x.archived||ex.some(function(e){return e.by===x.id})||((md(m).days||{})[x.id]!==undefined)}
+function hidden(x){return x.archived||x.removed}
+function activeIn(m,x,ex){return !hidden(x)||ex.some(function(e){return e.by===x.id})||((md(m).days||{})[x.id]!==undefined&&(md(m).days||{})[x.id]>0)}
+function late(c){return c.due&&today()>c.due}
 function compute(m){var b=md(m).bills||{},ex=monthExp(m),ms=members.filter(function(x){return activeIn(m,x,ex)});
  var mess=ex.reduce(function(s,e){return s+(+e.amt||0)},0),days=ms.reduce(function(s,x){return s+(+dayOf(m,x.id)||0)},0),rate=days>0?mess/days:0;
  var cnt=ms.filter(function(x){return shareOf(m,x.id)}).length||1;
  var per={rent:(+b.rent||0)/cnt,elec:(+b.elec||0)/cnt,water:(+b.water||0)/cnt,wifi:(+b.wifi||0)/cnt};
+ var cb=bills.filter(function(x){return x.month===m&&!x.deleted}),mp=pays.filter(function(p){return p.month===m&&!p.deleted});
+ var due=md(m).due||'',c={m:m,mess:mess,days:days,rate:rate,ex:ex,due:due,cb:cb};
  var rows=ms.map(function(x){var sh=shareOf(m,x.id),dy=+dayOf(m,x.id)||0;
-  var r={id:x.id,name:x.name,days:dy,mess:dy*rate,rent:sh?per.rent:0,elec:sh?per.elec:0,water:sh?per.water:0,wifi:sh?per.wifi:0,prev:prevOf(m,x.id),paid:paidOf(m,x.id),spent:ex.filter(function(e){return e.by===x.id}).reduce(function(s,e){return s+(+e.amt||0)},0)};
-  r.total=r.mess+r.rent+r.elec+r.water+r.wifi+r.prev;r.net=r.total-r.spent;return r});
- var bills=(+b.rent||0)+(+b.elec||0)+(+b.water||0)+(+b.wifi||0);
- return{m:m,mess:mess,days:days,rate:rate,rows:rows,ex:ex,due:md(m).due||'',bills:bills}}
-function late(c){return c.due&&today()>c.due}
-function statusOf(r,c){if(r.net<=0.005)return'Receivable';if(r.paid)return'Paid';return late(c)?'OVERDUE':'Pending'}
+  var r={id:x.id,name:x.name,phone:x.phone||'',days:dy,mess:dy*rate,rent:sh?per.rent:0,elec:sh?per.elec:0,water:sh?per.water:0,wifi:sh?per.wifi:0,other:0,items:[],prev:prevOf(m,x.id),flag:paidFlag(m,x.id),spent:ex.filter(function(e){return e.by===x.id}).reduce(function(s,e){return s+(+e.amt||0)},0),pay:mp.filter(function(p){return p.memberId===x.id}).reduce(function(s,p){return s+(+p.amount||0)},0)};return r});
+ var ids=rows.map(function(r){return r.id});
+ cb.forEach(function(bl){var a=+bl.amount||0;
+  if(bl.type==='personal'){var r=rows.find(function(x){return x.id===bl.memberId});if(r){r.other+=a;r.items.push({name:bl.name,amt:a})}}
+  else{var inc=(bl.members&&bl.members.length?bl.members:ids).filter(function(i){return ids.indexOf(i)>=0});if(inc.length){var each=a/inc.length;inc.forEach(function(i){var r=rows.find(function(x){return x.id===i});r.other+=each;r.items.push({name:bl.name+' (shared)',amt:each})})}}});
+ rows.forEach(function(r){r.total=r.mess+r.rent+r.elec+r.water+r.wifi+r.other+r.prev;r.net=r.total-r.spent;r.due=Math.max(0,r.net);
+  r.recv=r.due<=0.005?0:(r.flag?r.due:Math.min(r.due,r.pay));r.rem=Math.max(0,r.due-r.recv);
+  r.st=r.due<=0.005?(r.net<-0.005?'Receivable':'Settled'):(r.rem<=0.005?'Payment Received':(r.recv>0?'Partial':(late(c)?'Overdue':'Due')))});
+ c.rows=rows;c.bills=(+b.rent||0)+(+b.elec||0)+(+b.water||0)+(+b.wifi||0)+cb.reduce(function(s,x){return s+(+x.amount||0)},0);
+ c.toCollect=rows.reduce(function(s,r){return s+r.due},0);c.received=rows.reduce(function(s,r){return s+r.recv},0);c.remaining=Math.max(0,c.toCollect-c.received);
+ return c}
+function stBadge(st){var k={'Payment Received':'b-ok','Settled':'b-n','Receivable':'b-w','Partial':'b-w','Due':'b-w','Overdue':'b-bad'}[st]||'b-n';return'<span class="badge '+k+'">'+st+'</span>'}
 
-/* ---------- EXPENSES ---------- */
-function memberOptions(all){return members.filter(function(m){return all||!m.archived}).map(function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'}).join('')}
+/* ---------- SUMMARY + CHARTS ---------- */
+function renderSummary(){var c=compute(cur),mine=myMid()?c.rows.find(function(r){return r.id===myMid()}):null;
+ $('sumStats').innerHTML='<div class="stat"><div class="k">Total expenses</div><div class="v">'+n2(c.mess)+' <small>SAR</small></div></div><div class="stat"><div class="k">Rate per day</div><div class="v">'+n2(c.rate)+' <small>SAR</small></div></div>'+
+  (mine?'<div class="stat"><div class="k">'+(mine.net>0?'You owe':'You get back')+'</div><div class="v '+(mine.net>0?'pos':'neg')+'">'+n2(Math.abs(mine.net))+' <small>SAR</small></div></div>':'<div class="stat"><div class="k">Entries</div><div class="v">'+c.ex.length+'</div></div>')+
+  '<div class="stat"><div class="k">To collect</div><div class="v">'+n2(c.toCollect)+' <small>SAR</small></div></div><div class="stat"><div class="k">Received</div><div class="v neg">'+n2(c.received)+' <small>SAR</small></div></div><div class="stat"><div class="k">Remaining</div><div class="v '+(c.remaining>0.005?'pos':'')+'">'+n2(c.remaining)+' <small>SAR</small></div></div>';
+ var ms=last6().reverse(),vals=ms.map(function(m){return compute(m).mess}),mx=Math.max.apply(null,vals.concat([1]));
+ $('trendChart').innerHTML='<div class="bars">'+ms.map(function(m,i){var p=Math.max(Math.round(vals[i]/mx*100),2);return'<div class="bcol"><div class="bval">'+Math.round(vals[i])+'</div><div class="bwrap"><div class="bar'+(m===cur?' cur':'')+'" style="height:'+p+'%"></div></div><div class="blab">'+MN[+m.split('-')[1]-1].slice(0,3)+'</div></div>'}).join('')+'</div>';
+ var pv=compute(mshift(cur,-1)).mess,t=$('trendTxt');
+ if(pv>0.005){var pc=(c.mess-pv)/pv*100;t.className='trend '+(pc>0.5?'pos':(pc<-0.5?'neg':''));t.textContent=(pc>0.5?'▲ Up ':(pc<-0.5?'▼ Down ':'▬ Same '))+Math.abs(pc).toFixed(1)+'% vs '+mtitle(mshift(cur,-1))+' ('+n2(pv)+' SAR)'}else{t.className='trend';t.textContent='No data for the previous month to compare.'}
+ var cm={};c.ex.forEach(function(e){var k=e.cat||'Other';cm[k]=(cm[k]||0)+(+e.amt||0)});
+ var ck=Object.keys(cm).sort(function(a,b){return cm[b]-cm[a]}),cmx=Math.max.apply(null,ck.map(function(k){return cm[k]}).concat([1]));
+ $('catChart').innerHTML=ck.length?ck.map(function(k){return'<div class="hb"><div class="l">'+esc(k)+'</div><div class="t"><div class="f" style="width:'+Math.round(cm[k]/cmx*100)+'%"></div></div><div class="v">'+n2(cm[k])+'</div></div>'}).join(''):'<div class="small">No expenses this month.</div>';
+ var rs=c.rows.filter(function(r){return r.spent>0}).sort(function(a,b){return b.spent-a.spent}),rmx=Math.max.apply(null,rs.map(function(r){return r.spent}).concat([1]));
+ $('memChart').innerHTML=rs.length?rs.map(function(r){return'<div class="hb"><div class="l">'+esc(r.name)+'</div><div class="t"><div class="f" style="width:'+Math.round(r.spent/rmx*100)+'%"></div></div><div class="v">'+n2(r.spent)+'</div></div>'}).join(''):'<div class="small">No purchases this month.</div>';
+ $('recent').innerHTML=c.ex.length?c.ex.slice(-5).reverse().map(function(e){return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' · '+esc(mname(e.by))+(e.cat?' · '+esc(e.cat):'')+'</div></div><div class="amt">'+n2(e.amt)+'</div></div>'}).join(''):'<div class="small">No expenses recorded this month.</div>'}
+
+/* ---------- ADD EXPENSE ---------- */
+function memberOptions(all){return members.filter(function(m){return all||!hidden(m)}).map(function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'}).join('')}
+function catOptions(){return cats().map(function(c){return'<option>'+esc(c)+'</option>'}).join('')}
+function fillCats(){var s=$('dCat'),v=s.value;s.innerHTML=catOptions();if(v)s.value=v}
 function fillBy(){var s=$('dBy'),v=s.value;
  if(ADMIN){s.innerHTML=memberOptions();s.disabled=false;if(v)s.value=v}
  else{var mm=myMid();s.innerHTML=mm?'<option value="'+mm+'">'+esc(mname(mm))+'</option>':'<option value="">—</option>';s.disabled=true}
@@ -317,86 +494,156 @@ function addExp(){var a=parseFloat($('dAmt').value),it=$('dItem').value.trim(),b
  if(!by){toast('Your account is not linked to a member');return}
  if(!a||a<=0||a>100000){toast('Enter a valid amount');return}if(!it){toast('Enter the item name');return}
  if(isLocked(dt.slice(0,7))&&!ADMIN){toast('This month is closed');return}
- col('expenses').add({date:dt,item:it,amt:a,by:by,createdBy:ME.uid,createdAt:Date.now(),deleted:false}).then(function(){$('dAmt').value='';$('dItem').value='';cur=dt.slice(0,7);toast('Expense saved ✓');refresh()}).catch(fail)}
-function renderDaily(){var c=compute(cur),l=c.ex,mine=myMid()?c.rows.find(function(r){return r.id===myMid()}):null;
- $('lockedNote').classList.toggle('hide',!(isLocked(cur)));
- $('dStats').innerHTML='<div class="stat"><div class="k">Total expenses</div><div class="v">'+n2(c.mess)+' <small>SAR</small></div></div><div class="stat"><div class="k">Rate per day</div><div class="v">'+n2(c.rate)+' <small>SAR</small></div></div>'+
-  (mine?'<div class="stat"><div class="k">'+(mine.net>0?'You owe':'You get back')+'</div><div class="v '+(mine.net>0?'pos':'neg')+'">'+n2(Math.abs(mine.net))+' <small>SAR</small></div></div><div class="stat"><div class="k">Paid by you</div><div class="v">'+n2(mine.spent)+' <small>SAR</small></div></div>':
-  '<div class="stat"><div class="k">Entries</div><div class="v">'+l.length+'</div></div><div class="stat"><div class="k">Members</div><div class="v">'+members.filter(function(m){return !m.archived}).length+'</div></div>');
- $('dList').innerHTML=l.length?l.slice().reverse().map(function(e){return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' · '+esc(mname(e.by))+'</div></div><div class="amt">'+n2(e.amt)+'</div>'+(ADMIN?'<button class="ed" onclick="openEdit(\''+e.id+'\')">✎</button>':'')+'</div>'}).join(''):'<div class="small" style="padding:8px 0">No expenses recorded this month.</div>';
+ ensureWindow(dt.slice(0,7));
+ col('expenses').add({date:dt,item:it,amt:a,by:by,cat:$('dCat').value,createdBy:ME.uid,createdAt:Date.now(),deleted:false}).then(function(){logA('Expense added',it+' · '+n2(a)+' SAR · '+mname(by));$('dAmt').value='';$('dItem').value='';cur=dt.slice(0,7);toast('Expense saved ✓');refresh()}).catch(fail)}
+function renderDaily(){var c=compute(cur),l=c.ex;$('lockedNote').classList.toggle('hide',!isLocked(cur));
+ $('dList').innerHTML=l.length?l.slice().reverse().map(function(e){return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' · '+esc(mname(e.by))+(e.cat?' · '+esc(e.cat):'')+'</div></div><div class="amt">'+n2(e.amt)+'</div>'+(ADMIN?'<button class="ed" onclick="openEdit(\''+e.id+'\')">Edit</button>':'')+'</div>'}).join(''):'<div class="small" style="padding:8px 0">No expenses recorded this month.</div>';
  $('dTot').textContent=n2(c.mess)+' SAR'}
 function openEdit(id){if(!ADMIN)return;var e=exps.find(function(x){return x.id===id});if(!e)return;editId=id;
- $('eDate').value=e.date;$('eItem').value=e.item;$('eAmt').value=e.amt;$('eBy').innerHTML=memberOptions(true);$('eBy').value=e.by;$('modal').classList.remove('hide')}
+ $('eDate').value=e.date;$('eItem').value=e.item;$('eAmt').value=e.amt;$('eBy').innerHTML=memberOptions(true);$('eBy').value=e.by;$('eCat').innerHTML=catOptions();if(e.cat)$('eCat').value=e.cat;$('modal').classList.remove('hide')}
 function closeModal(){$('modal').classList.add('hide');editId=null}
 function saveEdit(){var a=parseFloat($('eAmt').value);if(!a||a<=0){toast('Enter a valid amount');return}
- col('expenses').doc(editId).update({date:$('eDate').value,item:$('eItem').value.trim(),amt:a,by:$('eBy').value,editedAt:Date.now()}).then(function(){closeModal();toast('Updated ✓')}).catch(fail)}
-function delEdit(){if(!confirm('Delete this expense? It can be restored from Admin → Deleted entries.'))return;
- col('expenses').doc(editId).update({deleted:true,deletedAt:Date.now(),deletedBy:ME.uid}).then(function(){closeModal();toast('Deleted (recoverable)')}).catch(fail)}
+ var it=$('eItem').value.trim();col('expenses').doc(editId).update({date:$('eDate').value,item:it,amt:a,by:$('eBy').value,cat:$('eCat').value,editedAt:Date.now()}).then(function(){logA('Expense edited',it+' · '+n2(a)+' SAR');closeModal();toast('Updated ✓')}).catch(fail)}
+function delEdit(){var e=exps.find(function(x){return x.id===editId});if(!confirm('Delete this expense? It can be restored from Settings → Deleted entries.'))return;
+ col('expenses').doc(editId).update({deleted:true,deletedAt:Date.now(),deletedBy:ME.uid}).then(function(){logA('Expense deleted',e?e.item+' · '+n2(e.amt)+' SAR':'');closeModal();toast('Deleted (recoverable)')}).catch(fail)}
 
 /* ---------- STATEMENT ---------- */
 function mset(o){if(!ADMIN)return;col('months').doc(cur).set(o,{merge:true}).catch(fail)}
-function saveBills(){mset({bills:{rent:$('bRent').value,elec:$('bElec').value,water:$('bWater').value,wifi:$('bWifi').value}})}
+function saveBills(){mset({bills:{rent:$('bRent').value,elec:$('bElec').value,water:$('bWater').value,wifi:$('bWifi').value}});logA('Monthly bills updated',mtitle(cur))}
 function setDay(id,v){var o={};o[id]=v===''?0:parseFloat(v);mset({days:o})}
 function setPrev(id,v){var o={};o[id]=parseFloat(v)||0;mset({prev:o})}
 function setShare(id,c){var o={};o[id]=c;mset({share:o})}
-function setPaid(id,c){var o={};o[id]=c;mset({paid:o})}
-function toggleLock(){var nl=!isLocked(cur);mset({locked:nl});toast(nl?'Month closed':'Month reopened')}
+function allDays(n){var o={};members.filter(function(x){return !hidden(x)}).forEach(function(x){o[x.id]=n});mset({days:o});logA('Days set',n+' days for all · '+mtitle(cur));toast('Days updated')}
+function copyDays(){var p=mshift(cur,-1),o={};members.filter(function(x){return !hidden(x)}).forEach(function(x){o[x.id]=dayOf(p,x.id)});mset({days:o});logA('Days copied','from '+mtitle(p));toast('Copied from '+mtitle(p))}
+function toggleLock(){var nl=!isLocked(cur);mset({locked:nl});logA(nl?'Month closed':'Month reopened',mtitle(cur));toast(nl?'Month closed':'Month reopened')}
 function renderMonth(){var b=md(cur).bills||{},lk=isLocked(cur),ro=!ADMIN||lk;
  ['Rent','Elec','Water','Wifi'].forEach(function(k){$('b'+k).value=b[k.toLowerCase()]||'';$('b'+k).disabled=ro});
  $('mDue').value=md(cur).due||'';$('mDue').disabled=ro;$('daysCard').classList.toggle('hide',!ADMIN);
  $('lockBtn').classList.toggle('hide',!ADMIN);$('lockBtn').textContent=lk?'Reopen this month':'Close this month';
- if(ADMIN){var ex=monthExp(cur);$('mInputs').innerHTML=members.filter(function(x){return activeIn(cur,x,ex)}).map(function(x){var d=ro?' disabled':'';return'<div class="it" style="flex-wrap:wrap"><div class="n"><b>'+esc(x.name)+'</b></div><label class="chk"><input type="checkbox"'+d+(shareOf(cur,x.id)?' checked':'')+' onchange="setShare(\''+x.id+'\',this.checked)">Bills</label><input style="width:70px" type="number" inputmode="decimal"'+d+' value="'+dayOf(cur,x.id)+'" onchange="setDay(\''+x.id+'\',this.value)"><input style="width:100px" type="number" inputmode="decimal" placeholder="Prev. bal."'+d+' value="'+(prevOf(cur,x.id)||'')+'" onchange="setPrev(\''+x.id+'\',this.value)"></div>'}).join('')+'<div class="small" style="margin-top:8px">Per member: Bills tick · Days in mess · Previous balance (+ payable, − receivable)</div>'}
+ if(ADMIN){var ex=monthExp(cur);$('mInputs').innerHTML=members.filter(function(x){return activeIn(cur,x,ex)}).map(function(x){var d=ro?' disabled':'',dy=dayOf(cur,x.id);return'<div class="it" style="flex-wrap:wrap"><div class="n"><b>'+esc(x.name)+'</b>'+(dy===0?' <span class="badge b-bad">Set days</span>':'')+'</div><label class="chk"><input type="checkbox"'+d+(shareOf(cur,x.id)?' checked':'')+' onchange="setShare(\''+x.id+'\',this.checked)">Bills</label><input style="width:70px" type="number" inputmode="decimal"'+d+' value="'+dy+'" onchange="setDay(\''+x.id+'\',this.value)"><input style="width:100px" type="number" inputmode="decimal" placeholder="Prev. bal."'+d+' value="'+(prevOf(cur,x.id)||'')+'" onchange="setPrev(\''+x.id+'\',this.value)"></div>'}).join('')+'<div class="small" style="margin-top:8px">Per member: Bills tick · Days in mess · Previous balance (+ payable, − receivable)</div>'}
  calcTable()}
 function calcTable(){var c=compute(cur),mine=myMid();
  $('mRate').textContent='Total mess: '+n2(c.mess)+' SAR · Total days: '+c.days+' · Rate/day: '+n2(c.rate)+' SAR'+(c.due?' · Due: '+c.due:'')+(isLocked(cur)?' · CLOSED':'');
- var h='<tr><th>Member</th><th>Days</th><th>Mess</th><th>Rent</th><th>Elec.</th><th>Water</th><th>Wi-Fi</th><th>Prev.</th><th>Total</th><th>Paid by</th><th>Net</th><th>Status</th></tr>';
- var T={mess:0,rent:0,elec:0,water:0,wifi:0,prev:0,total:0,spent:0,net:0,days:0},myRow=null;
+ var h='<tr><th>Member</th><th>Days</th><th>Mess</th><th>Rent</th><th>Elec.</th><th>Water</th><th>Wi-Fi</th><th>Other</th><th>Prev.</th><th>Total</th><th>Bought</th><th>Net</th><th>Received</th><th>Status</th></tr>';
+ var T={mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,days:0,recv:0},myRow=null;
  c.rows.forEach(function(r){for(var k in T)T[k]+=r[k];if(r.id===mine)myRow=r;
-  var st;if(r.net<=0.005)st='<span class="badge b-w">Receivable</span>';
-  else if(ADMIN)st='<label class="chk"><input type="checkbox"'+(r.paid?' checked':'')+' onchange="setPaid(\''+r.id+'\',this.checked)">'+(r.paid?'Paid':late(c)?'<span class="pos">Overdue</span>':'Pending')+'</label>';
-  else st=r.paid?'<span class="badge b-ok">Paid</span>':late(c)?'<span class="badge b-bad">Overdue</span>':'<span class="badge b-w">Pending</span>';
-  h+='<tr'+(r.id===mine?' class="me"':'')+'><td>'+esc(r.name)+'</td><td>'+r.days+'</td><td>'+n2(r.mess)+'</td><td>'+n2(r.rent)+'</td><td>'+n2(r.elec)+'</td><td>'+n2(r.water)+'</td><td>'+n2(r.wifi)+'</td><td>'+n2(r.prev)+'</td><td>'+n2(r.total)+'</td><td>'+n2(r.spent)+'</td><td class="'+(r.net>0?'pos':'neg')+'"><b>'+n2(r.net)+'</b></td><td>'+st+'</td></tr>'});
- h+='<tr><th>Total</th><th>'+T.days+'</th><th>'+n2(T.mess)+'</th><th>'+n2(T.rent)+'</th><th>'+n2(T.elec)+'</th><th>'+n2(T.water)+'</th><th>'+n2(T.wifi)+'</th><th>'+n2(T.prev)+'</th><th>'+n2(T.total)+'</th><th>'+n2(T.spent)+'</th><th>'+n2(T.net)+'</th><th></th></tr>';
+  h+='<tr'+(r.id===mine?' class="me"':'')+'><td>'+esc(r.name)+'</td><td>'+r.days+'</td><td>'+n2(r.mess)+'</td><td>'+n2(r.rent)+'</td><td>'+n2(r.elec)+'</td><td>'+n2(r.water)+'</td><td>'+n2(r.wifi)+'</td><td>'+n2(r.other)+'</td><td>'+n2(r.prev)+'</td><td>'+n2(r.total)+'</td><td>'+n2(r.spent)+'</td><td class="'+(r.net>0?'pos':'neg')+'"><b>'+n2(r.net)+'</b></td><td>'+n2(r.recv)+'</td><td>'+stBadge(r.st)+'</td></tr>'});
+ h+='<tr><th>Total</th><th>'+T.days+'</th><th>'+n2(T.mess)+'</th><th>'+n2(T.rent)+'</th><th>'+n2(T.elec)+'</th><th>'+n2(T.water)+'</th><th>'+n2(T.wifi)+'</th><th>'+n2(T.other)+'</th><th>'+n2(T.prev)+'</th><th>'+n2(T.total)+'</th><th>'+n2(T.spent)+'</th><th>'+n2(T.net)+'</th><th>'+n2(T.recv)+'</th><th></th></tr>';
  $('mTable').innerHTML=h;
- $('myCard').innerHTML=myRow?'<div class="card"><h2>My Account – '+esc(myRow.name)+'</h2><div class="stats" style="margin:0"><div class="stat"><div class="k">Mess ('+myRow.days+' days)</div><div class="v">'+n2(myRow.mess)+'</div></div><div class="stat"><div class="k">Bills share</div><div class="v">'+n2(myRow.rent+myRow.elec+myRow.water+myRow.wifi)+'</div></div><div class="stat"><div class="k">Paid by you</div><div class="v">'+n2(myRow.spent)+'</div></div><div class="stat"><div class="k">'+(myRow.net>0?'Amount payable':'Amount receivable')+'</div><div class="v '+(myRow.net>0?'pos':'neg')+'">'+n2(Math.abs(myRow.net))+' <small>SAR</small></div></div></div>'+(c.due&&myRow.net>0&&!myRow.paid?'<div class="note" style="margin:10px 0 0">Payment due by '+c.due+(late(c)?' (overdue)':'')+'</div>':'')+'</div>':''}
+ $('myCard').innerHTML=myRow?'<div class="card"><h2>My Account – '+esc(myRow.name)+'</h2><div class="stats" style="margin:0"><div class="stat"><div class="k">Mess ('+myRow.days+' days)</div><div class="v">'+n2(myRow.mess)+'</div></div><div class="stat"><div class="k">Bills &amp; other</div><div class="v">'+n2(myRow.rent+myRow.elec+myRow.water+myRow.wifi+myRow.other)+'</div></div><div class="stat"><div class="k">Paid by you</div><div class="v">'+n2(myRow.spent)+'</div></div><div class="stat"><div class="k">'+(myRow.net>0?'Amount payable':'Amount receivable')+'</div><div class="v '+(myRow.net>0?'pos':'neg')+'">'+n2(Math.abs(myRow.net))+' <small>SAR</small></div></div></div><div style="margin-top:10px">'+stBadge(myRow.st)+'</div>'+(c.due&&myRow.rem>0?'<div class="note" style="margin:10px 0 0">Payment due by '+c.due+(late(c)?' (overdue)':'')+'</div>':'')+'</div>':''}
+
+/* ---------- SHARED BILLS ---------- */
+function renderBills(){var cb=bills.filter(function(x){return x.month===cur&&!x.deleted}),lk=isLocked(cur);
+ $('billForm').classList.toggle('hide',!ADMIN);
+ $('billList').innerHTML=cb.length?cb.map(function(b){var who=b.type==='personal'?'Personal · '+esc(mname(b.memberId)):(b.members&&b.members.length?'Shared · '+b.members.length+' members':'Shared · all members');
+  return'<div class="it"><div class="n"><div>'+esc(b.name)+'</div><div class="m">'+who+'</div></div><div class="amt">'+n2(b.amount)+'</div>'+(ADMIN&&!lk?'<button class="ed" onclick="delBill(\''+b.id+'\')">Remove</button>':'')+'</div>'}).join('')+'<div class="tot"><span>Total</span><span>'+n2(cb.reduce(function(s,b){return s+(+b.amount||0)},0))+' SAR</span></div>':'<div class="small">No shared bills or personal charges this month.</div>';
+ if(ADMIN)billTypeUI()}
+function billTypeUI(){var t=$('blType').value,e=$('blSel'),act=members.filter(function(m){return !hidden(m)});
+ if(t==='all'){e.classList.add('hide');return}e.classList.remove('hide');
+ e.innerHTML=t==='personal'?'<label>Member</label><select id="blOne">'+memberOptions()+'</select>':'<label>Select members</label>'+act.map(function(m){return'<label class="chk" style="text-transform:none;font-size:14px;color:var(--tx);margin:6px 0"><input type="checkbox" class="blc" value="'+m.id+'" checked>'+esc(m.name)+'</label>'}).join('')}
+function addBill(){var n=$('blName').value.trim(),a=parseFloat($('blAmt').value),t=$('blType').value;
+ if(!n||!a||a<=0){toast('Enter name and amount');return}
+ var o={name:n,amount:a,month:cur,type:t==='personal'?'personal':'shared',createdAt:Date.now(),deleted:false};
+ if(t==='personal')o.memberId=$('blOne').value;
+ if(t==='sel'){o.members=[].slice.call(document.querySelectorAll('.blc:checked')).map(function(c){return c.value});if(!o.members.length){toast('Select at least one member');return}}
+ col('bills').add(o).then(function(){logA(t==='personal'?'Personal charge added':'Shared bill added',n+' · '+n2(a)+' SAR · '+mtitle(cur));$('blName').value='';$('blAmt').value='';toast('Added ✓')}).catch(fail)}
+function delBill(id){if(!confirm('Remove this bill?'))return;var b=bills.find(function(x){return x.id===id});col('bills').doc(id).update({deleted:true}).then(function(){logA('Bill removed',b?b.name:'');toast('Removed')}).catch(fail)}
+
+/* ---------- DUES & PAYMENTS ---------- */
+function renderDues(){var c=compute(cur),mp=pays.filter(function(p){return p.month===cur&&!p.deleted});
+ $('dueStats').innerHTML='<div class="stat"><div class="k">To collect</div><div class="v">'+n2(c.toCollect)+'</div></div><div class="stat"><div class="k">Received</div><div class="v neg">'+n2(c.received)+'</div></div><div class="stat"><div class="k">Remaining</div><div class="v '+(c.remaining>0.005?'pos':'')+'">'+n2(c.remaining)+'</div></div>';
+ var rows=c.rows.filter(function(r){return r.due>0.005||r.net<-0.005}).sort(function(a,b){return b.rem-a.rem});
+ $('dueList').innerHTML=(c.due?'<div class="note">Payment due date: <b>'+c.due+'</b>'+(late(c)?' (overdue)':'')+'</div>':'')+(rows.length?rows.map(function(r){
+  var pct=r.due>0?Math.min(100,r.recv/r.due*100):100,mine=r.id===myMid(),pl=mp.filter(function(p){return p.memberId===r.id});
+  return'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>'+esc(r.name)+(mine?' (you)':'')+'</b><div class="m">'+(r.net>0?'Net payable '+n2(r.net)+' SAR':'Receivable '+n2(-r.net)+' SAR')+'</div></div>'+stBadge(r.st)+'</div>'+
+  (r.due>0.005?'<div class="prog"><div style="width:'+pct+'%"></div></div><div class="small">Received '+n2(r.recv)+' of '+n2(r.due)+' SAR · Remaining <b class="'+(r.rem>0.005?'pos':'neg')+'">'+n2(r.rem)+'</b></div>':'')+
+  pl.map(function(p){return'<div class="it" style="padding:6px 0"><div class="n m">'+p.date+' · '+n2(p.amount)+' SAR'+(p.note?' · '+esc(p.note):'')+'</div>'+(ADMIN?'<button class="ed" onclick="undoPay(\''+p.id+'\')">Undo</button>':'')+'</div>'}).join('')+
+  (ADMIN&&r.due>0.005?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><label class="chk" style="margin:0;text-transform:none;font-size:14px;color:var(--tx)"><input type="checkbox" '+(r.flag?'checked':'')+' onchange="setPaidFlag(\''+r.id+'\',this.checked)">Payment received</label><button class="btn s sm" onclick="openPay(\''+r.id+'\')">+ Partial payment</button><button class="btn wa sm" onclick="waRemind(\''+r.id+'\')">WhatsApp reminder</button></div>':'')+'</div>'}).join(''):'<div class="card small">Nothing to collect this month.</div>')}
+function setPaidFlag(id,v){var o={};o[id]=v;col('months').doc(cur).set({paid:o},{merge:true}).then(function(){logA(v?'Payment marked received':'Payment mark removed',mname(id)+' · '+mtitle(cur))}).catch(fail)}
+function openPay(id){payFor=id;var r=compute(cur).rows.find(function(x){return x.id===id});$('payTitle').textContent='Payment – '+(r?r.name:'');$('payInfo').textContent=r?'Remaining: '+n2(r.rem)+' SAR':'';$('pAmt').value=r&&r.rem>0?n2(r.rem):'';$('pDate').value=today();$('pNote').value='';$('payModal').classList.remove('hide')}
+function closePay(){$('payModal').classList.add('hide');payFor=null}
+function savePay(){var a=parseFloat($('pAmt').value);if(!a||a<=0){toast('Enter a valid amount');return}
+ col('payments').add({month:cur,memberId:payFor,amount:a,date:$('pDate').value||today(),note:$('pNote').value.trim(),createdAt:Date.now(),deleted:false}).then(function(){logA('Payment received',mname(payFor)+' · '+n2(a)+' SAR · '+mtitle(cur));closePay();toast('Payment recorded ✓')}).catch(fail)}
+function undoPay(id){if(!confirm('Undo this payment?'))return;col('payments').doc(id).update({deleted:true}).then(function(){logA('Payment undone','');toast('Payment removed')}).catch(fail)}
+function waRemind(id){var c=compute(cur),r=c.rows.find(function(x){return x.id===id});if(!r)return;
+ var t='Assalam o Alaikum '+r.name+',\nYour '+mtitle(cur)+' statement for "'+(G.name||'our group')+'":\n• Total payable: '+n2(r.due)+' SAR\n• Received so far: '+n2(r.recv)+' SAR\n• Remaining: '+n2(r.rem)+' SAR\n'+(c.due?'• Please pay by '+c.due+'.\n':'')+'Kindly pay and inform the admin. Thank you.';
+ var ph=(r.phone||'').replace(/\D/g,'');window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(t),'_blank')}
 
 /* ---------- RECORDS ---------- */
-function renderRec(){$('recList').innerHTML=last6().map(function(m){var c=compute(m),due=c.rows.reduce(function(s,r){return s+(r.net>0?r.net:0)},0),paid=c.rows.reduce(function(s,r){return s+(r.net>0&&r.paid?r.net:0)},0);
- return'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">'+mtitle(m)+'</h2><span class="badge '+(due>0&&paid<due-0.01?'b-w':'b-ok')+'">'+(due>0?(paid>=due-0.01?'All paid':'Pending '+n2(due-paid)):(isLocked(m)?'Closed':'—'))+'</span></div>'+
- '<div class="stats" style="margin:10px 0"><div class="stat"><div class="k">Mess expenses</div><div class="v">'+n2(c.mess)+'</div></div><div class="stat"><div class="k">Bills</div><div class="v">'+n2(c.bills)+'</div></div></div><div class="small">'+c.ex.length+' entries · rate/day '+n2(c.rate)+' SAR</div>'+
- '<div class="row" style="margin-top:10px"><button class="btn s sm" onclick="cur=\''+m+'\';tab(\'month\')">View</button><button class="btn sm" onclick="monthPdf(\''+m+'\')">PDF</button></div></div>'}).join('')}
+function renderRec(){$('recList').innerHTML=last6().map(function(m){var c=compute(m);
+ return'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">'+mtitle(m)+'</h2>'+(c.toCollect>0.005?(c.remaining<=0.005?'<span class="badge b-ok">All received</span>':'<span class="badge b-w">Remaining '+n2(c.remaining)+'</span>'):(isLocked(m)?'<span class="badge b-n">Closed</span>':'<span class="badge b-n">—</span>'))+'</div>'+
+ '<div class="stats" style="margin:10px 0"><div class="stat"><div class="k">Mess expenses</div><div class="v">'+n2(c.mess)+'</div></div><div class="stat"><div class="k">Bills &amp; charges</div><div class="v">'+n2(c.bills)+'</div></div></div><div class="small">'+c.ex.length+' entries · rate/day '+n2(c.rate)+' SAR</div>'+
+ '<div class="row" style="margin-top:10px"><button class="btn s sm" onclick="cur=\''+m+'\';tab(\'statement\')">View</button><button class="btn sm" onclick="monthPdf(\''+m+'\')">PDF</button></div></div>'}).join('')}
 
-/* ---------- ADMIN ---------- */
-function renderAdmin(){
- $('jcode').textContent=G.joinCode||'------';
+/* ---------- MEMBERS ---------- */
+function renderMembers(){var linked={};users.forEach(function(u){if(u.memberId&&u.status==='approved')linked[u.memberId]=u});
+ $('memAdd').classList.toggle('hide',!ADMIN);
+ $('memList').innerHTML=members.filter(function(m){return !m.removed}).map(function(m){var u=linked[m.id],dy=dayOf(cur,m.id);
+  return'<div class="it"><div class="n"><div>'+esc(m.name)+(m.archived?' <span class="badge b-n">Archived</span>':'')+(u&&u.role==='admin'?' <span class="badge b-ok">Admin</span>':'')+'</div><div class="m">'+dy+' days in '+mtitle(cur)+(ADMIN?(u?' · '+esc(u.email):' · no account')+(m.phone?' · '+esc(m.phone):''):'')+'</div></div>'+
+  (ADMIN?'<button class="ed" onclick="editPhone(\''+m.id+'\')">Phone</button><button class="ed" onclick="toggleArchive(\''+m.id+'\','+(m.archived?'false':'true')+')">'+(m.archived?'Restore':'Archive')+'</button><button class="ed" style="color:var(--bad)" onclick="openMerge(\''+m.id+'\')">Remove</button>':'')+'</div>'}).join('')||'<div class="small">No members yet.</div>'}
+function addMem(){var v=$('newMem').value.trim();if(!v)return;col('members').add({name:v,createdAt:Date.now()}).then(function(){logA('Member added',v);$('newMem').value=''}).catch(fail)}
+function toggleArchive(id,a){col('members').doc(id).update({archived:a}).then(function(){logA(a?'Member archived':'Member restored',mname(id))}).catch(fail)}
+function editPhone(id){var m=memById(id),p=prompt('WhatsApp number with country code (e.g. 966501234567) for '+m.name,m.phone||'');if(p===null)return;col('members').doc(id).update({phone:p.replace(/[^\d+]/g,'')}).then(function(){toast('Saved')}).catch(fail)}
+function openMerge(id){mergeFor=id;$('mgInfo').textContent='Removing “'+mname(id)+'”. If this person has another member entry (for example the entry created from their account), merge into it so no history is lost.';
+ $('mgTo').innerHTML=members.filter(function(m){return m.id!==id&&!m.removed}).map(function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'}).join('');$('mergeModal').classList.remove('hide')}
+function closeMerge(){$('mergeModal').classList.add('hide');mergeFor=null}
+function chunkCommit(ops){var chain=Promise.resolve();for(var i=0;i<ops.length;i+=400){(function(p){chain=chain.then(function(){var b=db.batch();p.forEach(function(o){b[o[0]](o[1],o[2])});return b.commit()})})(ops.slice(i,i+400))}return chain}
+function doMerge(doIt){var A=mergeFor,B=$('mgTo').value;if(!A)return;
+ if(!doIt){if(!confirm('Hide this member? Their old expenses stay in history.'))return;
+  col('members').doc(A).update({removed:true}).then(function(){logA('Member removed',mname(A));closeMerge();toast('Member removed')}).catch(fail);return}
+ if(!B){toast('Choose a member');return}if(!confirm('Merge “'+mname(A)+'” into “'+mname(B)+'” and remove “'+mname(A)+'”?'))return;
+ var nameA=mname(A),nameB=mname(B);
+ Promise.all([col('expenses').where('by','==',A).get(),col('payments').where('memberId','==',A).get(),col('bills').where('memberId','==',A).get(),col('bills').where('members','array-contains',A).get(),db.collection('users').where('groupId','==',GID).where('memberId','==',A).get()]).then(function(r){
+  var ops=[];r[0].docs.forEach(function(d){ops.push(['update',d.ref,{by:B}])});r[1].docs.forEach(function(d){ops.push(['update',d.ref,{memberId:B}])});r[2].docs.forEach(function(d){ops.push(['update',d.ref,{memberId:B}])});
+  r[3].docs.forEach(function(d){var m=(d.data().members||[]).map(function(x){return x===A?B:x}).filter(function(x,i,a){return a.indexOf(x)===i});ops.push(['update',d.ref,{members:m}])});
+  r[4].docs.forEach(function(d){ops.push(['update',d.ref,{memberId:B}])});
+  Object.keys(mdocs).forEach(function(mk){var d=mdocs[mk],u={};['days','prev','share','paid'].forEach(function(f){if(d[f]&&d[f][A]!==undefined){u[f+'.'+B]=d[f][B]!==undefined?d[f][B]:d[f][A];u[f+'.'+A]=FV.delete()}});if(Object.keys(u).length)ops.push(['update',col('months').doc(mk),u])});
+  ops.push(['update',col('members').doc(A),{removed:true,mergedInto:B}]);
+  return chunkCommit(ops)}).then(function(){logA('Member merged',nameA+' → '+nameB);closeMerge();toast('Merged & removed ✓')}).catch(fail)}
+
+/* ---------- REQUESTS ---------- */
+function renderRequests(){
  var pend=users.filter(function(u){return u.status==='pending'}),ok=users.filter(function(u){return u.status==='approved'&&u.id!==ME.uid}),rej=users.filter(function(u){return u.status==='rejected'});
  var linked={};users.forEach(function(u){if(u.memberId&&u.status==='approved')linked[u.memberId]=1});
- var opts='<option value="">Create new member from name</option>'+members.filter(function(m){return !m.archived&&!linked[m.id]}).map(function(m){return'<option value="'+m.id+'">Link to: '+esc(m.name)+'</option>'}).join('');
- $('pendBox').innerHTML=pend.length?pend.map(function(u){return'<div class="it" style="flex-wrap:wrap"><div class="n"><div>'+esc(u.name)+'</div><div class="m">'+esc(u.email)+'</div></div><select id="lk_'+u.id+'" style="width:100%;margin:6px 0">'+opts+'</select><button class="btn sm" onclick="approve(\''+u.id+'\')">Approve</button><button class="btn s red sm" onclick="rejectU(\''+u.id+'\')">Reject</button></div>'}).join(''):'<div class="small">No pending requests.</div>';
- $('userBox').innerHTML=(ok.length||rej.length)?ok.concat(rej).map(function(u){return'<div class="it"><div class="n"><div>'+esc(u.name)+(u.role==='admin'?' <span class="badge b-ok">Admin</span>':'')+'</div><div class="m">'+esc(u.email)+' · '+(u.status==='approved'?'Member: '+esc(mname(u.memberId)):'Removed')+'</div></div>'+(u.role==='admin'?'':(u.status==='approved'?'<button class="btn s red sm" onclick="rejectU(\''+u.id+'\')">Remove</button>':'<button class="btn s sm" onclick="reopenU(\''+u.id+'\')">Restore</button>'))+'</div>'}).join(''):'<div class="small">No other accounts yet.</div>';
- $('memList').innerHTML=members.map(function(m){return'<div class="it"><div class="n"><div>'+esc(m.name)+'</div>'+(m.archived?'<div class="m">Archived</div>':'')+'</div><button class="ed" onclick="toggleArchive(\''+m.id+'\','+(m.archived?'false':'true')+')">'+(m.archived?'Restore':'Archive')+'</button></div>'}).join('')||'<div class="small">No members yet.</div>';
- var del=exps.filter(function(e){return e.deleted}).sort(function(a,b){return(b.deletedAt||0)-(a.deletedAt||0)}).slice(0,30);
- $('delBox').innerHTML=del.length?del.map(function(e){return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' · '+esc(mname(e.by))+' · '+n2(e.amt)+' SAR</div></div><button class="btn s sm" onclick="restoreExp(\''+e.id+'\')">Restore</button></div>'}).join(''):'<div class="small">No deleted entries.</div>';
- $('impBtn').classList.toggle('hide',(ME.email||'').toLowerCase()!==LEGACY_ADMIN)}
+ var opts='<option value="">Create new member from name</option>'+members.filter(function(m){return !m.removed&&!linked[m.id]}).map(function(m){return'<option value="'+m.id+'">Link to existing: '+esc(m.name)+'</option>'}).join('');
+ $('pendBox').innerHTML=pend.length?pend.map(function(u){return'<div class="it" style="flex-wrap:wrap"><div class="n"><div>'+esc(u.name)+'</div><div class="m">'+esc(u.email)+'</div></div><select id="lk_'+u.id+'" style="width:100%;margin:6px 0">'+opts+'</select><button class="btn sm" onclick="approve(\''+u.id+'\')">Approve</button> <button class="btn s red sm" onclick="rejectU(\''+u.id+'\')">Reject</button></div>'}).join(''):'<div class="small">No pending requests.</div>';
+ $('userBox').innerHTML=(ok.length||rej.length)?ok.concat(rej).map(function(u){return'<div class="it"><div class="n"><div>'+esc(u.name)+(u.role==='admin'?' <span class="badge b-ok">Admin</span>':'')+'</div><div class="m">'+esc(u.email)+' · '+(u.status==='approved'?'Member: '+esc(mname(u.memberId)):'Removed')+'</div></div>'+(u.role==='admin'?'':(u.status==='approved'?'<button class="btn s red sm" onclick="rejectU(\''+u.id+'\')">Remove</button>':'<button class="btn s sm" onclick="reopenU(\''+u.id+'\')">Restore</button>'))+'</div>'}).join(''):'<div class="small">No other accounts yet.</div>'}
 function approve(uid){var u=users.find(function(x){return x.id===uid}),sel=$('lk_'+uid).value;
- function done(mid){db.collection('users').doc(uid).update({status:'approved',memberId:mid}).then(function(){toast('Approved ✓')}).catch(fail)}
+ function done(mid){db.collection('users').doc(uid).update({status:'approved',memberId:mid}).then(function(){logA('Account approved',u.name);toast('Approved ✓')}).catch(fail)}
  if(sel)done(sel);else col('members').add({name:u.name,createdAt:Date.now()}).then(function(r){done(r.id)}).catch(fail)}
-function rejectU(uid){if(confirm('Remove this account’s access?'))db.collection('users').doc(uid).update({status:'rejected'}).catch(fail)}
+function rejectU(uid){if(confirm('Remove this account’s access?'))db.collection('users').doc(uid).update({status:'rejected'}).then(function(){logA('Account removed','')}).catch(fail)}
 function reopenU(uid){db.collection('users').doc(uid).update({status:'approved'}).catch(fail)}
-function addMem(){var v=$('newMem').value.trim();if(!v)return;col('members').add({name:v,createdAt:Date.now()}).then(function(){$('newMem').value=''}).catch(fail)}
-function toggleArchive(id,a){col('members').doc(id).update({archived:a}).catch(fail)}
-function restoreExp(id){col('expenses').doc(id).update({deleted:false}).then(function(){toast('Restored ✓')}).catch(fail)}
+
+/* ---------- SETTINGS / LOG / BACKUP ---------- */
+function renderSettings(){$('jcode').textContent=G.joinCode||'------';
+ var a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&$('t-settings').contains(a))){$('sName').value=G.name||'';$('sCats').value=cats().join(', ')}
+ var del=exps.filter(function(e){return e.deleted}).sort(function(a,b){return(b.deletedAt||0)-(a.deletedAt||0)}).slice(0,30);
+ $('delBox').innerHTML=del.length?del.map(function(e){return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' · '+esc(mname(e.by))+' · '+n2(e.amt)+' SAR</div></div><button class="btn s sm" onclick="restoreExp(\''+e.id+'\')">Restore</button></div>'}).join(''):'<div class="small">No deleted entries.</div>'}
+function saveGroupName(){var n=$('sName').value.trim();if(!n)return;gref().update({name:n}).then(function(){logA('Group renamed',n);toast('Saved ✓')}).catch(fail)}
+function saveCats(){var l=$('sCats').value.split(',').map(function(s){return s.trim()}).filter(function(s,i,a){return s&&a.indexOf(s)===i});if(!l.length){toast('Add at least one category');return}gref().update({categories:l}).then(function(){toast('Saved ✓')}).catch(fail)}
+function saveCode(){var c=$('sCode').value.trim().toUpperCase();if(!/^[A-Z0-9]{4,12}$/.test(c)){toast('Use 4–12 letters or numbers only');return}if(c===G.joinCode){toast('This is already your code');return}
+ db.collection('joinCodes').doc(c).get().then(function(d){if(d.exists){toast('This code is already taken. Try another.');return}
+  var b=db.batch();b.set(db.collection('joinCodes').doc(c),{groupId:GID,ownerUid:ME.uid,active:true});b.update(gref(),{joinCode:c});if(G.joinCode)b.update(db.collection('joinCodes').doc(G.joinCode),{active:false});
+  return b.commit().then(function(){logA('Join code changed',c);$('sCode').value='';toast('Join code changed ✓')})}).catch(fail)}
 function copyCode(){var c=G.joinCode||'';if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){toast('Code copied')});else toast(c)}
-function shareCode(){var t='Join our group "'+(G.name||'')+'" on Mess Ledger. Sign up at '+location.href.split('#')[0]+' and use join code: '+(G.joinCode||'');window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
-function backup(){var blob=new Blob([JSON.stringify({group:G,members:members,expenses:exps,months:mdocs,exportedAt:new Date().toISOString()},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mess_ledger_backup_'+today()+'.json';a.click()}
+function shareCode(){var t='Join our group "'+(G.name||'')+'" on Mess Ledger.\nOpen '+location.href.split('#')[0]+' , create an account and use join code: '+(G.joinCode||'');window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+function restoreExp(id){col('expenses').doc(id).update({deleted:false}).then(function(){logA('Expense restored','');toast('Restored ✓')}).catch(fail)}
+function loadLog(){if(!ADMIN)return;$('logList').innerHTML='<div class="small">Loading…</div>';
+ col('log').orderBy('ts','desc').limit(100).get().then(function(q){$('logList').innerHTML=q.docs.length?q.docs.map(function(d){var x=d.data(),t=new Date(x.ts);return'<div class="it"><div class="n"><div>'+esc(x.action)+'</div><div class="m">'+esc(x.detail||'')+'</div><div class="m">'+esc(x.user)+' · '+t.toLocaleDateString()+' '+t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</div></div></div>'}).join(''):'<div class="small">No activity yet.</div>'}).catch(fail)}
+function backup(){var blob=new Blob([JSON.stringify({group:G,members:members,expenses:exps,bills:bills,payments:pays,months:mdocs,exportedAt:new Date().toISOString()},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mess_ledger_backup_'+today()+'.json';a.click()}
 function importLegacy(){if(!confirm('Import data from the old version into this group? Do this only once.'))return;
  Promise.all([db.collection('members').get(),db.collection('expenses').get(),db.collection('months').get()]).then(function(r){
-  var ops=[];r[0].docs.forEach(function(d){ops.push([col('members').doc(d.id),{name:d.data().name,createdAt:d.data().createdAt||0}])});
-  r[1].docs.forEach(function(d){var x=d.data();ops.push([col('expenses').doc(d.id),{date:x.date,item:x.item,amt:+x.amt,by:x.by,createdBy:ME.uid,createdAt:x.createdAt||0,deleted:false,imported:true}])});
-  r[2].docs.forEach(function(d){ops.push([col('months').doc(d.id),d.data()])});
-  var chain=Promise.resolve();for(var i=0;i<ops.length;i+=400){(function(part){chain=chain.then(function(){var b=db.batch();part.forEach(function(o){b.set(o[0],o[1])});return b.commit()})})(ops.slice(i,i+400))}
-  return chain.then(function(){toast('Imported '+ops.length+' records ✓')});
- }).catch(fail)}
+  var ops=[];r[0].docs.forEach(function(d){ops.push(['set',col('members').doc(d.id),{name:d.data().name,createdAt:d.data().createdAt||0,legacy:true}])});
+  r[1].docs.forEach(function(d){var x=d.data();ops.push(['set',col('expenses').doc(d.id),{date:x.date,item:x.item,amt:+x.amt,by:x.by,cat:'Other',createdBy:ME.uid,createdAt:x.createdAt||0,deleted:false,imported:true}])});
+  r[2].docs.forEach(function(d){ops.push(['set',col('months').doc(d.id),d.data()])});
+  return chunkCommit(ops).then(function(){logA('Old data imported',ops.length+' records');toast('Imported '+ops.length+' records ✓')})}).catch(fail)}
+
+/* ---------- CSV ---------- */
+function stmtCsv(){var c=compute(cur),h=['Member','Days','Mess','Rent','Electricity','Water','Wi-Fi','Other','Previous','Total','Bought','Net','Received','Remaining','Status'];
+ var rows=[h].concat(c.rows.map(function(r){return[r.name,r.days,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),n2(r.recv),n2(r.rem),r.st]}));
+ dl('Statement_'+cur+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n'))}
+function expCsv(){var c=compute(cur),rows=[['Date','Item','Category','Paid by','Amount (SAR)']].concat(c.ex.map(function(e){return[e.date,e.item,e.cat||'',mname(e.by),n2(e.amt)]}));
+ dl('Expenses_'+cur+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n'))}
 
 /* ---------- PDF ---------- */
 function PW(d){return d.internal.pageSize.getWidth()}
@@ -407,34 +654,37 @@ function footer(doc,d){var n=d.pageNumber;doc._f=doc._f||{};if(doc._f[n])return;
 var HS={fillColor:[29,107,79],textColor:255,fontStyle:'bold'};
 function tblOpts(doc,o){o.headStyles=HS;o.alternateRowStyles={fillColor:[243,247,244]};o.didDrawPage=function(d){footer(doc,d)};return o}
 function receipt(doc,c,r){doc.addPage('a4','portrait');pdfHead(doc,'Member Receipt - '+r.name,mtitle(c.m)+(c.due?'   |   Payment due: '+c.due:''));
- var net=r.net,rows=[['Days in mess',String(r.days)],['Mess rate per day',n2(c.rate)+' SAR'],['Mess share (days x rate)',n2(r.mess)],['Rent share',n2(r.rent)],['Electricity share',n2(r.elec)],['Water share',n2(r.water)],['Wi-Fi share',n2(r.wifi)],['Previous balance',n2(r.prev)],['Total charges',n2(r.total)],['Less: purchases paid by you','-'+n2(r.spent)],[net>0.005?'NET AMOUNT PAYABLE':'NET AMOUNT RECEIVABLE',n2(Math.abs(net))+' SAR']];
- doc.autoTable(tblOpts(doc,{startY:44,head:[['Description','Amount (SAR)']],body:rows,styles:{fontSize:10,cellPadding:2.6},columnStyles:{1:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&(d.row.index===8||d.row.index===10))d.cell.styles.fontStyle='bold'}}));
- var y=doc.lastAutoTable.finalY+8;doc.setFontSize(10);doc.text('Status: '+statusOf(r,c),14,y);
+ var rows=[['Days in mess',String(r.days)],['Mess rate per day',n2(c.rate)+' SAR'],['Mess share (days x rate)',n2(r.mess)],['Rent share',n2(r.rent)],['Electricity share',n2(r.elec)],['Water share',n2(r.water)],['Wi-Fi share',n2(r.wifi)]];
+ r.items.forEach(function(i){rows.push([i.name,n2(i.amt)])});
+ var bi=rows.length;rows.push(['Previous balance',n2(r.prev)],['Total charges',n2(r.total)],['Less: purchases paid by you','-'+n2(r.spent)],[r.net>0.005?'NET AMOUNT PAYABLE':'NET AMOUNT RECEIVABLE',n2(Math.abs(r.net))+' SAR']);
+ if(r.due>0.005){rows.push(['Payment received',n2(r.recv)+' SAR'],['Remaining balance',n2(r.rem)+' SAR'])}
+ doc.autoTable(tblOpts(doc,{startY:44,head:[['Description','Amount (SAR)']],body:rows,styles:{fontSize:10,cellPadding:2.6},columnStyles:{1:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&(d.row.index===bi+1||d.row.index===bi+3))d.cell.styles.fontStyle='bold'}}));
+ var y=doc.lastAutoTable.finalY+8;doc.setFontSize(10);doc.text('Status: '+r.st,14,y);
  var mine=c.ex.filter(function(e){return e.by===r.id});
  if(mine.length){doc.setFontSize(11);doc.text('Purchases made by '+r.name,14,y+9);
   var tot=mine.reduce(function(s,e){return s+(+e.amt||0)},0),b=mine.map(function(e){return[e.date,e.item,n2(e.amt)]});b.push(['','Total',n2(tot)]);
   doc.autoTable(tblOpts(doc,{startY:y+12,head:[['Date','Item','Amount (SAR)']],body:b,styles:{fontSize:9,cellPadding:2},columnStyles:{2:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===b.length-1)d.cell.styles.fontStyle='bold'}}))}}
 function monthPdf(m){if(!window.jspdf){toast('PDF library not loaded. Check internet.');return}
  var c=compute(m),doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
- pdfHead(doc,'Monthly Statement - '+mtitle(m),'Total mess: '+n2(c.mess)+' SAR   |   Total days: '+c.days+'   |   Rate per day: '+n2(c.rate)+' SAR   |   Bills: '+n2(c.bills)+' SAR'+(c.due?'   |   Due date: '+c.due:''));
- var T={days:0,mess:0,rent:0,elec:0,water:0,wifi:0,prev:0,total:0,spent:0,net:0};
- var body=c.rows.map(function(r,i){for(var k in T)T[k]+=r[k];return[i+1,r.name,r.days,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),statusOf(r,c)]});
- body.push(['','Total',T.days,n2(T.mess),n2(T.rent),n2(T.elec),n2(T.water),n2(T.wifi),n2(T.prev),n2(T.total),n2(T.spent),n2(T.net),'']);
- doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Member','Days','Mess','Rent','Electricity','Water','Wi-Fi','Prev. Bal.','Total','Paid by','Net','Status']],body:body,styles:{fontSize:8.5,halign:'right',cellPadding:2},columnStyles:{1:{halign:'left'},12:{halign:'left'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===body.length-1)d.cell.styles.fontStyle='bold'}}));
+ pdfHead(doc,'Monthly Statement - '+mtitle(m),'Total mess: '+n2(c.mess)+' SAR   |   Total days: '+c.days+'   |   Rate per day: '+n2(c.rate)+' SAR   |   Bills & charges: '+n2(c.bills)+' SAR'+(c.due?'   |   Due date: '+c.due:''));
+ var T={days:0,mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,recv:0};
+ var body=c.rows.map(function(r,i){for(var k in T)T[k]+=r[k];return[i+1,r.name,r.days,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),n2(r.recv),r.st]});
+ body.push(['','Total',T.days,n2(T.mess),n2(T.rent),n2(T.elec),n2(T.water),n2(T.wifi),n2(T.other),n2(T.prev),n2(T.total),n2(T.spent),n2(T.net),n2(T.recv),'']);
+ doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Member','Days','Mess','Rent','Elec.','Water','Wi-Fi','Other','Prev.','Total','Bought','Net','Received','Status']],body:body,styles:{fontSize:7.5,halign:'right',cellPadding:1.8},columnStyles:{1:{halign:'left'},14:{halign:'left'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===body.length-1)d.cell.styles.fontStyle='bold'}}));
  doc.setFontSize(8.5);doc.setTextColor(100,110,104);doc.text('Net > 0: amount payable by the member.   Net < 0: amount receivable by the member.   All amounts in SAR.',14,doc.lastAutoTable.finalY+6);
  doc.addPage('a4','landscape');pdfHead(doc,'Purchase details - '+mtitle(m),c.ex.length+' entries');
- var eb=c.ex.map(function(e,i){return[i+1,e.date,e.item,mname(e.by),n2(e.amt)]});eb.push(['','','','Total',n2(c.mess)]);
- doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Date','Item','Paid by','Amount (SAR)']],body:eb,styles:{fontSize:9,cellPadding:2},columnStyles:{4:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===eb.length-1)d.cell.styles.fontStyle='bold'}}));
+ var eb=c.ex.map(function(e,i){return[i+1,e.date,e.item,e.cat||'',mname(e.by),n2(e.amt)]});eb.push(['','','','','Total',n2(c.mess)]);
+ doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Date','Item','Category','Paid by','Amount (SAR)']],body:eb,styles:{fontSize:9,cellPadding:2},columnStyles:{5:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===eb.length-1)d.cell.styles.fontStyle='bold'}}));
  c.rows.forEach(function(r){receipt(doc,c,r)});
  doc.save('Statement_'+(G.name||'Group').replace(/\s+/g,'_')+'_'+m+'.pdf');toast('PDF downloading...')}
 function sixPdf(){if(!window.jspdf){toast('PDF library not loaded. Check internet.');return}
  var ms=last6().reverse(),cs=ms.map(compute),doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
  pdfHead(doc,'6-Month Summary Report',mtitle(ms[0])+'  to  '+mtitle(ms[5]));
- var tm=0,tb=0,tn=0,rows=cs.map(function(c){var due=c.rows.reduce(function(s,r){return s+(r.net>0?r.net:0)},0),paid=c.rows.reduce(function(s,r){return s+(r.net>0&&r.paid?r.net:0)},0);tm+=c.mess;tb+=c.bills;tn+=due;return[mtitle(c.m),c.ex.length,c.days,n2(c.mess),n2(c.rate),n2(c.bills),n2(due),n2(paid),n2(due-paid)]});
- rows.push(['Total','','',n2(tm),'',n2(tb),n2(tn),'','']);
- doc.autoTable(tblOpts(doc,{startY:42,head:[['Month','Entries','Days','Mess total','Rate/day','Bills','To collect','Collected','Pending']],body:rows,styles:{fontSize:9,halign:'right',cellPadding:2},columnStyles:{0:{halign:'left'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===rows.length-1)d.cell.styles.fontStyle='bold'}}));
+ var tm=0,tb=0,tn=0,tr=0,rows=cs.map(function(c){tm+=c.mess;tb+=c.bills;tn+=c.toCollect;tr+=c.received;return[mtitle(c.m),c.ex.length,c.days,n2(c.mess),n2(c.rate),n2(c.bills),n2(c.toCollect),n2(c.received),n2(c.remaining)]});
+ rows.push(['Total','','',n2(tm),'',n2(tb),n2(tn),n2(tr),n2(Math.max(0,tn-tr))]);
+ doc.autoTable(tblOpts(doc,{startY:42,head:[['Month','Entries','Days','Mess total','Rate/day','Bills & charges','To collect','Received','Remaining']],body:rows,styles:{fontSize:9,halign:'right',cellPadding:2},columnStyles:{0:{halign:'left'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===rows.length-1)d.cell.styles.fontStyle='bold'}}));
  var y=doc.lastAutoTable.finalY+10;doc.setFontSize(12);doc.text('Member-wise net (positive = payable, negative = receivable) - SAR',14,y);
- var tot=members.map(function(){return 0}),mb=members.map(function(m,i){var row=[m.name];cs.forEach(function(c){var r=c.rows.find(function(x){return x.id===m.id});var v=r?r.net:0;tot[i]+=v;row.push(n2(v))});row.push(n2(tot[i]));return row});
+ var vis=members.filter(function(m){return !m.removed}),tot=vis.map(function(){return 0}),mb=vis.map(function(m,i){var row=[m.name];cs.forEach(function(c){var r=c.rows.find(function(x){return x.id===m.id});var v=r?r.net:0;tot[i]+=v;row.push(n2(v))});row.push(n2(tot[i]));return row});
  doc.autoTable(tblOpts(doc,{startY:y+3,head:[['Member'].concat(ms.map(mtitle)).concat(['Total'])],body:mb,styles:{fontSize:8.5,halign:'right',cellPadding:2},columnStyles:{0:{halign:'left'}}}));
  doc.save('6_Month_Report_'+(G.name||'Group').replace(/\s+/g,'_')+'.pdf');toast('PDF downloading...')}
 setMode('login');
