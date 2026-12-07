@@ -4,185 +4,440 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Shega Kitchen Hisab</title>
+<meta name="theme-color" content="#145a40">
+<title>Mess Ledger</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--tx:#1f2a24;--mu:#6b7770;--ac:#1d6b4f;--acx:#fff;--bd:#dcdad2;--bad:#b3261e}
-@media (prefers-color-scheme:dark){:root{--bg:#151a17;--card:#1e2521;--tx:#e8ece9;--mu:#9aa6a0;--ac:#4fb68d;--acx:#08140e;--bd:#33403a;--bad:#f2867f}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 80px}
-header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto}
-h1{font-size:20px;margin:0}.sub{color:var(--mu);font-size:12px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;padding:12px 4px;border:0;background:none;color:var(--mu);font-size:14px;font-weight:600}nav button.on{color:var(--ac)}
-main{padding:8px 12px;max-width:720px;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
-label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
-input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px}
-input:disabled{opacity:.7}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;background:var(--ac);color:var(--acx);font-size:16px;font-weight:700;margin-top:12px}
-.btn.s{background:none;border:1px solid var(--bd);color:var(--tx);font-weight:500}
-.lo{padding:6px 10px;border:1px solid var(--bd);background:none;border-radius:8px;color:var(--tx);font-size:13px}
-.it{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd)}.it:last-child{border:0}
-.it .n{flex:1}.it .m{color:var(--mu);font-size:13px}
-.x{border:0;background:none;color:var(--bad);font-size:20px;padding:4px 8px}
-.tot{display:flex;justify-content:space-between;font-weight:700;padding-top:8px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
-th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:600}
-.neg{color:var(--ac)}.pos{color:var(--bad)}.hide{display:none}
+:root{--bg:#f3f5f2;--card:#fff;--tx:#17231d;--mu:#66756d;--ac:#1d6b4f;--acx:#fff;--bd:#e0e6e2;--bad:#c0392b;--ok:#1d8a5c;--warn:#b7791f;--sh:0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#19211d;--tx:#e8eeea;--mu:#93a39a;--ac:#3fb487;--acx:#06130d;--bd:#2b3731;--bad:#f2867f;--ok:#59c79b;--warn:#e0b04f;--sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;padding-bottom:84px}
+.hide{display:none!important}
+.top{background:linear-gradient(135deg,#145a40,#2a8d68);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:18px;margin:0;font-weight:700}.top .s{font-size:12px;opacity:.85}
+.chip{display:flex;align-items:center;gap:8px;font-size:12px;text-align:right}.chip b{display:block;font-size:13px}
+.lo{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:var(--sh)}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:700}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+input,select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;min-width:0;max-width:100%}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;min-height:48px}
+input:disabled,select:disabled{opacity:.6}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:var(--ac);color:var(--acx);font-size:16px;font-weight:700;margin-top:14px}
+.btn.s{background:transparent;border:1px solid var(--bd);color:var(--tx);font-weight:600}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px;margin:0}
+.btn.red{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.mstep{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px;margin-bottom:12px;box-shadow:var(--sh)}
+.mstep button{width:42px;height:38px;border:0;background:var(--bg);border-radius:9px;font-size:18px;color:var(--tx)}.mstep span{font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;box-shadow:var(--sh)}
+.stat .k{font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.stat .v{font-size:20px;font-weight:800;margin-top:2px}.stat .v small{font-size:12px;font-weight:600;color:var(--mu)}
+.it{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd)}.it:last-child{border:0}
+.it .n{flex:1;min-width:0}.it .n div:first-child{font-weight:600}
+.m{color:var(--mu);font-size:12px}.amt{font-weight:800}
+.ed{border:0;background:var(--bg);border-radius:8px;padding:7px 9px;color:var(--mu);font-size:14px}
+.tot{display:flex;justify-content:space-between;font-weight:800;padding-top:12px;font-size:16px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:640px}
+th,td{padding:8px 7px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-weight:700;background:var(--bg);font-size:11px;text-transform:uppercase}
+tr.me td{background:rgba(42,141,104,.12);font-weight:700}
+.pos{color:var(--bad)}.neg{color:var(--ok)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}
+.b-ok{background:rgba(29,138,92,.15);color:var(--ok)}.b-bad{background:rgba(192,57,43,.15);color:var(--bad)}.b-w{background:rgba(183,121,31,.15);color:var(--warn)}
 .chk{display:flex;align-items:center;gap:6px;font-size:13px}.chk input{width:auto}
-.small{font-size:12px;color:var(--mu)}.err{color:var(--bad);font-size:14px;margin-top:8px}
-#login{max-width:420px;margin:60px auto;padding:0 14px}
+.small{font-size:12px;color:var(--mu)}
+.note{background:rgba(183,121,31,.12);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:18px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;padding:9px 2px 10px;border:0;background:none;color:var(--mu);font-size:11px;font-weight:600;position:relative}
+nav button i{display:block;font-style:normal;font-size:20px;line-height:1.2}nav button.on{color:var(--ac)}
+nav .dot{position:absolute;top:4px;right:calc(50% - 22px);background:var(--bad);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px;font-weight:700}
+.page{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 32px) 16px 24px}
+.brand{text-align:center;margin-bottom:18px}.brand .lg{font-size:44px}.brand h1{margin:4px 0 2px;font-size:22px}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:6px}
+.seg button{flex:1;border:0;background:none;padding:9px;border-radius:8px;font-weight:700;color:var(--mu);font-size:14px}
+.seg button.on{background:var(--card);color:var(--ac);box-shadow:var(--sh)}
+.link{background:none;border:0;color:var(--ac);font-size:13px;font-weight:600;padding:8px 0}
+.pw{text-align:center;color:var(--mu);font-size:12px;margin:18px 0 4px;letter-spacing:.3px}.pw b{color:var(--ac)}
+.code{font-size:26px;font-weight:800;letter-spacing:5px;text-align:center;padding:10px;background:var(--bg);border-radius:10px;margin:6px 0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#modal .sheet{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#17231d;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.sec-t{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin:16px 4px 8px}
 </style>
 </head>
 <body>
-<div id="login" class="hide">
-  <div class="card"><h1>🍲 Shega Kitchen Hisab</h1><div class="sub">Ibn Al Arabi – Manfuhah</div>
-    <label>Email</label><input id="lEmail" type="email" autocomplete="username">
-    <label>Password</label><input id="lPass" type="password" autocomplete="current-password">
-    <button class="btn" onclick="doLogin()">Login</button><div class="err" id="lErr"></div>
-    <div class="small" style="margin-top:10px">Account admin banata hai. Login nahi hai to admin se kaho.</div></div>
-</div>
-<div id="app" class="hide">
-<header><div><h1>🍲 Shega Kitchen Hisab</h1><div class="sub" id="who"></div></div><button class="lo" onclick="auth.signOut()">Logout</button></header>
-<main>
-<section id="t-daily">
+
+<div id="auth" class="page hide">
+  <div class="brand"><div class="lg">🍲</div><h1>Mess Ledger</h1><div class="small">Shared kitchen &amp; household expense manager</div></div>
   <div class="card">
-    <div class="row"><div><label>Tareekh</label><input type="date" id="dDate"></div><div><label>Raqam (SAR)</label><input type="number" id="dAmt" inputmode="decimal" placeholder="0"></div></div>
-    <label>Saman / Item</label><input id="dItem" placeholder="e.g. Chawal, Gosht, Sabzi">
-    <label>Kis ne liya (Paid by)</label><select id="dBy"></select>
-    <button class="btn" onclick="addExp()">+ Kharcha Save Karo</button>
+    <div class="seg"><button id="aTabL" class="on" onclick="setMode('login')">Sign In</button><button id="aTabS" onclick="setMode('signup')">Create Account</button></div>
+    <div id="fName" class="hide"><label>Full name</label><input id="aName" autocomplete="name" placeholder="e.g. Ahmed Yar"></div>
+    <label>Email</label><input id="aEmail" type="email" autocomplete="username" inputmode="email">
+    <label>Password</label><input id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+    <button class="btn" id="aBtn" onclick="authSubmit()">Sign In</button>
+    <div class="err" id="aErr"></div>
+    <button class="link" id="aForgot" onclick="forgot()">Forgot password?</button>
   </div>
-  <div class="card"><label>Mahina</label><input type="month" id="dMonth" onchange="renderDaily()">
-    <div id="dList"></div><div class="tot"><span>Kul Kharcha</span><span id="dTot">0</span></div></div>
-</section>
-<section id="t-month" class="hide">
-  <div class="card"><label>Mahina</label><input type="month" id="mMonth" onchange="renderMonth()">
-    <div class="row"><div><label>Shega Rent (kul)</label><input type="number" id="bRent" inputmode="decimal" onchange="saveBills()"></div><div><label>Bijli (kul)</label><input type="number" id="bElec" inputmode="decimal" onchange="saveBills()"></div></div>
-    <div class="row"><div><label>Pani (kul)</label><input type="number" id="bWater" inputmode="decimal" onchange="saveBills()"></div><div><label>Wifi (kul)</label><input type="number" id="bWifi" inputmode="decimal" onchange="saveBills()"></div></div>
-    <label>Aakhri tareekh (Due date)</label><input type="date" id="mDue" onchange="mset({due:this.value})">
-    <div class="small" style="margin-top:6px">Bills "Bills" tick wale logon me barabar taqseem hongy. Ye sab sirf admin badal sakta hai.</div></div>
-  <div class="card"><b>Har bande ke din / pichla balance</b><div id="mInputs"></div></div>
-  <div class="card"><div class="small" id="mRate"></div>
-    <div class="scroll"><table id="mTable"></table></div>
-    <div class="small" style="margin-top:6px">Net &gt; 0 = us ne dene hain (laal). Net &lt; 0 = us ke paise wapis banty hain (hara).</div>
-    <button class="btn" onclick="makePdf()">📄 Monthly PDF Nikalo</button></div>
-</section>
-<section id="t-set" class="hide">
-  <div class="card"><b>Members</b><div id="memList"></div>
-    <div id="memAdmin"><label>Naya naam</label><input id="newMem" placeholder="Naam likho"><button class="btn s" onclick="addMem()">+ Member Add</button>
-    <button class="btn s" id="seedBtn" onclick="seed()">Purane 11 naam daalo</button></div></div>
-  <div class="card"><b>Backup</b><div class="small">Data online (Firebase) me mehfooz hai. Ek extra copy file me bhi le sakty ho.</div>
-    <button class="btn s" onclick="backup()">Backup File Download</button></div>
-</section>
-</main>
-<nav><button id="n-daily" class="on" onclick="tab('daily')">✏️ Rozana</button><button id="n-month" onclick="tab('month')">📊 Mahina</button><button id="n-set" onclick="tab('set')">👥 Members</button></nav>
+  <div class="pw">Powered by <b>Mubashir Habib</b></div>
 </div>
+
+<div id="onboard" class="page hide">
+  <div class="brand"><div class="lg">👋</div><h1>Welcome</h1><div class="small" id="obWho"></div></div>
+  <div class="card"><h2>Create a new group</h2><div class="small">For your own flat / room. You become the group admin.</div>
+    <label>Group name</label><input id="gName" placeholder="e.g. Shega Flat 1">
+    <button class="btn" onclick="createGroup()">Create Group</button></div>
+  <div class="card"><h2>Join an existing group</h2><div class="small">Ask your group admin for the 6-character join code.</div>
+    <label>Join code</label><input id="gCode" placeholder="e.g. K7M2QX" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:3px">
+    <button class="btn s" onclick="joinGroup()">Request to Join</button></div>
+  <div class="err" id="obErr"></div>
+  <button class="btn s" onclick="auth.signOut()">Sign Out</button>
+  <div class="pw">Powered by <b>Mubashir Habib</b></div>
+</div>
+
+<div id="pending" class="page hide">
+  <div class="brand"><div class="lg">⏳</div><h1 id="pTitle">Awaiting approval</h1></div>
+  <div class="card"><div id="pText" style="font-size:14px"></div>
+    <button class="btn s" onclick="auth.signOut()">Sign Out</button></div>
+  <div class="pw">Powered by <b>Mubashir Habib</b></div>
+</div>
+
+<div id="app" class="hide">
+<div class="top"><div><h1 id="gTitle">Mess Ledger</h1><div class="s">Shared expense ledger · SAR</div></div>
+  <div class="chip"><div><b id="chipName"></b><span id="chipRole"></span></div><button class="lo" onclick="auth.signOut()">Sign Out</button></div></div>
+<main>
+
+<section id="t-daily">
+  <div class="mstep"><button onclick="shiftM(-1)">‹</button><span class="mlabel"></span><button onclick="shiftM(1)">›</button></div>
+  <div class="stats" id="dStats"></div>
+  <div class="card"><h2>Add Expense</h2>
+    <div id="noLink" class="note hide">Your account is not linked to a member yet. Please contact your group admin.</div>
+    <div id="lockedNote" class="note hide">This month is closed. Only the admin can reopen it.</div>
+    <div class="row"><div><label>Date</label><input type="date" id="dDate"></div><div><label>Amount (SAR)</label><input type="number" id="dAmt" inputmode="decimal" placeholder="0.00"></div></div>
+    <label>Item</label><input id="dItem" placeholder="e.g. Rice, Meat, Vegetables">
+    <label>Paid by</label><select id="dBy"></select>
+    <button class="btn" onclick="addExp()">Save Expense</button>
+    <div class="small" id="lockNote" style="margin-top:8px"></div>
+  </div>
+  <div class="card"><h2>Expenses this month</h2><div id="dList"></div><div class="tot"><span>Total</span><span id="dTot">0.00 SAR</span></div></div>
+</section>
+
+<section id="t-month" class="hide">
+  <div class="mstep"><button onclick="shiftM(-1)">‹</button><span class="mlabel"></span><button onclick="shiftM(1)">›</button></div>
+  <div id="myCard"></div>
+  <div class="card"><h2>Monthly Bills (SAR)</h2>
+    <div class="row"><div><label>Rent</label><input type="number" id="bRent" inputmode="decimal" onchange="saveBills()"></div><div><label>Electricity</label><input type="number" id="bElec" inputmode="decimal" onchange="saveBills()"></div></div>
+    <div class="row"><div><label>Water</label><input type="number" id="bWater" inputmode="decimal" onchange="saveBills()"></div><div><label>Wi-Fi</label><input type="number" id="bWifi" inputmode="decimal" onchange="saveBills()"></div></div>
+    <label>Payment due date</label><input type="date" id="mDue" onchange="mset({due:this.value})">
+    <div class="small" style="margin-top:6px">Bills are split equally among members marked “Bills”.</div></div>
+  <div class="card hide" id="daysCard"><h2>Days &amp; Previous Balance</h2><div id="mInputs"></div></div>
+  <div class="card"><h2>Monthly Statement</h2><div class="small" id="mRate"></div>
+    <div class="scroll"><table id="mTable"></table></div>
+    <div class="small" style="margin-top:8px">Net &gt; 0: amount payable by the member. Net &lt; 0: amount receivable.</div>
+    <button class="btn" onclick="monthPdf(cur)">Download Statement (PDF)</button>
+    <button class="btn s hide" id="lockBtn" onclick="toggleLock()"></button></div>
+</section>
+
+<section id="t-rec" class="hide">
+  <div class="sec-t">Last 6 months</div>
+  <div id="recList"></div>
+  <button class="btn" onclick="sixPdf()">Download 6-Month Report (PDF)</button>
+  <div class="small" style="margin:10px 4px">All records are stored securely online and are never deleted. This list shows the latest 6 months; use ‹ › in the Statement tab to open older months.</div>
+</section>
+
+<section id="t-admin" class="hide">
+  <div class="sec-t">Group join code</div>
+  <div class="card"><div class="small">Share this code with your roommates so they can join your group.</div><div class="code" id="jcode"></div>
+    <div class="row"><button class="btn s sm" onclick="copyCode()">Copy</button><button class="btn sm" onclick="shareCode()">Share on WhatsApp</button></div></div>
+  <div class="sec-t">Join requests</div><div class="card" id="pendBox"></div>
+  <div class="sec-t">Accounts</div><div class="card" id="userBox"></div>
+  <div class="sec-t">Members</div>
+  <div class="card"><div id="memList"></div>
+    <label>Add member</label><input id="newMem" placeholder="Member name"><button class="btn s" onclick="addMem()">+ Add Member</button></div>
+  <div class="sec-t">Deleted entries (recoverable)</div><div class="card" id="delBox"></div>
+  <div class="sec-t">Data &amp; backup</div>
+  <div class="card"><div class="small">Your data is stored online (Firebase). Entries are never permanently erased: “delete” only hides them. You can also download a full backup file.</div>
+    <button class="btn s" onclick="backup()">Download Full Backup</button>
+    <button class="btn s hide" id="impBtn" onclick="importLegacy()">Import data from old version</button></div>
+</section>
+<div class="pw">Powered by <b>Mubashir Habib</b></div>
+</main>
+<nav>
+  <button id="n-daily" class="on" onclick="tab('daily')"><i>✏️</i>Expenses</button>
+  <button id="n-month" onclick="tab('month')"><i>📊</i>Statement</button>
+  <button id="n-rec" onclick="tab('rec')"><i>🗂️</i>Records</button>
+  <button id="n-admin" class="hide" onclick="tab('admin')"><i>🛠️</i>Admin<span class="dot hide" id="pendDot">0</span></button>
+</nav>
+</div>
+
+<div id="modal" class="hide" onclick="if(event.target===this)closeModal()"><div class="sheet">
+  <h2 style="margin:0 0 4px">Edit expense</h2>
+  <div class="row"><div><label>Date</label><input type="date" id="eDate"></div><div><label>Amount (SAR)</label><input type="number" id="eAmt" inputmode="decimal"></div></div>
+  <label>Item</label><input id="eItem"><label>Paid by</label><select id="eBy"></select>
+  <button class="btn" onclick="saveEdit()">Save Changes</button>
+  <div class="row"><button class="btn s red" onclick="delEdit()">Delete</button><button class="btn s" onclick="closeModal()">Cancel</button></div>
+</div></div>
+<div id="toast"></div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 <script>
-/* ====== YAHAN APNI FIREBASE CONFIG PASTE KARO ====== */
 var firebaseConfig={apiKey:"AIzaSyAOs6_f6_iIRGtywuaf9ppp1pWw9AXwXHM",authDomain:"kitchen-expenses.firebaseapp.com",projectId:"kitchen-expenses",storageBucket:"kitchen-expenses.firebasestorage.app",messagingSenderId:"519385991234",appId:"1:519385991234:web:9ad311016088a4861105db"};
-var ADMIN_EMAIL="bashubaloch7@gmail.com"; /* apni admin email likho (wahi jo Firebase Authentication me hai) */
-/* ===================================================== */
+var LEGACY_ADMIN="bashubaloch7@gmail.com";
+var CREDIT="Powered by Mubashir Habib";
 firebase.initializeApp(firebaseConfig);
 var auth=firebase.auth(),db=firebase.firestore();
-var ME=null,ADMIN=false,members=[],exps=[],mdocs={},unsubs=[];
-var DEF=['Tahir','Khan zeb','Saifullah','Mubashir','Osama','Ahmadyar','Paras Khan','Muhammad Awais','Shehriyar','Murad','Azmat Ali'];
+var ME=null,UD=null,GID=null,G={},ADMIN=false,members=[],exps=[],mdocs={},users=[],unsubs=[],userUnsub=null,started=false,mode='login',editId=null,curTab='daily';
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function $(i){return document.getElementById(i)}
 function n2(v){return (Math.round((+v||0)*100)/100).toFixed(2)}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function mname(id){var m=members.find(function(x){return x.id===id});return m?m.name:'?'}
-function fail(e){console.error(e);alert('Masla: '+(e.code==='permission-denied'?'Is kaam ki ijazat nahi.':e.message))}
-function doLogin(){$('lErr').textContent='';auth.signInWithEmailAndPassword($('lEmail').value.trim(),$('lPass').value).catch(function(){$('lErr').textContent='Email ya password ghalat hai.'})}
+var cur=today().slice(0,7);
+function mtitle(m){var a=m.split('-');return MN[+a[1]-1]+' '+a[0]}
+function mshift(m,d){var a=m.split('-'),x=new Date(+a[0],+a[1]-1+d,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')}
+function last6(){var o=[];for(var i=0;i<6;i++)o.push(mshift(today().slice(0,7),-i));return o}
+function mname(id){var m=members.find(function(x){return x.id===id});return m?m.name:'—'}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2400)}
+function fail(e){console.error(e);toast(e&&e.code==='permission-denied'?'You do not have permission for this action':'Error: '+(e&&e.message||e))}
+function myMid(){return UD&&UD.memberId||''}
+function gref(){return db.collection('groups').doc(GID)}
+function col(n){return gref().collection(n)}
+
+/* ---------- AUTH ---------- */
+function show(id){['auth','onboard','pending','app'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+function setMode(m){mode=m;$('aTabL').classList.toggle('on',m==='login');$('aTabS').classList.toggle('on',m==='signup');$('fName').classList.toggle('hide',m==='login');
+ $('aBtn').textContent=m==='login'?'Sign In':'Create Account';$('aForgot').classList.toggle('hide',m!=='login');$('aErr').textContent='';$('aPass').autocomplete=m==='login'?'current-password':'new-password'}
+function authErr(e){var c=e&&e.code||'',t='Something went wrong. Please try again.';
+ if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))t='Incorrect email or password.';
+ else if(c==='auth/email-already-in-use')t='This email is already registered. Please sign in.';
+ else if(c==='auth/weak-password')t='Password must be at least 6 characters.';
+ else if(c==='auth/invalid-email')t='Please enter a valid email address.';
+ else if(c==='auth/too-many-requests')t='Too many attempts. Please try again later.';
+ else if(c==='auth/network-request-failed')t='Check your internet connection.';
+ $('aErr').textContent=t}
+function authSubmit(){var e=$('aEmail').value.trim(),p=$('aPass').value,n=$('aName').value.trim();$('aErr').textContent='';
+ if(!e||!p){$('aErr').textContent='Enter your email and password.';return}
+ if(mode==='login'){auth.signInWithEmailAndPassword(e,p).catch(authErr);return}
+ if(!n){$('aErr').textContent='Enter your full name.';return}
+ auth.createUserWithEmailAndPassword(e,p).then(function(c){return c.user.updateProfile({displayName:n})}).then(function(){var u=auth.currentUser;if(u)$('obWho').textContent=u.displayName||u.email}).catch(authErr)}
+function forgot(){var e=$('aEmail').value.trim();if(!e){$('aErr').textContent='Enter your email first, then tap “Forgot password?”.';return}
+ auth.sendPasswordResetEmail(e).then(function(){$('aErr').textContent='';toast('Password reset link sent to your email')}).catch(authErr)}
+function stopAll(){unsubs.forEach(function(f){try{f()}catch(e){}});unsubs=[];started=false;members=[];exps=[];mdocs={};users=[];G={};GID=null}
+
 auth.onAuthStateChanged(function(u){
- unsubs.forEach(function(f){f()});unsubs=[];
- if(!u){$('app').classList.add('hide');$('login').classList.remove('hide');return}
- ME=u;ADMIN=(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();
- $('login').classList.add('hide');$('app').classList.remove('hide');
- $('who').textContent=u.email+(ADMIN?' (Admin)':'');
- $('memAdmin').classList.toggle('hide',!ADMIN);
- unsubs.push(db.collection('members').onSnapshot(function(s){members=s.docs.map(function(d){return{id:d.id,name:d.data().name,at:d.data().createdAt||0}}).sort(function(a,b){return a.at-b.at});fillBy();refresh()},fail));
- unsubs.push(db.collection('expenses').onSnapshot(function(s){exps=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail));
- unsubs.push(db.collection('months').onSnapshot(function(s){mdocs={};s.docs.forEach(function(d){mdocs[d.id]=d.data()});refresh()},fail));
+ if(userUnsub){userUnsub();userUnsub=null}
+ stopAll();
+ if(!u){ME=null;UD=null;ADMIN=false;show('auth');return}
+ ME=u;
+ userUnsub=db.collection('users').doc(u.uid).onSnapshot(function(s){
+  var d=s.exists?s.data():null;
+  if(!d||!d.groupId){UD=null;$('obWho').textContent=u.displayName||u.email;show('onboard');return}
+  UD=d;ADMIN=d.role==='admin'&&d.status==='approved';
+  if(d.status==='approved'){if(!started||GID!==d.groupId){stopAll();enter(d.groupId)}else refresh()}
+  else{stopAll();show('pending');var r=d.status==='rejected';$('pTitle').textContent=r?'Access removed':'Awaiting approval';
+   $('pText').textContent=r?'Your access to this group was removed by the admin. Please contact your group admin.':'Your request has been sent to the group admin. You can add expenses after approval. Please check back shortly.'}
+ },fail);
 });
-function refresh(){renderDaily();renderMem();var a=document.activeElement;if(a&&a.tagName==='INPUT'&&$('t-month').contains(a))calcTable();else renderMonth()}
-function tab(t){['daily','month','set'].forEach(function(x){$('t-'+x).classList.toggle('hide',x!==t);$('n-'+x).classList.toggle('on',x===t)});refresh()}
-function fillBy(){var s=$('dBy'),v=s.value;s.innerHTML=members.map(function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'}).join('');if(v)s.value=v}
-/* ---- members ---- */
-function addMem(){var v=$('newMem').value.trim();if(!v)return;db.collection('members').add({name:v,createdAt:Date.now()}).then(function(){$('newMem').value=''}).catch(fail)}
-function seed(){if(members.length&&!confirm('Naam pehle se hain, phir bhi daalen?'))return;DEF.forEach(function(n,i){db.collection('members').add({name:n,createdAt:Date.now()+i}).catch(fail)})}
-function delMem(id){if(exps.some(function(e){return e.by===id})){alert('Is ke kharchay saved hain, delete nahi ho sakta.');return}
- if(confirm('Member delete karna hai?'))db.collection('members').doc(id).delete().catch(fail)}
-function renderMem(){$('memList').innerHTML=members.map(function(m){return'<div class="it"><div class="n">'+esc(m.name)+'</div>'+(ADMIN?'<button class="x" onclick="delMem(\''+m.id+'\')">×</button>':'')+'</div>'}).join('');$('seedBtn').classList.toggle('hide',members.length>0)}
-/* ---- daily ---- */
-function addExp(){var a=parseFloat($('dAmt').value),it=$('dItem').value.trim(),by=$('dBy').value;
- if(!a||a<=0){alert('Raqam likho');return}if(!it){alert('Saman ka naam likho');return}if(!by){alert('Pehle members add karo');return}
- var dt=$('dDate').value||today();
- db.collection('expenses').add({date:dt,item:it,amt:a,by:by,createdBy:ME.uid,createdAt:Date.now()}).then(function(){$('dAmt').value='';$('dItem').value='';$('dMonth').value=dt.slice(0,7)}).catch(fail)}
-function delExp(id){if(confirm('Ye kharcha delete karna hai?'))db.collection('expenses').doc(id).delete().catch(fail)}
-function monthExp(m){return exps.filter(function(e){return(e.date||'').slice(0,7)===m}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.createdAt||0)-(b.createdAt||0)})}
-function renderDaily(){var m=$('dMonth').value,l=monthExp(m),t=0;
- $('dList').innerHTML=l.length?l.slice().reverse().map(function(e){t+=e.amt;var can=ADMIN||e.createdBy===ME.uid;return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' • '+esc(mname(e.by))+'</div></div><b>'+n2(e.amt)+'</b>'+(can?'<button class="x" onclick="delExp(\''+e.id+'\')">×</button>':'')+'</div>'}).join(''):'<div class="small" style="padding:10px 0">Is mahine koi kharcha nahi.</div>';
- $('dTot').textContent=n2(t)+' SAR'}
-/* ---- month ---- */
-function curM(){return $('mMonth').value}
-function md(){return mdocs[curM()]||{}}
-function mset(o){if(!ADMIN)return;db.collection('months').doc(curM()).set(o,{merge:true}).catch(fail)}
+function enter(gid){started=true;GID=gid;show('app');
+ $('chipName').textContent=UD.name||ME.displayName||ME.email;$('chipRole').textContent=ADMIN?'Admin':'Member';
+ $('n-admin').classList.toggle('hide',!ADMIN);$('dDate').value=today();
+ unsubs.push(gref().onSnapshot(function(s){G=s.data()||{};$('gTitle').textContent=G.name||'Mess Ledger';refresh()},fail));
+ unsubs.push(col('members').onSnapshot(function(s){members=s.docs.map(function(d){return Object.assign({id:d.id,at:d.data().createdAt||0},d.data())}).sort(function(a,b){return a.at-b.at});refresh()},fail));
+ unsubs.push(col('expenses').onSnapshot(function(s){exps=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail));
+ unsubs.push(col('months').onSnapshot(function(s){mdocs={};s.docs.forEach(function(d){mdocs[d.id]=d.data()});refresh()},fail));
+ if(ADMIN)unsubs.push(db.collection('users').where('groupId','==',gid).onSnapshot(function(s){users=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail));
+}
+function genCode(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function createGroup(){var n=$('gName').value.trim();$('obErr').textContent='';if(!n){$('obErr').textContent='Enter a group name.';return}
+ var gid=db.collection('groups').doc().id,uname=ME.displayName||ME.email.split('@')[0];
+ (function tryCode(k){var code=genCode();db.collection('joinCodes').doc(code).get().then(function(d){
+  if(d.exists&&k<5)return tryCode(k+1);
+  var b=db.batch(),now=Date.now();
+  b.set(db.collection('users').doc(ME.uid),{email:(ME.email||'').toLowerCase(),name:uname,groupId:gid,role:'admin',status:'approved',createdAt:now});
+  b.set(db.collection('groups').doc(gid),{name:n,ownerUid:ME.uid,joinCode:code,currency:'SAR',createdAt:now});
+  b.set(db.collection('joinCodes').doc(code),{groupId:gid,ownerUid:ME.uid});
+  return b.commit().then(function(){var mid=db.collection('groups').doc(gid).collection('members').doc();
+   return mid.set({name:uname,createdAt:now}).then(function(){return db.collection('users').doc(ME.uid).update({memberId:mid.id})})});
+ }).catch(function(e){$('obErr').textContent='Could not create the group. '+(e.message||'')})})(0)}
+function joinGroup(){var c=$('gCode').value.trim().toUpperCase();$('obErr').textContent='';if(c.length<4){$('obErr').textContent='Enter the join code.';return}
+ db.collection('joinCodes').doc(c).get().then(function(d){if(!d.exists){$('obErr').textContent='Invalid join code.';return}
+  return db.collection('users').doc(ME.uid).set({email:(ME.email||'').toLowerCase(),name:ME.displayName||ME.email.split('@')[0],groupId:d.data().groupId,role:'member',status:'pending',createdAt:Date.now()})
+ }).catch(function(e){$('obErr').textContent='Could not send request. '+(e.message||'')})}
+
+/* ---------- NAV ---------- */
+function tab(t){curTab=t;['daily','month','rec','admin'].forEach(function(x){$('t-'+x).classList.toggle('hide',x!==t);$('n-'+x).classList.toggle('on',x===t)});refresh();window.scrollTo(0,0)}
+function shiftM(d){cur=mshift(cur,d);refresh()}
+function refresh(){if(!started)return;
+ document.querySelectorAll('.mlabel').forEach(function(e){e.textContent=mtitle(cur)});
+ fillBy();
+ if(curTab==='daily')renderDaily();
+ if(curTab==='month'){var a=document.activeElement;if(a&&a.tagName==='INPUT'&&$('t-month').contains(a))calcTable();else renderMonth()}
+ if(curTab==='rec')renderRec();
+ if(ADMIN){renderAdmin();var p=users.filter(function(u){return u.status==='pending'}).length;$('pendDot').textContent=p;$('pendDot').classList.toggle('hide',!p)}
+}
+
+/* ---------- DATA HELPERS ---------- */
+function md(m){return mdocs[m]||{}}
+function isLocked(m){return !!md(m).locked}
+function dayOf(m,id){var d=(md(m).days||{})[id];return d===undefined?30:d}
+function shareOf(m,id){var s=(md(m).share||{})[id];return s===undefined?true:s}
+function prevOf(m,id){return +((md(m).prev||{})[id])||0}
+function paidOf(m,id){return !!((md(m).paid||{})[id])}
+function monthExp(m){return exps.filter(function(e){return !e.deleted&&(e.date||'').slice(0,7)===m}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.createdAt||0)-(b.createdAt||0)})}
+function activeIn(m,x,ex){return !x.archived||ex.some(function(e){return e.by===x.id})||((md(m).days||{})[x.id]!==undefined)}
+function compute(m){var b=md(m).bills||{},ex=monthExp(m),ms=members.filter(function(x){return activeIn(m,x,ex)});
+ var mess=ex.reduce(function(s,e){return s+(+e.amt||0)},0),days=ms.reduce(function(s,x){return s+(+dayOf(m,x.id)||0)},0),rate=days>0?mess/days:0;
+ var cnt=ms.filter(function(x){return shareOf(m,x.id)}).length||1;
+ var per={rent:(+b.rent||0)/cnt,elec:(+b.elec||0)/cnt,water:(+b.water||0)/cnt,wifi:(+b.wifi||0)/cnt};
+ var rows=ms.map(function(x){var sh=shareOf(m,x.id),dy=+dayOf(m,x.id)||0;
+  var r={id:x.id,name:x.name,days:dy,mess:dy*rate,rent:sh?per.rent:0,elec:sh?per.elec:0,water:sh?per.water:0,wifi:sh?per.wifi:0,prev:prevOf(m,x.id),paid:paidOf(m,x.id),spent:ex.filter(function(e){return e.by===x.id}).reduce(function(s,e){return s+(+e.amt||0)},0)};
+  r.total=r.mess+r.rent+r.elec+r.water+r.wifi+r.prev;r.net=r.total-r.spent;return r});
+ var bills=(+b.rent||0)+(+b.elec||0)+(+b.water||0)+(+b.wifi||0);
+ return{m:m,mess:mess,days:days,rate:rate,rows:rows,ex:ex,due:md(m).due||'',bills:bills}}
+function late(c){return c.due&&today()>c.due}
+function statusOf(r,c){if(r.net<=0.005)return'Receivable';if(r.paid)return'Paid';return late(c)?'OVERDUE':'Pending'}
+
+/* ---------- EXPENSES ---------- */
+function memberOptions(all){return members.filter(function(m){return all||!m.archived}).map(function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'}).join('')}
+function fillBy(){var s=$('dBy'),v=s.value;
+ if(ADMIN){s.innerHTML=memberOptions();s.disabled=false;if(v)s.value=v}
+ else{var mm=myMid();s.innerHTML=mm?'<option value="'+mm+'">'+esc(mname(mm))+'</option>':'<option value="">—</option>';s.disabled=true}
+ $('noLink').classList.toggle('hide',ADMIN||!!myMid());
+ $('lockNote').textContent=ADMIN?'':'🔒 Once saved, an entry can only be edited or deleted by the admin. Please double-check before saving.'}
+function addExp(){var a=parseFloat($('dAmt').value),it=$('dItem').value.trim(),by=ADMIN?$('dBy').value:myMid(),dt=$('dDate').value||today();
+ if(!by){toast('Your account is not linked to a member');return}
+ if(!a||a<=0||a>100000){toast('Enter a valid amount');return}if(!it){toast('Enter the item name');return}
+ if(isLocked(dt.slice(0,7))&&!ADMIN){toast('This month is closed');return}
+ col('expenses').add({date:dt,item:it,amt:a,by:by,createdBy:ME.uid,createdAt:Date.now(),deleted:false}).then(function(){$('dAmt').value='';$('dItem').value='';cur=dt.slice(0,7);toast('Expense saved ✓');refresh()}).catch(fail)}
+function renderDaily(){var c=compute(cur),l=c.ex,mine=myMid()?c.rows.find(function(r){return r.id===myMid()}):null;
+ $('lockedNote').classList.toggle('hide',!(isLocked(cur)));
+ $('dStats').innerHTML='<div class="stat"><div class="k">Total expenses</div><div class="v">'+n2(c.mess)+' <small>SAR</small></div></div><div class="stat"><div class="k">Rate per day</div><div class="v">'+n2(c.rate)+' <small>SAR</small></div></div>'+
+  (mine?'<div class="stat"><div class="k">'+(mine.net>0?'You owe':'You get back')+'</div><div class="v '+(mine.net>0?'pos':'neg')+'">'+n2(Math.abs(mine.net))+' <small>SAR</small></div></div><div class="stat"><div class="k">Paid by you</div><div class="v">'+n2(mine.spent)+' <small>SAR</small></div></div>':
+  '<div class="stat"><div class="k">Entries</div><div class="v">'+l.length+'</div></div><div class="stat"><div class="k">Members</div><div class="v">'+members.filter(function(m){return !m.archived}).length+'</div></div>');
+ $('dList').innerHTML=l.length?l.slice().reverse().map(function(e){return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' · '+esc(mname(e.by))+'</div></div><div class="amt">'+n2(e.amt)+'</div>'+(ADMIN?'<button class="ed" onclick="openEdit(\''+e.id+'\')">✎</button>':'')+'</div>'}).join(''):'<div class="small" style="padding:8px 0">No expenses recorded this month.</div>';
+ $('dTot').textContent=n2(c.mess)+' SAR'}
+function openEdit(id){if(!ADMIN)return;var e=exps.find(function(x){return x.id===id});if(!e)return;editId=id;
+ $('eDate').value=e.date;$('eItem').value=e.item;$('eAmt').value=e.amt;$('eBy').innerHTML=memberOptions(true);$('eBy').value=e.by;$('modal').classList.remove('hide')}
+function closeModal(){$('modal').classList.add('hide');editId=null}
+function saveEdit(){var a=parseFloat($('eAmt').value);if(!a||a<=0){toast('Enter a valid amount');return}
+ col('expenses').doc(editId).update({date:$('eDate').value,item:$('eItem').value.trim(),amt:a,by:$('eBy').value,editedAt:Date.now()}).then(function(){closeModal();toast('Updated ✓')}).catch(fail)}
+function delEdit(){if(!confirm('Delete this expense? It can be restored from Admin → Deleted entries.'))return;
+ col('expenses').doc(editId).update({deleted:true,deletedAt:Date.now(),deletedBy:ME.uid}).then(function(){closeModal();toast('Deleted (recoverable)')}).catch(fail)}
+
+/* ---------- STATEMENT ---------- */
+function mset(o){if(!ADMIN)return;col('months').doc(cur).set(o,{merge:true}).catch(fail)}
 function saveBills(){mset({bills:{rent:$('bRent').value,elec:$('bElec').value,water:$('bWater').value,wifi:$('bWifi').value}})}
-function dayOf(id){var d=(md().days||{})[id];return d===undefined?30:d}
-function shareOf(id){var s=(md().share||{})[id];return s===undefined?true:s}
-function prevOf(id){return +((md().prev||{})[id])||0}
-function paidOf(id){return !!((md().paid||{})[id])}
 function setDay(id,v){var o={};o[id]=v===''?0:parseFloat(v);mset({days:o})}
 function setPrev(id,v){var o={};o[id]=parseFloat(v)||0;mset({prev:o})}
 function setShare(id,c){var o={};o[id]=c;mset({share:o})}
 function setPaid(id,c){var o={};o[id]=c;mset({paid:o})}
-function renderMonth(){var b=md().bills||{},dis=ADMIN?'':' disabled';
- ['Rent','Elec','Water','Wifi'].forEach(function(k){$('b'+k).value=b[k.toLowerCase()]||'';$('b'+k).disabled=!ADMIN});
- $('mDue').value=md().due||'';$('mDue').disabled=!ADMIN;
- $('mInputs').innerHTML=members.map(function(x){return'<div class="it" style="flex-wrap:wrap"><div class="n"><b>'+esc(x.name)+'</b></div><div class="chk"><input type="checkbox"'+dis+(shareOf(x.id)?' checked':'')+' onchange="setShare(\''+x.id+'\',this.checked)">Bills</div><input style="width:70px" type="number" inputmode="decimal"'+dis+' value="'+dayOf(x.id)+'" onchange="setDay(\''+x.id+'\',this.value)"><input style="width:90px" type="number" inputmode="decimal" placeholder="Pichla"'+dis+' value="'+(prevOf(x.id)||'')+'" onchange="setPrev(\''+x.id+'\',this.value)"></div>'}).join('')+'<div class="small" style="margin-top:6px">Har line: Bills tick • Din (mess ke din) • Pichla balance (+ dene hain, − wapis banty hain)</div>';
+function toggleLock(){var nl=!isLocked(cur);mset({locked:nl});toast(nl?'Month closed':'Month reopened')}
+function renderMonth(){var b=md(cur).bills||{},lk=isLocked(cur),ro=!ADMIN||lk;
+ ['Rent','Elec','Water','Wifi'].forEach(function(k){$('b'+k).value=b[k.toLowerCase()]||'';$('b'+k).disabled=ro});
+ $('mDue').value=md(cur).due||'';$('mDue').disabled=ro;$('daysCard').classList.toggle('hide',!ADMIN);
+ $('lockBtn').classList.toggle('hide',!ADMIN);$('lockBtn').textContent=lk?'Reopen this month':'Close this month';
+ if(ADMIN){var ex=monthExp(cur);$('mInputs').innerHTML=members.filter(function(x){return activeIn(cur,x,ex)}).map(function(x){var d=ro?' disabled':'';return'<div class="it" style="flex-wrap:wrap"><div class="n"><b>'+esc(x.name)+'</b></div><label class="chk"><input type="checkbox"'+d+(shareOf(cur,x.id)?' checked':'')+' onchange="setShare(\''+x.id+'\',this.checked)">Bills</label><input style="width:70px" type="number" inputmode="decimal"'+d+' value="'+dayOf(cur,x.id)+'" onchange="setDay(\''+x.id+'\',this.value)"><input style="width:100px" type="number" inputmode="decimal" placeholder="Prev. bal."'+d+' value="'+(prevOf(cur,x.id)||'')+'" onchange="setPrev(\''+x.id+'\',this.value)"></div>'}).join('')+'<div class="small" style="margin-top:8px">Per member: Bills tick · Days in mess · Previous balance (+ payable, − receivable)</div>'}
  calcTable()}
-function compute(){var m=curM(),b=md().bills||{},ex=monthExp(m);
- var mess=ex.reduce(function(s,e){return s+e.amt},0),days=members.reduce(function(s,x){return s+(+dayOf(x.id)||0)},0),rate=days>0?mess/days:0;
- var cnt=members.filter(function(x){return shareOf(x.id)}).length||1;
- var per={rent:(+b.rent||0)/cnt,elec:(+b.elec||0)/cnt,water:(+b.water||0)/cnt,wifi:(+b.wifi||0)/cnt};
- var rows=members.map(function(x){var sh=shareOf(x.id),dy=+dayOf(x.id)||0;
-  var r={id:x.id,name:x.name,days:dy,mess:dy*rate,rent:sh?per.rent:0,elec:sh?per.elec:0,water:sh?per.water:0,wifi:sh?per.wifi:0,prev:prevOf(x.id),paid:paidOf(x.id),spent:ex.filter(function(e){return e.by===x.id}).reduce(function(s,e){return s+e.amt},0)};
-  r.total=r.mess+r.rent+r.elec+r.water+r.wifi+r.prev;r.net=r.total-r.spent;return r});
- return{m:m,mess:mess,days:days,rate:rate,rows:rows,ex:ex,due:md().due||''}}
-function late(c){return c.due&&today()>c.due}
-function statusOf(r,c){if(r.net<=0.005)return'Receives';if(r.paid)return'Paid';return late(c)?'UNPAID - LATE':'Unpaid'}
-function calcTable(){var c=compute();
- $('mRate').textContent='Kul mess kharcha: '+n2(c.mess)+' • Kul din: '+c.days+' • Rate per din: '+n2(c.rate)+' SAR'+(c.due?' • Due: '+c.due:'');
- var h='<tr><th>Naam</th><th>Din</th><th>Mess</th><th>Rent</th><th>Bijli</th><th>Pani</th><th>Wifi</th><th>Pichla</th><th>Total</th><th>Saman</th><th>Net</th><th>Paid</th></tr>';
- var T={mess:0,rent:0,elec:0,water:0,wifi:0,prev:0,total:0,spent:0,net:0,days:0};
- c.rows.forEach(function(r){for(var k in T)T[k]+=r[k];
-  var p=r.net<=0.005?'–':'<label class="chk"><input type="checkbox"'+(ADMIN?'':' disabled')+(r.paid?' checked':'')+' onchange="setPaid(\''+r.id+'\',this.checked)">'+(r.paid?'Paid':late(c)?'<span class="pos">Late</span>':'Baqi')+'</label>';
-  h+='<tr><td>'+esc(r.name)+'</td><td>'+r.days+'</td><td>'+n2(r.mess)+'</td><td>'+n2(r.rent)+'</td><td>'+n2(r.elec)+'</td><td>'+n2(r.water)+'</td><td>'+n2(r.wifi)+'</td><td>'+n2(r.prev)+'</td><td>'+n2(r.total)+'</td><td>'+n2(r.spent)+'</td><td class="'+(r.net>0?'pos':'neg')+'"><b>'+n2(r.net)+'</b></td><td>'+p+'</td></tr>'});
+function calcTable(){var c=compute(cur),mine=myMid();
+ $('mRate').textContent='Total mess: '+n2(c.mess)+' SAR · Total days: '+c.days+' · Rate/day: '+n2(c.rate)+' SAR'+(c.due?' · Due: '+c.due:'')+(isLocked(cur)?' · CLOSED':'');
+ var h='<tr><th>Member</th><th>Days</th><th>Mess</th><th>Rent</th><th>Elec.</th><th>Water</th><th>Wi-Fi</th><th>Prev.</th><th>Total</th><th>Paid by</th><th>Net</th><th>Status</th></tr>';
+ var T={mess:0,rent:0,elec:0,water:0,wifi:0,prev:0,total:0,spent:0,net:0,days:0},myRow=null;
+ c.rows.forEach(function(r){for(var k in T)T[k]+=r[k];if(r.id===mine)myRow=r;
+  var st;if(r.net<=0.005)st='<span class="badge b-w">Receivable</span>';
+  else if(ADMIN)st='<label class="chk"><input type="checkbox"'+(r.paid?' checked':'')+' onchange="setPaid(\''+r.id+'\',this.checked)">'+(r.paid?'Paid':late(c)?'<span class="pos">Overdue</span>':'Pending')+'</label>';
+  else st=r.paid?'<span class="badge b-ok">Paid</span>':late(c)?'<span class="badge b-bad">Overdue</span>':'<span class="badge b-w">Pending</span>';
+  h+='<tr'+(r.id===mine?' class="me"':'')+'><td>'+esc(r.name)+'</td><td>'+r.days+'</td><td>'+n2(r.mess)+'</td><td>'+n2(r.rent)+'</td><td>'+n2(r.elec)+'</td><td>'+n2(r.water)+'</td><td>'+n2(r.wifi)+'</td><td>'+n2(r.prev)+'</td><td>'+n2(r.total)+'</td><td>'+n2(r.spent)+'</td><td class="'+(r.net>0?'pos':'neg')+'"><b>'+n2(r.net)+'</b></td><td>'+st+'</td></tr>'});
  h+='<tr><th>Total</th><th>'+T.days+'</th><th>'+n2(T.mess)+'</th><th>'+n2(T.rent)+'</th><th>'+n2(T.elec)+'</th><th>'+n2(T.water)+'</th><th>'+n2(T.wifi)+'</th><th>'+n2(T.prev)+'</th><th>'+n2(T.total)+'</th><th>'+n2(T.spent)+'</th><th>'+n2(T.net)+'</th><th></th></tr>';
- $('mTable').innerHTML=h}
-function monthTitle(m){var a=m.split('-');return['January','February','March','April','May','June','July','August','September','October','November','December'][+a[1]-1]+' '+a[0]}
-function makePdf(){var c=compute(),J=window.jspdf.jsPDF,doc=new J({orientation:'landscape',unit:'mm',format:'a4'});
- doc.setFontSize(15);doc.text('Ibn Al Arabi - Manfuhah - Shega Expenses',14,14);
- doc.setFontSize(10);doc.text('Month: '+monthTitle(c.m)+'    Mess total: '+n2(c.mess)+' SAR    Total days: '+c.days+'    Rate/day: '+n2(c.rate)+' SAR'+(c.due?'    Due date: '+c.due:''),14,21);
+ $('mTable').innerHTML=h;
+ $('myCard').innerHTML=myRow?'<div class="card"><h2>My Account – '+esc(myRow.name)+'</h2><div class="stats" style="margin:0"><div class="stat"><div class="k">Mess ('+myRow.days+' days)</div><div class="v">'+n2(myRow.mess)+'</div></div><div class="stat"><div class="k">Bills share</div><div class="v">'+n2(myRow.rent+myRow.elec+myRow.water+myRow.wifi)+'</div></div><div class="stat"><div class="k">Paid by you</div><div class="v">'+n2(myRow.spent)+'</div></div><div class="stat"><div class="k">'+(myRow.net>0?'Amount payable':'Amount receivable')+'</div><div class="v '+(myRow.net>0?'pos':'neg')+'">'+n2(Math.abs(myRow.net))+' <small>SAR</small></div></div></div>'+(c.due&&myRow.net>0&&!myRow.paid?'<div class="note" style="margin:10px 0 0">Payment due by '+c.due+(late(c)?' (overdue)':'')+'</div>':'')+'</div>':''}
+
+/* ---------- RECORDS ---------- */
+function renderRec(){$('recList').innerHTML=last6().map(function(m){var c=compute(m),due=c.rows.reduce(function(s,r){return s+(r.net>0?r.net:0)},0),paid=c.rows.reduce(function(s,r){return s+(r.net>0&&r.paid?r.net:0)},0);
+ return'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">'+mtitle(m)+'</h2><span class="badge '+(due>0&&paid<due-0.01?'b-w':'b-ok')+'">'+(due>0?(paid>=due-0.01?'All paid':'Pending '+n2(due-paid)):(isLocked(m)?'Closed':'—'))+'</span></div>'+
+ '<div class="stats" style="margin:10px 0"><div class="stat"><div class="k">Mess expenses</div><div class="v">'+n2(c.mess)+'</div></div><div class="stat"><div class="k">Bills</div><div class="v">'+n2(c.bills)+'</div></div></div><div class="small">'+c.ex.length+' entries · rate/day '+n2(c.rate)+' SAR</div>'+
+ '<div class="row" style="margin-top:10px"><button class="btn s sm" onclick="cur=\''+m+'\';tab(\'month\')">View</button><button class="btn sm" onclick="monthPdf(\''+m+'\')">PDF</button></div></div>'}).join('')}
+
+/* ---------- ADMIN ---------- */
+function renderAdmin(){
+ $('jcode').textContent=G.joinCode||'------';
+ var pend=users.filter(function(u){return u.status==='pending'}),ok=users.filter(function(u){return u.status==='approved'&&u.id!==ME.uid}),rej=users.filter(function(u){return u.status==='rejected'});
+ var linked={};users.forEach(function(u){if(u.memberId&&u.status==='approved')linked[u.memberId]=1});
+ var opts='<option value="">Create new member from name</option>'+members.filter(function(m){return !m.archived&&!linked[m.id]}).map(function(m){return'<option value="'+m.id+'">Link to: '+esc(m.name)+'</option>'}).join('');
+ $('pendBox').innerHTML=pend.length?pend.map(function(u){return'<div class="it" style="flex-wrap:wrap"><div class="n"><div>'+esc(u.name)+'</div><div class="m">'+esc(u.email)+'</div></div><select id="lk_'+u.id+'" style="width:100%;margin:6px 0">'+opts+'</select><button class="btn sm" onclick="approve(\''+u.id+'\')">Approve</button><button class="btn s red sm" onclick="rejectU(\''+u.id+'\')">Reject</button></div>'}).join(''):'<div class="small">No pending requests.</div>';
+ $('userBox').innerHTML=(ok.length||rej.length)?ok.concat(rej).map(function(u){return'<div class="it"><div class="n"><div>'+esc(u.name)+(u.role==='admin'?' <span class="badge b-ok">Admin</span>':'')+'</div><div class="m">'+esc(u.email)+' · '+(u.status==='approved'?'Member: '+esc(mname(u.memberId)):'Removed')+'</div></div>'+(u.role==='admin'?'':(u.status==='approved'?'<button class="btn s red sm" onclick="rejectU(\''+u.id+'\')">Remove</button>':'<button class="btn s sm" onclick="reopenU(\''+u.id+'\')">Restore</button>'))+'</div>'}).join(''):'<div class="small">No other accounts yet.</div>';
+ $('memList').innerHTML=members.map(function(m){return'<div class="it"><div class="n"><div>'+esc(m.name)+'</div>'+(m.archived?'<div class="m">Archived</div>':'')+'</div><button class="ed" onclick="toggleArchive(\''+m.id+'\','+(m.archived?'false':'true')+')">'+(m.archived?'Restore':'Archive')+'</button></div>'}).join('')||'<div class="small">No members yet.</div>';
+ var del=exps.filter(function(e){return e.deleted}).sort(function(a,b){return(b.deletedAt||0)-(a.deletedAt||0)}).slice(0,30);
+ $('delBox').innerHTML=del.length?del.map(function(e){return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' · '+esc(mname(e.by))+' · '+n2(e.amt)+' SAR</div></div><button class="btn s sm" onclick="restoreExp(\''+e.id+'\')">Restore</button></div>'}).join(''):'<div class="small">No deleted entries.</div>';
+ $('impBtn').classList.toggle('hide',(ME.email||'').toLowerCase()!==LEGACY_ADMIN)}
+function approve(uid){var u=users.find(function(x){return x.id===uid}),sel=$('lk_'+uid).value;
+ function done(mid){db.collection('users').doc(uid).update({status:'approved',memberId:mid}).then(function(){toast('Approved ✓')}).catch(fail)}
+ if(sel)done(sel);else col('members').add({name:u.name,createdAt:Date.now()}).then(function(r){done(r.id)}).catch(fail)}
+function rejectU(uid){if(confirm('Remove this account’s access?'))db.collection('users').doc(uid).update({status:'rejected'}).catch(fail)}
+function reopenU(uid){db.collection('users').doc(uid).update({status:'approved'}).catch(fail)}
+function addMem(){var v=$('newMem').value.trim();if(!v)return;col('members').add({name:v,createdAt:Date.now()}).then(function(){$('newMem').value=''}).catch(fail)}
+function toggleArchive(id,a){col('members').doc(id).update({archived:a}).catch(fail)}
+function restoreExp(id){col('expenses').doc(id).update({deleted:false}).then(function(){toast('Restored ✓')}).catch(fail)}
+function copyCode(){var c=G.joinCode||'';if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){toast('Code copied')});else toast(c)}
+function shareCode(){var t='Join our group "'+(G.name||'')+'" on Mess Ledger. Sign up at '+location.href.split('#')[0]+' and use join code: '+(G.joinCode||'');window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+function backup(){var blob=new Blob([JSON.stringify({group:G,members:members,expenses:exps,months:mdocs,exportedAt:new Date().toISOString()},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mess_ledger_backup_'+today()+'.json';a.click()}
+function importLegacy(){if(!confirm('Import data from the old version into this group? Do this only once.'))return;
+ Promise.all([db.collection('members').get(),db.collection('expenses').get(),db.collection('months').get()]).then(function(r){
+  var ops=[];r[0].docs.forEach(function(d){ops.push([col('members').doc(d.id),{name:d.data().name,createdAt:d.data().createdAt||0}])});
+  r[1].docs.forEach(function(d){var x=d.data();ops.push([col('expenses').doc(d.id),{date:x.date,item:x.item,amt:+x.amt,by:x.by,createdBy:ME.uid,createdAt:x.createdAt||0,deleted:false,imported:true}])});
+  r[2].docs.forEach(function(d){ops.push([col('months').doc(d.id),d.data()])});
+  var chain=Promise.resolve();for(var i=0;i<ops.length;i+=400){(function(part){chain=chain.then(function(){var b=db.batch();part.forEach(function(o){b.set(o[0],o[1])});return b.commit()})})(ops.slice(i,i+400))}
+  return chain.then(function(){toast('Imported '+ops.length+' records ✓')});
+ }).catch(fail)}
+
+/* ---------- PDF ---------- */
+function PW(d){return d.internal.pageSize.getWidth()}
+function PH(d){return d.internal.pageSize.getHeight()}
+function pdfHead(doc,title,sub){var w=PW(doc);doc.setFillColor(29,107,79);doc.rect(0,0,w,22,'F');doc.setTextColor(255,255,255);doc.setFontSize(16);doc.text(G.name||'Mess Ledger',14,10);doc.setFontSize(9);doc.text('Shared Expense Statement  |  Currency: Saudi Riyal (SAR)',14,16);
+ doc.setTextColor(25,35,29);doc.setFontSize(13);doc.text(title,14,32);doc.setFontSize(9);doc.setTextColor(100,110,104);doc.text(sub,14,38);doc.setTextColor(25,35,29)}
+function footer(doc,d){var n=d.pageNumber;doc._f=doc._f||{};if(doc._f[n])return;doc._f[n]=1;var w=PW(doc),h=PH(doc);doc.setFontSize(8);doc.setTextColor(125,133,128);doc.text(CREDIT,14,h-7);doc.text('Generated '+today()+'   |   Page '+n,w-14,h-7,{align:'right'})}
+var HS={fillColor:[29,107,79],textColor:255,fontStyle:'bold'};
+function tblOpts(doc,o){o.headStyles=HS;o.alternateRowStyles={fillColor:[243,247,244]};o.didDrawPage=function(d){footer(doc,d)};return o}
+function receipt(doc,c,r){doc.addPage('a4','portrait');pdfHead(doc,'Member Receipt - '+r.name,mtitle(c.m)+(c.due?'   |   Payment due: '+c.due:''));
+ var net=r.net,rows=[['Days in mess',String(r.days)],['Mess rate per day',n2(c.rate)+' SAR'],['Mess share (days x rate)',n2(r.mess)],['Rent share',n2(r.rent)],['Electricity share',n2(r.elec)],['Water share',n2(r.water)],['Wi-Fi share',n2(r.wifi)],['Previous balance',n2(r.prev)],['Total charges',n2(r.total)],['Less: purchases paid by you','-'+n2(r.spent)],[net>0.005?'NET AMOUNT PAYABLE':'NET AMOUNT RECEIVABLE',n2(Math.abs(net))+' SAR']];
+ doc.autoTable(tblOpts(doc,{startY:44,head:[['Description','Amount (SAR)']],body:rows,styles:{fontSize:10,cellPadding:2.6},columnStyles:{1:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&(d.row.index===8||d.row.index===10))d.cell.styles.fontStyle='bold'}}));
+ var y=doc.lastAutoTable.finalY+8;doc.setFontSize(10);doc.text('Status: '+statusOf(r,c),14,y);
+ var mine=c.ex.filter(function(e){return e.by===r.id});
+ if(mine.length){doc.setFontSize(11);doc.text('Purchases made by '+r.name,14,y+9);
+  var tot=mine.reduce(function(s,e){return s+(+e.amt||0)},0),b=mine.map(function(e){return[e.date,e.item,n2(e.amt)]});b.push(['','Total',n2(tot)]);
+  doc.autoTable(tblOpts(doc,{startY:y+12,head:[['Date','Item','Amount (SAR)']],body:b,styles:{fontSize:9,cellPadding:2},columnStyles:{2:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===b.length-1)d.cell.styles.fontStyle='bold'}}))}}
+function monthPdf(m){if(!window.jspdf){toast('PDF library not loaded. Check internet.');return}
+ var c=compute(m),doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+ pdfHead(doc,'Monthly Statement - '+mtitle(m),'Total mess: '+n2(c.mess)+' SAR   |   Total days: '+c.days+'   |   Rate per day: '+n2(c.rate)+' SAR   |   Bills: '+n2(c.bills)+' SAR'+(c.due?'   |   Due date: '+c.due:''));
  var T={days:0,mess:0,rent:0,elec:0,water:0,wifi:0,prev:0,total:0,spent:0,net:0};
  var body=c.rows.map(function(r,i){for(var k in T)T[k]+=r[k];return[i+1,r.name,r.days,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),statusOf(r,c)]});
  body.push(['','Total',T.days,n2(T.mess),n2(T.rent),n2(T.elec),n2(T.water),n2(T.wifi),n2(T.prev),n2(T.total),n2(T.spent),n2(T.net),'']);
- doc.autoTable({startY:26,head:[['#','Name','Days','Mess','Rent','Electricity','Water','Wifi','Prev. Balance','Total','Bought','Net to Pay','Status']],body:body,styles:{fontSize:8.5,halign:'right'},columnStyles:{1:{halign:'left'},12:{halign:'left'}},headStyles:{fillColor:[29,107,79]},didParseCell:function(d){if(d.row.index===body.length-1)d.cell.styles.fontStyle='bold'}});
- doc.setFontSize(9);doc.text('Net > 0: amount to be paid by member.  Net < 0: amount to be received by member.',14,doc.lastAutoTable.finalY+6);
- doc.addPage();doc.setFontSize(13);doc.text('Daily purchase details - '+monthTitle(c.m),14,14);
+ doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Member','Days','Mess','Rent','Electricity','Water','Wi-Fi','Prev. Bal.','Total','Paid by','Net','Status']],body:body,styles:{fontSize:8.5,halign:'right',cellPadding:2},columnStyles:{1:{halign:'left'},12:{halign:'left'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===body.length-1)d.cell.styles.fontStyle='bold'}}));
+ doc.setFontSize(8.5);doc.setTextColor(100,110,104);doc.text('Net > 0: amount payable by the member.   Net < 0: amount receivable by the member.   All amounts in SAR.',14,doc.lastAutoTable.finalY+6);
+ doc.addPage('a4','landscape');pdfHead(doc,'Purchase details - '+mtitle(m),c.ex.length+' entries');
  var eb=c.ex.map(function(e,i){return[i+1,e.date,e.item,mname(e.by),n2(e.amt)]});eb.push(['','','','Total',n2(c.mess)]);
- doc.autoTable({startY:19,head:[['#','Date','Item','Bought by','Amount (SAR)']],body:eb,styles:{fontSize:9},columnStyles:{4:{halign:'right'}},headStyles:{fillColor:[29,107,79]},didParseCell:function(d){if(d.row.index===eb.length-1)d.cell.styles.fontStyle='bold'}});
- doc.save('Shega_Expense_'+c.m+'.pdf')}
-function backup(){var blob=new Blob([JSON.stringify({members:members,expenses:exps,months:mdocs},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shega_backup_'+today()+'.json';a.click()}
-$('dDate').value=today();$('dMonth').value=today().slice(0,7);$('mMonth').value=today().slice(0,7);
+ doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Date','Item','Paid by','Amount (SAR)']],body:eb,styles:{fontSize:9,cellPadding:2},columnStyles:{4:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===eb.length-1)d.cell.styles.fontStyle='bold'}}));
+ c.rows.forEach(function(r){receipt(doc,c,r)});
+ doc.save('Statement_'+(G.name||'Group').replace(/\s+/g,'_')+'_'+m+'.pdf');toast('PDF downloading...')}
+function sixPdf(){if(!window.jspdf){toast('PDF library not loaded. Check internet.');return}
+ var ms=last6().reverse(),cs=ms.map(compute),doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+ pdfHead(doc,'6-Month Summary Report',mtitle(ms[0])+'  to  '+mtitle(ms[5]));
+ var tm=0,tb=0,tn=0,rows=cs.map(function(c){var due=c.rows.reduce(function(s,r){return s+(r.net>0?r.net:0)},0),paid=c.rows.reduce(function(s,r){return s+(r.net>0&&r.paid?r.net:0)},0);tm+=c.mess;tb+=c.bills;tn+=due;return[mtitle(c.m),c.ex.length,c.days,n2(c.mess),n2(c.rate),n2(c.bills),n2(due),n2(paid),n2(due-paid)]});
+ rows.push(['Total','','',n2(tm),'',n2(tb),n2(tn),'','']);
+ doc.autoTable(tblOpts(doc,{startY:42,head:[['Month','Entries','Days','Mess total','Rate/day','Bills','To collect','Collected','Pending']],body:rows,styles:{fontSize:9,halign:'right',cellPadding:2},columnStyles:{0:{halign:'left'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===rows.length-1)d.cell.styles.fontStyle='bold'}}));
+ var y=doc.lastAutoTable.finalY+10;doc.setFontSize(12);doc.text('Member-wise net (positive = payable, negative = receivable) - SAR',14,y);
+ var tot=members.map(function(){return 0}),mb=members.map(function(m,i){var row=[m.name];cs.forEach(function(c){var r=c.rows.find(function(x){return x.id===m.id});var v=r?r.net:0;tot[i]+=v;row.push(n2(v))});row.push(n2(tot[i]));return row});
+ doc.autoTable(tblOpts(doc,{startY:y+3,head:[['Member'].concat(ms.map(mtitle)).concat(['Total'])],body:mb,styles:{fontSize:8.5,halign:'right',cellPadding:2},columnStyles:{0:{halign:'left'}}}));
+ doc.save('6_Month_Report_'+(G.name||'Group').replace(/\s+/g,'_')+'.pdf');toast('PDF downloading...')}
+setMode('login');
 </script>
 </body>
 </html>
