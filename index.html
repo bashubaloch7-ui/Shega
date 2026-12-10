@@ -118,12 +118,12 @@ tr.me td{background:rgba(42,141,104,.12);font-weight:700}
 
 <div id="onboard" class="page hide">
   <div class="brand"><div class="lg">👋</div><h1>Welcome</h1><div class="small" id="obWho"></div></div>
-  <div class="card"><h2>Create a new group</h2><div class="small">For your own flat / room. You become the group admin.</div>
-    <label>Group name</label><input id="gName" placeholder="e.g. Shega Flat 1">
-    <button class="btn" onclick="createGroup()">Create Group</button></div>
-  <div class="card"><h2>Join an existing group</h2><div class="small">Ask your group admin for the join code.</div>
+  <div class="card"><h2>Enter join code</h2><div class="small">Ask your group admin for the join code.</div>
     <label>Join code</label><input id="gCode" placeholder="e.g. K7M2QX" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:3px">
-    <button class="btn s" onclick="joinGroup()">Request to Join</button></div>
+    <button class="btn" onclick="joinGroup()">Request to Join</button></div>
+  <details class="card"><summary>I am an admin: create a new group</summary><div class="small">For your own flat / room. You become the group admin.</div>
+    <label>Group name</label><input id="gName" placeholder="e.g. Shega Flat 1">
+    <button class="btn" onclick="createGroup()">Create Group</button></details>
   <div class="err" id="obErr"></div>
   <button class="btn s" onclick="auth.signOut()">Sign Out</button>
   <div class="pw foot"></div>
@@ -140,6 +140,7 @@ tr.me td{background:rgba(42,141,104,.12);font-weight:700}
   <div class="sbrand"><span id="sGroup">Mess Ledger</span><small>Shared expense ledger · SAR</small></div>
   <button class="sitem on" data-t="summary" onclick="tab('summary')"><i>🏠</i>Summary</button>
   <button class="sitem" data-t="add" onclick="tab('add')"><i>➕</i>Add Expense</button>
+  <button class="sitem" data-t="menu" onclick="tab('menu')"><i>🍽️</i>Weekly Menu</button>
   <button class="sitem" data-t="statement" onclick="tab('statement')"><i>📊</i>Statement</button>
   <button class="sitem" data-t="bills" onclick="tab('bills')"><i>🧾</i>Shared Bills</button>
   <button class="sitem" data-t="dues" onclick="tab('dues')"><i>💰</i>Dues &amp; Payments</button>
@@ -154,7 +155,7 @@ tr.me td{background:rgba(42,141,104,.12);font-weight:700}
   <div class="ssep">More</div>
   <button class="sitem" data-t="help" onclick="tab('help')"><i>❓</i>Help &amp; About</button>
   <button class="sitem" onclick="auth.signOut()"><i>🚪</i>Sign Out</button>
-  <div class="sfoot">Powered by <b>Mubashir Habib</b><br><a href="https://wa.me/966554317612" target="_blank" rel="noopener">WhatsApp +966 55 431 7612</a></div>
+  <div class="sfoot">Powered by <b>Mubashir Habib</b><br>Version 7<br><a href="https://wa.me/966554317612" target="_blank" rel="noopener">WhatsApp +966 55 431 7612</a></div>
 </aside>
 <div id="scrim" class="hide" onclick="toggleSide(false)"></div>
 
@@ -164,8 +165,13 @@ tr.me td{background:rgba(42,141,104,.12);font-weight:700}
 
 <main class="main">
 
+<section id="t-menu" class="hide"><div class="small" style="margin-bottom:10px">Tick one dish for each day. The dish with the most ticks is selected.</div><div id="menuBox"></div></section>
+
 <section id="t-summary">
+  <style>#ticker{overflow:hidden;white-space:nowrap}#tickTxt{display:inline-block;padding-left:100%;font-weight:600;color:var(--ac);animation:tick 15s linear infinite}@keyframes tick{to{transform:translateX(-100%)}}@media (prefers-reduced-motion:reduce){#ticker{white-space:normal}#tickTxt{animation:none;padding:0}}</style>
+  <div class="card hide" id="ticker"><span id="tickTxt" dir="auto"></span></div>
   <div class="mstep"><button onclick="shiftM(-1)">‹</button><span class="mlabel"></span><button onclick="shiftM(1)">›</button></div>
+  <div class="card hide" id="todayMenu"></div>
   <div class="stats s3" id="sumStats"></div>
   <div class="card"><b>Daily expenses (SAR)</b><div id="dayChart" style="display:flex;gap:4px;overflow-x:auto;margin-top:10px"></div></div>
   <div class="card"><b>Paid vs Dues</b><div id="pie" style="margin:10px 0"></div><div id="balList"></div></div>
@@ -257,6 +263,7 @@ tr.me td{background:rgba(42,141,104,.12);font-weight:700}
 </section>
 
 <section id="t-settings" class="hide">
+  <div class="card"><h2>Home screen message</h2><div class="small">Scrolls on everyone’s Home. Leave empty to hide.</div><input id="sNotice" maxlength="200"><button class="btn s" onclick="saveNotice()">Save message</button></div>
   <div class="card"><h2>Group</h2><label>Group name</label><input id="sName"><button class="btn s" onclick="saveGroupName()">Save name</button></div>
   <div class="card"><h2>Join code</h2><div class="small">Share this code with roommates. You can set your own code (4–12 letters/numbers).</div>
     <div class="code" id="jcode"></div>
@@ -285,7 +292,7 @@ tr.me td{background:rgba(42,141,104,.12);font-weight:700}
     <a class="btn wa" href="https://wa.me/966554317612" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
 </section>
 
-<div class="pw">Powered by <b>Mubashir Habib</b><br><a href="https://wa.me/966554317612" target="_blank" rel="noopener">WhatsApp: +966 55 431 7612</a></div>
+<div class="pw">Powered by <b>Mubashir Habib</b><br>Version 7<br><a href="https://wa.me/966554317612" target="_blank" rel="noopener">WhatsApp: +966 55 431 7612</a></div>
 </main>
 </div>
 
@@ -327,7 +334,7 @@ firebase.initializeApp(firebaseConfig);
 var auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue;
 var pendingCred=null,pendingEmail='',ME=null,UD=null,GID=null,G={},ADMIN=false,members=[],exps=[],mdocs={},bills=[],pays=[],users=[],unsubs=[],winUnsubs=[],userUnsub=null,started=false,mode='login',editId=null,curTab='summary',payFor=null,mergeFor=null;
 var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-var TITLES={summary:'Summary',add:'Add Expense',statement:'Statement',bills:'Shared Bills',dues:'Dues & Payments',records:'Records',reports:'Reports',members:'Members',requests:'Join Requests',log:'Activity Log',settings:'Settings',backup:'Backup',help:'Help & About'};
+var votes=[],TITLES={menu:'Weekly Menu',summary:'Summary',add:'Add Expense',statement:'Statement',bills:'Shared Bills',dues:'Dues & Payments',records:'Records',reports:'Reports',members:'Members',requests:'Join Requests',log:'Activity Log',settings:'Settings',backup:'Backup',help:'Help & About'};
 var ADMIN_TABS={requests:1,log:1,settings:1,backup:1};
 function $(i){return document.getElementById(i)}
 function n2(v){return (Math.round((+v||0)*100)/100).toFixed(2)}
@@ -346,7 +353,7 @@ function myMid(){return UD&&UD.memberId||''}
 function gref(){return db.collection('groups').doc(GID)}
 function col(n){return gref().collection(n)}
 function logA(action,detail){if(!GID||!ME)return;col('log').add({ts:Date.now(),uid:ME.uid,user:(UD&&UD.name)||ME.email,action:action,detail:detail||''}).catch(function(){})}
-document.querySelectorAll('.foot').forEach(function(e){e.innerHTML='Powered by <b>Mubashir Habib</b><br><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp: '+WA_TXT+'</a>'});
+document.querySelectorAll('.foot').forEach(function(e){e.innerHTML='Powered by <b>Mubashir Habib</b><br>Version 7<br><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp: '+WA_TXT+'</a>'});
 function dl(name,text,type){var b=new Blob([text],{type:type||'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)}
 function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 
@@ -378,7 +385,7 @@ function googleLogin(){$('aErr').textContent='';var p=new firebase.auth.GoogleAu
   else authErr(e)})}
 function forgot(){var e=$('aEmail').value.trim();if(!e){$('aErr').textContent='Enter your email first, then tap “Forgot password?”.';return}
  auth.sendPasswordResetEmail(e).then(function(){$('aErr').textContent='';toast('Password reset link sent to your email')}).catch(authErr)}
-function stopAll(){unsubs.forEach(function(f){try{f()}catch(e){}});winUnsubs.forEach(function(f){try{f()}catch(e){}});unsubs=[];winUnsubs=[];started=false;members=[];exps=[];mdocs={};bills=[];pays=[];users=[];G={};GID=null}
+function stopAll(){unsubs.forEach(function(f){try{f()}catch(e){}});winUnsubs.forEach(function(f){try{f()}catch(e){}});unsubs=[];winUnsubs=[];started=false;members=[];exps=[];mdocs={};bills=[];pays=[];users=[];votes=[];G={};GID=null}
 
 auth.onAuthStateChanged(function(u){
  if(userUnsub){userUnsub();userUnsub=null}
@@ -407,10 +414,12 @@ function enter(gid){started=true;GID=gid;show('app');
  unsubs.push(col('members').onSnapshot(function(s){members=s.docs.map(function(d){return Object.assign({id:d.id,at:d.data().createdAt||0},d.data())}).sort(function(a,b){return a.at-b.at});refresh()},fail));
  unsubs.push(col('months').onSnapshot(function(s){mdocs={};s.docs.forEach(function(d){mdocs[d.id]=d.data()});refresh()},fail));
  subWindow();
+ unsubs.push(col('votes').where('date','>=',today()).onSnapshot(function(q){votes=q.docs.map(function(d){return d.data()});refresh()},fail));
  if(ADMIN)unsubs.push(db.collection('users').where('groupId','==',gid).onSnapshot(function(s){users=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});refresh()},fail));
  tab('summary')}
 function genCode(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
 function createGroup(){var n=$('gName').value.trim();$('obErr').textContent='';if(!n){$('obErr').textContent='Enter a group name.';return}
+ if(!confirm('This creates a NEW group and makes you its admin. To join your flat, press Cancel and enter the join code. Create new group?'))return;
  var gid=db.collection('groups').doc().id,uname=ME.displayName||ME.email.split('@')[0];
  (function tryCode(k){var code=genCode();db.collection('joinCodes').doc(code).get().then(function(d){
   if(d.exists&&k<5)return tryCode(k+1);
@@ -436,8 +445,10 @@ function shiftM(d){cur=mshift(cur,d);ensureWindow(cur);refresh()}
 function refresh(){if(!started)return;
  document.querySelectorAll('.mlabel').forEach(function(e){e.textContent=mtitle(cur)});
  fillBy();fillCats();
+ var nt=G.notice||'';$('ticker').classList.toggle('hide',!nt);if($('tickTxt').textContent!==nt){$('tickTxt').textContent=nt;$('tickTxt').style.animationDuration=Math.max(12,nt.length/5)+'s'}
  var t=curTab;
- if(t==='summary')renderSummary();
+ if(t==='summary'){renderSummary();drawToday()}
+ if(t==='menu')renderMenu();
  if(t==='add')renderDaily();
  if(t==='statement'){var a=document.activeElement;if(a&&a.tagName==='INPUT'&&$('t-statement').contains(a))calcTable();else renderMonth()}
  if(t==='bills')renderBills();
@@ -505,6 +516,25 @@ function drawDaily(c){var p=c.m.split('-'),n=new Date(+p[0],+p[1],0).getDate(),v
  var tot=c.received+c.remaining,pc=tot>0.005?c.received/tot*100:0;
  $('pie').innerHTML=tot>0.005?'<div style="display:flex;align-items:center;gap:18px"><div role="img" aria-label="'+Math.round(pc)+'% paid" style="width:120px;height:120px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--ok) 0 '+pc+'%,var(--bad) '+pc+'% 100%)"><div style="width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700">'+Math.floor(pc)+'%</div></div><div><div class="neg">● Paid '+n2(c.received)+'</div><div class="pos">● Dues '+n2(c.remaining)+'</div></div></div>':'<div class="small">Nothing to collect this month.</div>';
  $('balList').innerHTML=c.rows.map(function(r){var t=[];if(r.recv>0.005)t.push('<span class="neg">Paid '+n2(r.recv)+'</span>');if(r.rem>0.005)t.push('<span class="pos">Due '+n2(r.rem)+'</span>');if(!t.length)t.push('<span class="neg">'+(r.net<-0.005?'Gets back '+n2(-r.net):'Settled')+'</span>');return'<div class="it"><div class="n">'+esc(r.name)+'</div><div class="amt">'+t.join(' · ')+'</div></div>'}).join('')}
+
+/* ---------- WEEKLY MENU ---------- */
+var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function menuDays(){var n=new Date();return[0,1,2,3,4,5,6].map(function(i){var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);return{w:d.getDay(),date:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}})}
+function dishes(w){return((G.menu||{})['d'+w])||[]}
+function tally(d){var v=votes.filter(function(x){return x.date===d.date}),l=dishes(d.w).map(function(o){return{id:o.id,name:o.name,n:v.filter(function(x){return x.dish===o.id}).length,mine:v.some(function(x){return x.uid===ME.uid&&x.dish===o.id})}});
+ var mx=Math.max.apply(null,l.map(function(o){return o.n}).concat([0]));return{list:l,top:mx?l.filter(function(o){return o.n===mx}):[]}}
+function topText(t){return t.top.length?(t.top.length>1?'Tie: ':'Selected: ')+t.top.map(function(o){return esc(o.name)}).join(' / '):'No ticks yet'}
+function renderMenu(){if(document.activeElement&&/^dish/.test(document.activeElement.id))return;
+ $('menuBox').innerHTML=menuDays().map(function(d,i){var t=tally(d);return'<div class="card"><b>'+(i?'':'Today · ')+WD[d.w]+'</b> <span class="small">'+d.date+'</span><div class="neg" style="margin:6px 0">'+topText(t)+'</div>'+
+  t.list.map(function(o){var a="('"+d.date+"',"+d.w+",'"+o.id+"')";return'<div class="it"><label class="n" style="text-transform:none;font-size:15px;color:var(--tx);margin:0"><input type="checkbox" style="width:auto;margin-right:8px"'+(o.mine?' checked':'')+' onchange="vote'+a+'">'+esc(o.name)+'</label><div class="amt">'+o.n+' ✓</div>'+(ADMIN?'<button class="ed" onclick="editDish('+d.w+",'"+o.id+"'"+')">Edit</button><button class="ed" onclick="delDish('+d.w+",'"+o.id+"'"+')">Delete</button>':'')+'</div>'}).join('')+
+  (ADMIN?'<div class="row" style="margin-top:8px"><input id="dish'+d.w+'" maxlength="60" placeholder="New dish"><button class="btn s sm" onclick="addDish('+d.w+')">Add</button></div>':(t.list.length?'':'<div class="small">Admin has not added dishes yet.</div>'))+'</div>'}).join('')}
+function drawToday(){var d=menuDays()[0],t=tally(d),e=$('todayMenu');e.classList.toggle('hide',!t.list.length);e.innerHTML='<b>🍽️ Today’s menu</b><div>'+topText(t)+'</div>'}
+function vote(date,w,id){var r=col('votes').doc(date+'_'+ME.uid),mine=votes.some(function(x){return x.date===date&&x.uid===ME.uid&&x.dish===id});
+ (mine?r.delete():r.set({date:date,uid:ME.uid,dish:id})).catch(function(e){fail(e);renderMenu()})}
+function saveDishes(w,l,msg){var o={};o['menu.d'+w]=l;gref().update(o).then(function(){logA('Menu updated',WD[w]+' · '+msg);toast('Saved ✓')}).catch(fail)}
+function addDish(w){var e=$('dish'+w),n=e.value.trim();if(!ADMIN||!n)return;e.value='';e.blur();saveDishes(w,dishes(w).concat([{id:'x'+Date.now().toString(36),name:n}]),'added '+n)}
+function editDish(w,id){var o=dishes(w).find(function(x){return x.id===id});if(!ADMIN||!o)return;var n=(prompt('Dish name',o.name)||'').trim();if(n)saveDishes(w,dishes(w).map(function(x){return x.id===id?{id:id,name:n}:x}),o.name+' → '+n)}
+function delDish(w,id){var o=dishes(w).find(function(x){return x.id===id});if(!ADMIN||!o||!confirm('Delete '+o.name+'?'))return;saveDishes(w,dishes(w).filter(function(x){return x.id!==id}),'deleted '+o.name)}
 
 /* ---------- ADD EXPENSE ---------- */
 function memberOptions(all){return members.filter(function(m){return all||!hidden(m)}).map(function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'}).join('')}
@@ -651,9 +681,10 @@ function reopenU(uid){db.collection('users').doc(uid).update({status:'approved'}
 
 /* ---------- SETTINGS / LOG / BACKUP ---------- */
 function renderSettings(){$('jcode').textContent=G.joinCode||'------';
- var a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&$('t-settings').contains(a))){$('sName').value=G.name||'';$('sCats').value=cats().join(', ')}
+ var a=document.activeElement;if(!(a&&a.tagName==='INPUT'&&$('t-settings').contains(a))){$('sName').value=G.name||'';$('sNotice').value=G.notice||'';$('sCats').value=cats().join(', ')}
  var del=exps.filter(function(e){return e.deleted}).sort(function(a,b){return(b.deletedAt||0)-(a.deletedAt||0)}).slice(0,30);
  $('delBox').innerHTML=del.length?del.map(function(e){return'<div class="it"><div class="n"><div>'+esc(e.item)+'</div><div class="m">'+e.date+' · '+esc(mname(e.by))+' · '+n2(e.amt)+' SAR</div></div><button class="btn s sm" onclick="restoreExp(\''+e.id+'\')">Restore</button></div>'}).join(''):'<div class="small">No deleted entries.</div>'}
+function saveNotice(){var n=$('sNotice').value.trim();gref().update({notice:n}).then(function(){logA('Home message updated',n);toast('Saved ✓')}).catch(fail)}
 function saveGroupName(){var n=$('sName').value.trim();if(!n)return;gref().update({name:n}).then(function(){logA('Group renamed',n);toast('Saved ✓')}).catch(fail)}
 function saveCats(){var l=$('sCats').value.split(',').map(function(s){return s.trim()}).filter(function(s,i,a){return s&&a.indexOf(s)===i});if(!l.length){toast('Add at least one category');return}gref().update({categories:l}).then(function(){toast('Saved ✓')}).catch(fail)}
 function saveCode(){var c=$('sCode').value.trim().toUpperCase();if(!/^[A-Z0-9]{4,12}$/.test(c)){toast('Use 4–12 letters or numbers only');return}if(c===G.joinCode){toast('This is already your code');return}
