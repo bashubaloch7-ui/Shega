@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#145a40">
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="dns-prefetch" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="dns-prefetch" href="https://firestore.googleapis.com">
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
+<link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin>
+<link rel="dns-prefetch" href="https://securetoken.googleapis.com">
+<script>/* Tez start: pichli language/theme yaad rakho taake flash na ho. */
+try{var _l=localStorage.getItem('ml-lang');if(_l==='ur'||_l==='ps'||_l==='en'){document.documentElement.lang=_l;document.documentElement.dir=_l==='en'?'ltr':'rtl'}
+var _th=localStorage.getItem('ml-theme');if(_th!=='dark'&&_th!=='light')_th=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',_th);
+var _tc=document.querySelector('meta[name="theme-color"]');if(_tc)_tc.setAttribute('content',_th==='dark'?'#0d1411':'#145a40')}catch(e){}</script>
 <meta name="description" content="Mess Ledger — shared kitchen and household expense manager for roommates: expenses, bills, dues, statements and reports.">
 <meta property="og:title" content="Mess Ledger">
 <meta property="og:description" content="Shared kitchen &amp; household expense manager — expenses, bills, dues and monthly statements.">
@@ -109,6 +122,8 @@ tr.me td{background:rgba(42,141,104,.12);font-weight:700}
 /* ===== v8: professional dashboard style (old screens/layout unchanged) ===== */
 :root{--bg:#eef3f0;--card:#fff;--tx:#16241d;--mu:#64766c;--ac:#17684c;--bd:#dde7e1;--sh:0 1px 2px rgba(16,40,31,.05),0 8px 24px rgba(16,40,31,.06);--side:#0d241b}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1411;--card:#18211c;--tx:#e9f0ec;--mu:#97a89e;--ac:#43b98c;--bd:#2a3831;--sh:none;--side:#08120e}}
+html[data-theme="dark"]{--bg:#0d1411;--card:#18211c;--tx:#e9f0ec;--mu:#97a89e;--ac:#43b98c;--acx:#06130d;--bd:#2a3831;--bad:#f2867f;--ok:#59c79b;--warn:#e0b04f;--sh:none;--side:#08120e}
+html[data-theme="light"]{--bg:#f3f5f2;--card:#fff;--tx:#17231d;--mu:#66756d;--ac:#1d6b4f;--acx:#fff;--bd:#e0e6e2;--bad:#c0392b;--ok:#1d8a5c;--warn:#b7791f;--sh:0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.04);--side:#10281f}
 body{font-size:15px;line-height:1.5;letter-spacing:.1px}
 :focus-visible{outline:3px solid rgba(67,185,140,.8);outline-offset:2px;border-radius:8px}
 button{cursor:pointer;font-family:inherit}button:disabled{opacity:.55;cursor:wait}
@@ -206,14 +221,15 @@ table{font-size:12.5px}th{padding:9px 7px}td{padding:9px 7px}
 .calday:disabled{opacity:.32;cursor:not-allowed}
 .calblank{min-height:48px}
 .calcount{font-size:14px;font-weight:700}
-.clockcard{background:linear-gradient(120deg,#0f4d36,#1d7a57);color:#fff;border:0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.clockcard .cd{font-size:13px;opacity:.9;font-weight:600}
-.clockcard .ct{font-size:30px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;line-height:1.1}
-.clockcard .cl{font-size:11px;text-transform:uppercase;letter-spacing:.8px;opacity:.75;font-weight:700}
+.clockcard{background:linear-gradient(120deg,#0f4d36,#1d7a57);color:#fff;border:0;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:7px 12px;margin-bottom:10px;border-radius:12px;text-align:center;line-height:1.35}
+.clockcard .cd{font-size:13px;opacity:.92;font-weight:600}
+.clockcard .csep{opacity:.65;font-weight:700}
+.clockcard .ct{font-size:13.5px;font-weight:800;letter-spacing:.3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+html[dir=rtl] .clockcard{line-height:1.6}
 @media (prefers-reduced-motion:reduce){.skel,.spin{animation:none}.side{transition:none}}
 /* Language: Urdu / Pashto (RTL) */
 html[dir=rtl] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.9;letter-spacing:0}
-html[dir=rtl] label,html[dir=rtl] .stat .k,html[dir=rtl] .sec-t,html[dir=rtl] .clockcard .cl{text-transform:none;letter-spacing:0}
+html[dir=rtl] label,html[dir=rtl] .stat .k,html[dir=rtl] .sec-t{text-transform:none;letter-spacing:0}
 html[dir=rtl] .sitem,html[dir=rtl] .card,html[dir=rtl] .sheet{text-align:right}
 html[dir=rtl] .sitem .dot{margin-left:0;margin-right:auto}
 html[dir=rtl] .chip{text-align:left}
@@ -261,24 +277,38 @@ html[dir=rtl] .scroll{direction:ltr}
 <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4.8L3 21l4.3-1.3A9 9 0 0 1 21 12z"/><path d="M8.5 8.8c.3 3 3.7 6.4 6.7 6.7l1-2-2.6-1.2-1 .9a6.8 6.8 0 0 1-2.4-2.4l.9-1L10.5 7z"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
 </defs></svg>
-<div id="loading" role="status" aria-label="Loading Mess Ledger"><div class="wrap"><div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div><h1 style="text-align:center;font-size:20px;margin:12px 0 4px">Mess Ledger</h1><div class="small" style="text-align:center;margin-bottom:16px">Loading your group…</div><div class="skel"></div><div class="skel" style="min-height:54px"></div><div class="spin" aria-hidden="true"></div><div class="powered">Powered by <b>MUBASHER HABIB</b><br><span data-i18n="contactLabel">Contact</span>: <a href="https://wa.me/966554317612" target="_blank" rel="noopener" dir="ltr">+966554317612</a></div></div></div>
+<div id="loading" class="hide" role="status" aria-label="Loading Mess Ledger"><div class="wrap"><div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div><h1 style="text-align:center;font-size:20px;margin:12px 0 4px">Mess Ledger</h1><div class="small" id="loadMsg" style="text-align:center;margin-bottom:16px">Connecting…</div><div class="skel"></div><div class="skel" style="min-height:54px"></div><div class="spin" aria-hidden="true"></div><button class="btn s hide" id="loadReload" onclick="location.reload()">Reload</button><div class="powered">Powered by <b>MUBASHER HABIB</b><br><span data-i18n="contactLabel">Contact</span>: <a href="https://wa.me/966554317612" target="_blank" rel="noopener" dir="ltr">+966554317612</a></div></div></div>
 
-<div id="auth" class="page hide">
+<div id="auth" class="page">
   <div class="brand"><div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div><h1>Mess Ledger</h1><div class="small" data-i18n="tagline">Shared kitchen &amp; household expense manager</div></div>
   <div class="card">
-    <div class="seg"><button id="aTabL" class="on" onclick="setMode('login')" data-i18n="signIn">Sign In</button><button id="aTabS" onclick="setMode('signup')" data-i18n="createAccount">Create Account</button></div>
+    <div class="seg"><button id="aTabL" class="on" disabled onclick="setMode('login')" data-i18n="signIn">Sign In</button><button id="aTabS" disabled onclick="setMode('signup')" data-i18n="createAccount">Create Account</button></div>
     <div id="fName" class="hide"><label for="aName" data-i18n="fullName">Full name</label><input id="aName" maxlength="80" autocomplete="name" placeholder="e.g. Ahmed Yar"></div>
     <label for="aEmail" data-i18n="email">Email</label><input id="aEmail" type="email" autocomplete="username" inputmode="email">
     <label for="aPass" data-i18n="password">Password</label><input id="aPass" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
-    <button class="btn" id="aBtn" onclick="authSubmit()" data-i18n="signIn">Sign In</button><div class="ferr" id="aFieldErr"></div>
-    <div class="err" id="aErr"></div>
-    <button class="link" id="aForgot" onclick="forgot()" data-i18n="forgotPassword">Forgot password?</button>
+    <button class="btn" id="aBtn" disabled onclick="authSubmit()" data-i18n="signIn">Sign In</button><div class="ferr" id="aFieldErr"></div>
+    <div class="small" id="aConn" role="status" style="text-align:center;margin-top:8px">Connecting…</div><button class="btn s hide" id="aReload" onclick="location.reload()">Reload</button><div class="err" id="aErr"></div>
+    <button class="link" id="aForgot" disabled onclick="forgot()" data-i18n="forgotPassword">Forgot password?</button>
     <div class="small" style="text-align:center;margin:6px 0">or</div>
-    <button class="btn s" style="margin-top:0" id="googleBtn" onclick="googleLogin()" data-i18n="continueGoogle">Continue with Google</button>
+    <button class="btn s" style="margin-top:0" id="googleBtn" disabled onclick="googleLogin()" data-i18n="continueGoogle">Continue with Google</button>
     <div class="small" style="margin-top:8px" data-i18n="googleNote">If Google does not open, open this page in Chrome or Safari (not inside WhatsApp).</div>
   </div>
   <div class="pw foot"></div>
 </div>
+<script>/* Tez start: login form foran; pehle se signed-in ho to loading screen.
+   Firebase scripts page ke aakhir mein hain, is liye form pehle paint ho jata hai. */
+(function(){var signed=false;try{signed=localStorage.getItem('ml-auth')==='1'}catch(e){}
+ if(signed){document.getElementById('loading').classList.remove('hide');document.getElementById('auth').classList.add('hide')}
+ function slow(){if(window.__mlReady)return;
+  var msg=navigator.onLine===false?'You appear to be offline. Check your internet connection, then reload.':'Connecting is taking longer than usual. Check your internet connection, then reload.';
+  var lm=document.getElementById('loadMsg');if(lm)lm.textContent=msg;
+  var ac=document.getElementById('aConn');if(ac)ac.textContent=msg;
+  ['loadReload','aReload'].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.remove('hide')})}
+ window.__mlSlowTimer=setTimeout(slow,8000);
+ if(navigator.onLine===false)setTimeout(slow,300);
+ window.addEventListener('offline',slow);
+})();
+</script>
 
 <div id="onboard" class="page hide">
   <div class="brand"><div class="logo"><svg class="ic"><use href="#i-users"/></svg></div><h1>Welcome</h1><div class="small" id="obWho"></div></div>
@@ -330,7 +360,7 @@ html[dir=rtl] .scroll{direction:ltr}
 
 
 <section id="t-summary">
-  <div class="card clockcard" id="clockCard" role="timer" aria-label="Live date and time"><div><div class="cl" data-i18n="liveDateTime">Live date &amp; time</div><div class="cd" id="clockDate">—</div></div><div class="ct" id="clockTime">--:--:--</div></div>
+  <div class="card clockcard" id="clockCard" role="timer" aria-label="Live date and time"><span class="cd" id="clockDate">—</span><span class="csep" aria-hidden="true">·</span><span class="ct" id="clockTime">--:--:--</span></div>
   <style>#ticker{overflow:hidden;white-space:nowrap}#tickTxt{display:inline-block;padding-left:100%;font-weight:600;color:var(--ac);animation:tick 15s linear infinite}@keyframes tick{to{transform:translateX(-100%)}}@media (prefers-reduced-motion:reduce){#ticker{white-space:normal}#tickTxt{animation:none;padding:0}}</style>
   <div class="card hide" id="ticker"><span id="tickTxt" dir="auto"></span></div>
   <div class="mstep"><button onclick="shiftM(-1)" aria-label="Previous month">‹</button><span class="mlabel"></span><button onclick="shiftM(1)" aria-label="Next month">›</button></div>
@@ -558,7 +588,7 @@ var ADMIN_TABS={requests:1,log:1,settings:1,backup:1};
 /* ---------- LANGUAGE (English / Urdu / Pashto) ----------
    Admin Settings se language chunta hai, group doc mein save hoti hai,
    sab members ko wahi language dikhti hai. Urdu/Pashto RTL hain. */
-var LANG='en';
+var LANG='en';try{var _cl=localStorage.getItem('ml-lang');if(_cl==='ur'||_cl==='ps'||_cl==='en')LANG=_cl}catch(e){}
 var I18N={
 en:{nav_summary:'Summary',nav_add:'Add Expense',nav_statement:'Statement',nav_bills:'Shared Bills',nav_dues:'Dues & Payments',nav_records:'Records',nav_reports:'Reports',nav_members:'Members',nav_requests:'Requests',nav_log:'Activity Log',nav_settings:'Settings',nav_backup:'Backup',nav_help:'Help & About',admin:'Admin',member:'Member',more:'More',signOut:'Sign Out',sharedLedger:'Shared expense ledger',
 liveDateTime:'Live date & time',dailyExpenses:'Daily expenses',myBalance:'My balance',categoryChange:'Category change vs last month',spendingTrend:'Spending trend (6 months)',spendingCategory:'Spending by category',paidByMember:'Paid by member',latestExpenses:'Latest expenses',
@@ -603,7 +633,7 @@ var MONTHS_I18N={en:MN,ur:['جنوری','فروری','مارچ','اپریل','م
 var DAYS_I18N={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ur:['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'],ps:['یکشنبه','دوشنبه','سه شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه']};
 function t(k){var d=I18N[LANG]||I18N.en;return d[k]||I18N.en[k]||k}
 function statusT(st){var map={'Due':'st_Due','Partial':'st_Partial','Overdue':'st_Overdue','Settled':'st_Settled','Receivable':'st_Receivable','Payment Received':'st_PaymentReceived','Settled (Advance)':'st_SettledAdvance'};return map[st]?t(map[st]):st}
-function applyLang(doRefresh){var l=(G&&G.language)||'en';LANG=['en','ur','ps'].indexOf(l)>=0?l:'en';
+function applyLang(doRefresh){var l=(G&&G.language)||LANG||'en';LANG=['en','ur','ps'].indexOf(l)>=0?l:'en';try{localStorage.setItem('ml-lang',LANG)}catch(e){}
  document.documentElement.lang=LANG;document.documentElement.dir=(LANG==='en'?'ltr':'rtl');
  document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'))});
  var cr=$('chipRole');if(cr&&started)cr.textContent=ADMIN?t('admin'):t('member');
@@ -673,6 +703,7 @@ function stopAll(){unsubs.forEach(function(f){try{f()}catch(e){}});winUnsubs.for
 auth.onAuthStateChanged(function(u){
  if(userUnsub){userUnsub();userUnsub=null}
  stopAll();
+ try{if(u)localStorage.setItem('ml-auth','1');else localStorage.removeItem('ml-auth')}catch(e){}
  if(!u){ME=null;UD=null;ADMIN=false;show('auth');return}
  ME=u;
  userUnsub=db.collection('users').doc(u.uid).onSnapshot(function(s){
@@ -683,7 +714,7 @@ auth.onAuthStateChanged(function(u){
   else{stopAll();show('pending');var r=d.status==='rejected';$('pTitle').textContent=r?'Access removed':'Awaiting approval';
    $('pText').textContent=r?'Your access to this group was removed by the admin. Please contact your group admin.':'Your request has been sent to the group admin. You can add expenses after approval. Please check back shortly.'}
  },fail);
-});
+},function(e){console.error(e);show('auth');var ac=$('aConn');if(ac)ac.textContent=navigator.onLine===false?'You appear to be offline. Check your internet connection, then reload.':'Could not connect. Check your internet connection, then reload.';var rb=$('aReload');if(rb)rb.classList.remove('hide')});
 function subWindow(){winUnsubs.forEach(function(f){try{f()}catch(e){}});winUnsubs=[];var s=winStart;
  winLoaded={expenses:false,bills:false,payments:false};
  winUnsubs.push(col('expenses').where('date','>=',s+'-01').onSnapshot(function(q){exps=q.docs.map(function(d){return Object.assign({id:d.id},d.data())});winLoaded.expenses=true;refresh()},fail));
@@ -1559,6 +1590,13 @@ if(location.protocol==='https:'&&'serviceWorker' in navigator){
 
 startClock();
 setMode('login');
+applyLang(false);
+try{var _mq=matchMedia('(prefers-color-scheme: dark)');
+ var _saveTheme=function(){var th=_mq.matches?'dark':'light';document.documentElement.setAttribute('data-theme',th);try{localStorage.setItem('ml-theme',th)}catch(e){}};
+ _saveTheme();if(_mq.addEventListener)_mq.addEventListener('change',_saveTheme)}catch(e){}
+window.__mlReady=true;if(window.__mlSlowTimer)clearTimeout(window.__mlSlowTimer);
+['aTabL','aTabS','aBtn','aForgot','googleBtn'].forEach(function(id){var b=$(id);if(b)b.disabled=false});
+var _ac=$('aConn');if(_ac)_ac.textContent='';
 </script>
 </body>
 </html>
