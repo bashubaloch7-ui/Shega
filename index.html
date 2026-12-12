@@ -98,6 +98,7 @@ tr.me td{background:rgba(42,141,104,.12);font-weight:700}
 .seg button{flex:1;border:0;background:none;padding:9px;border-radius:8px;font-weight:700;color:var(--mu);font-size:14px}
 .seg button.on{background:var(--card);color:var(--ac);box-shadow:var(--sh)}
 .link{background:none;border:0;color:var(--ac);font-size:13px;font-weight:600;padding:8px 0}
+.passwrap{position:relative}.passwrap input{padding-inline-end:50px}.passbtn{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--mu);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer}.passbtn:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 .pw{text-align:center;color:var(--mu);font-size:12px;margin:22px 0 6px;line-height:1.7}.pw b{color:var(--ac)}
 .code{font-size:26px;font-weight:800;letter-spacing:5px;text-align:center;padding:10px;background:var(--bg);border-radius:10px;margin:6px 0}
 .sec-t{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin:16px 4px 8px}
@@ -157,8 +158,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
 .stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#2a8d68,#43b98c)}
 .stat .k{font-size:10.5px;letter-spacing:.7px}.stat .v{font-size:21px;letter-spacing:.2px}
 .it{padding:12px 0}.ed{min-height:40px;padding:9px 12px;border-radius:10px}
-/* Names must never crush/wrap letter-by-letter (e.g. A/H/M/A/D): name area keeps a
-   sensible minimum width, rows wrap instead, long names ellipsis on one line. */
+
 .it{flex-wrap:wrap}
 .it .n{flex:1 1 140px;min-width:120px;word-break:normal;overflow-wrap:normal}
 .it .n>div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;overflow-wrap:normal}
@@ -172,10 +172,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
 #dueList>.card>div:first-child{flex-wrap:wrap}
 #dueList>.card>div:first-child>div{min-width:130px;flex:1 1 150px;word-break:normal;overflow-wrap:normal}
 #dueList>.card>div:first-child b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%;vertical-align:bottom}
-/* My balance (sirf apna): naam upar ek line, neeche poori detail list
-   tarteeb se — Previous due / My mess expense / My bills /
-   Other charges / My purchase / My advance balance / My total dues
-   (label left, amount right). */
+
 .balrow{display:block}
 .balhead{display:flex;align-items:center;gap:10px}
 .balhead .n{flex:1 1 auto;min-width:0;font-weight:700}
@@ -275,6 +272,8 @@ html[dir=rtl] .scroll{direction:ltr}
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4.8L3 21l4.3-1.3A9 9 0 0 1 21 12z"/><path d="M8.5 8.8c.3 3 3.7 6.4 6.7 6.7l1-2-2.6-1.2-1 .9a6.8 6.8 0 0 1-2.4-2.4l.9-1L10.5 7z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6 0 9.5 7 9.5 7a17.6 17.6 0 0 1-3 3.9M6.6 6.9A16.9 16.9 0 0 0 2.5 12S6 19 12 19c1.5 0 2.9-.4 4.1-1"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
 </defs></svg>
 <div id="loading" class="hide" role="status" aria-label="Loading Mess Ledger"><div class="wrap"><div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div><h1 style="text-align:center;font-size:20px;margin:12px 0 4px">Mess Ledger</h1><div class="small" id="loadMsg" style="text-align:center;margin-bottom:16px">Connecting…</div><div class="skel"></div><div class="skel" style="min-height:54px"></div><div class="spin" aria-hidden="true"></div><button class="btn s hide" id="loadReload" onclick="location.reload()">Reload</button><div class="powered">Powered by <b>MUBASHER HABIB</b><br><span data-i18n="contactLabel">Contact</span>: <a href="https://wa.me/966554317612" target="_blank" rel="noopener" dir="ltr">+966554317612</a></div></div></div>
@@ -285,7 +284,7 @@ html[dir=rtl] .scroll{direction:ltr}
     <div class="seg"><button id="aTabL" class="on" disabled onclick="setMode('login')" data-i18n="signIn">Sign In</button><button id="aTabS" disabled onclick="setMode('signup')" data-i18n="createAccount">Create Account</button></div>
     <div id="fName" class="hide"><label for="aName" data-i18n="fullName">Full name</label><input id="aName" maxlength="80" autocomplete="name" placeholder="e.g. Ahmed Yar"></div>
     <label for="aEmail" data-i18n="email">Email</label><input id="aEmail" type="email" autocomplete="username" inputmode="email">
-    <label for="aPass" data-i18n="password">Password</label><input id="aPass" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+    <label for="aPass" data-i18n="password">Password</label><div class="passwrap"><input id="aPass" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters"><button type="button" class="passbtn" id="aPassToggle" onclick="togglePassword()" aria-label="Show password" aria-pressed="false" aria-controls="aPass"><svg class="ic" aria-hidden="true"><use id="aPassIcon" href="#i-eye"/></svg></button></div>
     <button class="btn" id="aBtn" disabled onclick="authSubmit()" data-i18n="signIn">Sign In</button><div class="ferr" id="aFieldErr"></div>
     <div class="small" id="aConn" role="status" style="text-align:center;margin-top:8px">Connecting…</div><button class="btn s hide" id="aReload" onclick="location.reload()">Reload</button><div class="err" id="aErr"></div>
     <button class="link" id="aForgot" disabled onclick="forgot()" data-i18n="forgotPassword">Forgot password?</button>
@@ -295,8 +294,7 @@ html[dir=rtl] .scroll{direction:ltr}
   </div>
   <div class="pw foot"></div>
 </div>
-<script>/* Tez start: login form foran; pehle se signed-in ho to loading screen.
-   Firebase scripts page ke aakhir mein hain, is liye form pehle paint ho jata hai. */
+<script>
 (function(){var signed=false;try{signed=localStorage.getItem('ml-auth')==='1'}catch(e){}
  if(signed){document.getElementById('loading').classList.remove('hide');document.getElementById('auth').classList.add('hide')}
  function slow(){if(window.__mlReady)return;
@@ -357,7 +355,6 @@ html[dir=rtl] .scroll{direction:ltr}
   <div class="chip"><b id="chipName"></b><span id="chipRole"></span></div></div>
 
 <main class="main">
-
 
 <section id="t-summary">
   <div class="card clockcard" id="clockCard" role="timer" aria-label="Live date and time"><span class="cd" id="clockDate">—</span><span class="csep" aria-hidden="true">·</span><span class="ct" id="clockTime">--:--:--</span></div>
@@ -571,23 +568,19 @@ html[dir=rtl] .scroll{direction:ltr}
 <!-- v8: jsPDF is lazy-loaded only when a PDF report is requested -->
 <script>
 var firebaseConfig={apiKey:"AIzaSyAOs6_f6_iIRGtywuaf9ppp1pWw9AXwXHM",authDomain:"kitchen-expenses.firebaseapp.com",projectId:"kitchen-expenses",storageBucket:"kitchen-expenses.firebasestorage.app",messagingSenderId:"519385991234",appId:"1:519385991234:web:9ad311016088a4861105db"};
-/* v8: purana version hi hai — sirf professional style, security fixes aur calendar days. Footer/PDF credit developer ke kehne par hai. */
+
 var CREDIT="Powered by MUBASHER HABIB · Contact: +966554317612";
 var pdfLoading=null;
 var DEFCATS=['Meat','Vegetables','Groceries','Oil & Spices','Gas','Other'];
 firebase.initializeApp(firebaseConfig);
 var auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue;
-/* Free-plan saving: Firestore offline cache (IndexedDB) repeat visits par
-   cached data se shuru karta hai, server se sirf changes aate hain —
-   reads kam lagte hain. Multi-tab safe mode; na chale to app normal chalti hai. */
+
 try{if(db.enablePersistence)db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
 var pendingCred=null,pendingEmail='',ME=null,UD=null,GID=null,G={},ADMIN=false,members=[],exps=[],mdocs={},bills=[],pays=[],users=[],unsubs=[],winUnsubs=[],userUnsub=null,started=false,mode='login',editId=null,curTab='summary',payFor=null,payMode='payment',payMonth=null,mergeFor=null,billEditId=null,ebState={members:[],memberId:''},membersLoaded=false,monthsLoaded=false,autoCloseTried={},winLoaded={expenses:false,bills:false,payments:false},prevSyncSig='',dataStart=null,trendCache=null,trendLoading=false,olderLoading=null,msetQueue=null,msetTimer=null,msetLogQueue=[],msetQueueMonth=null;
 var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var TITLES={summary:'Summary',add:'Add Expense',statement:'Statement',bills:'Shared Bills',dues:'Dues & Payments',records:'Records',reports:'Reports',members:'Members',requests:'Join Requests',log:'Activity Log',settings:'Settings',backup:'Backup',help:'Help & About'};
 var ADMIN_TABS={requests:1,log:1,settings:1,backup:1};
-/* ---------- LANGUAGE (English / Urdu / Pashto) ----------
-   Admin Settings se language chunta hai, group doc mein save hoti hai,
-   sab members ko wahi language dikhti hai. Urdu/Pashto RTL hain. */
+
 var LANG='en';try{var _cl=localStorage.getItem('ml-lang');if(_cl==='ur'||_cl==='ps'||_cl==='en')LANG=_cl}catch(e){}
 var I18N={
 en:{nav_summary:'Summary',nav_add:'Add Expense',nav_statement:'Statement',nav_bills:'Shared Bills',nav_dues:'Dues & Payments',nav_records:'Records',nav_reports:'Reports',nav_members:'Members',nav_requests:'Requests',nav_log:'Activity Log',nav_settings:'Settings',nav_backup:'Backup',nav_help:'Help & About',admin:'Admin',member:'Member',more:'More',signOut:'Sign Out',sharedLedger:'Shared expense ledger',
@@ -601,7 +594,7 @@ previousDues:'Previous dues',settle:'Settle',settlePrevious:'Settle Previous',pa
 last6:'Last 6 months',recordsNote:'All records stay stored online and are never deleted. Use ‹ › in any month screen to open older months.',downloadReports:'Download reports',monthlyPdf:'Monthly Statement (PDF)',sixPdf:'6-Month Report (PDF)',stmtCsv:'Statement (Excel / CSV)',expCsv:'Expenses list (Excel / CSV)',reportsNote:'The PDF contains the full statement, purchase list and a separate receipt for every member.',
 members:'Members',addMember:'Add member',newMemberNote:'New members start with 0 days until you set their days in the Statement section.',joinRequests:'Join requests',accounts:'Accounts',activityLog:'Activity log',logNote:'Latest 100 actions. Entries cannot be edited or erased.',
 homeMsg:'Home screen message',homeMsgNote:'Scrolls on everyone’s Home. Leave empty to hide.',saveMessage:'Save message',currency:'Currency',currencyNote:'Changes the label only. Amounts are not converted.',saveCurrency:'Save currency',group:'Group',groupName:'Group name',saveName:'Save name',joinCode:'Join code',joinCodeNote:'Share this code with roommates. You can set your own code (4–12 letters/numbers).',newCode:'New code',changeJoinCode:'Change join code',shareWhatsApp:'Share on WhatsApp',whatsappDetails:'WhatsApp details',waGreeting:'Assalam-o-Alaikum',waDetailsFor:'Your Mess Ledger details for',waKindly:'Kindly clear your dues at your earliest convenience. Thank you!',waClear:'Your dues are clear — nothing to pay. Thank you!',waAdmin:'Admin',expenseCategories:'Expense categories',commaNote:'Comma separated.',saveCategories:'Save categories',deletedEntries:'Deleted entries (recoverable)',dataBackup:'Data & backup',backupNote:'Your data is stored online (Firebase). Entries are never permanently erased: “delete” only hides them. You can also download a full backup file.',downloadBackup:'Download Full Backup',
-about:'About Mess Ledger',howWorks:'How it works',contactDev:'Contact the developer',contactLabel:'Contact',privacy:'Privacy Policy',terms:'Terms of Use',tagline:'Shared kitchen & household expense manager',signIn:'Sign In',createAccount:'Create Account',fullName:'Full name',email:'Email',password:'Password',forgotPassword:'Forgot password?',continueGoogle:'Continue with Google',googleNote:'If Google does not open, open this page in Chrome or Safari (not inside WhatsApp).',welcome:'Welcome',enterJoinCode:'Enter join code',askAdminCode:'Ask your group admin for the join code.',requestJoin:'Request to Join',iamAdmin:'I am an admin: create a new group',createGroupNote:'For your own flat / room. You become the group admin.',createGroup:'Create Group',editExpense:'Edit expense',removeMember:'Remove member',mergeRemove:'Merge & Remove',saveDays:'Save Days',allPresent:'Mark all present',savePayment:'Save Payment',present:'Present',absent:'Absent',
+about:'About Mess Ledger',howWorks:'How it works',contactDev:'Contact the developer',contactLabel:'Contact',privacy:'Privacy Policy',terms:'Terms of Use',tagline:'Shared kitchen & household expense manager',signIn:'Sign In',createAccount:'Create Account',fullName:'Full name',email:'Email',password:'Password',showPassword:'Show password',hidePassword:'Hide password',forgotPassword:'Forgot password?',continueGoogle:'Continue with Google',googleNote:'If Google does not open, open this page in Chrome or Safari (not inside WhatsApp).',welcome:'Welcome',enterJoinCode:'Enter join code',askAdminCode:'Ask your group admin for the join code.',requestJoin:'Request to Join',iamAdmin:'I am an admin: create a new group',createGroupNote:'For your own flat / room. You become the group admin.',createGroup:'Create Group',editExpense:'Edit expense',removeMember:'Remove member',mergeRemove:'Merge & Remove',saveDays:'Save Days',allPresent:'Mark all present',savePayment:'Save Payment',present:'Present',absent:'Absent',
 st_Due:'Due',st_Partial:'Partial',st_Overdue:'Overdue',st_Settled:'Settled',st_Receivable:'Receivable',st_PaymentReceived:'Payment Received',st_SettledAdvance:'Settled (Advance)',duesClearMsg:'Dues clear ✓ — nothing to pay.',advanceHeldMsg:'Advance held by admin',noExpenses:'No expenses this month.',noPurchases:'No purchases this month.',pending:'Pending',approved:'Approved'},
 ur:{nav_summary:'خلاصہ',nav_add:'خرچ شامل کریں',nav_statement:'حساب کتاب',nav_bills:'مشترکہ بل',nav_dues:'واجبات اور ادائیگیاں',nav_records:'ریکارڈ',nav_reports:'رپورٹس',nav_members:'ممبر',nav_requests:'درخواستیں',nav_log:'سرگرمی کا ریکارڈ',nav_settings:'ترتیبات',nav_backup:'بیک اپ',nav_help:'مدد اور تعارف',admin:'ایڈمن',member:'ممبر',more:'مزید',signOut:'سائن آؤٹ',sharedLedger:'مشترکہ خرچ کا حساب',
 liveDateTime:'موجودہ تاریخ اور وقت',dailyExpenses:'روزانہ خرچ',myBalance:'میرا بیلنس',categoryChange:'پچھلے مہینے سے زمرے کی تبدیلی',spendingTrend:'خرچ کا رجحان (6 مہینے)',spendingCategory:'زمرے کے حساب سے خرچ',paidByMember:'کس نے ادا کیا',latestExpenses:'تازہ خرچ',
@@ -614,7 +607,7 @@ previousDues:'پچھلے واجبات',settle:'سیٹل کریں',settlePrevious
 last6:'پچھلے 6 مہینے',recordsNote:'تمام ریکارڈ آن لائن محفوظ رہتا ہے اور حذف نہیں ہوتا۔ پرانے مہینے دیکھنے کے لیے ‹ › استعمال کریں۔',downloadReports:'رپورٹس ڈاؤن لوڈ کریں',monthlyPdf:'ماہانہ حساب (PDF)',sixPdf:'6 مہینے کی رپورٹ (PDF)',stmtCsv:'حساب (Excel / CSV)',expCsv:'خرچ کی فہرست (Excel / CSV)',reportsNote:'PDF میں پورا حساب، خریداری کی فہرست اور ہر ممبر کی الگ رسید شامل ہے۔',
 members:'ممبر',addMember:'ممبر شامل کریں',newMemberNote:'نئے ممبر کے دن 0 سے شروع ہوتے ہیں جب تک ایڈمن حساب والے حصے میں دن نہ لگائے۔',joinRequests:'شامل ہونے کی درخواستیں',accounts:'اکاؤنٹس',activityLog:'سرگرمی کا ریکارڈ',logNote:'آخری 100 سرگرمیاں۔ اندراج تبدیل یا حذف نہیں ہو سکتا۔',
 homeMsg:'ہوم اسکرین کا پیغام',homeMsgNote:'سب کی ہوم اسکرین پر چلتا ہے۔ چھپانے کے لیے خالی چھوڑ دیں۔',saveMessage:'پیغام محفوظ کریں',currency:'کرنسی',currencyNote:'صرف نام بدلتا ہے۔ رقم تبدیل نہیں ہوتی۔',saveCurrency:'کرنسی محفوظ کریں',group:'گروپ',groupName:'گروپ کا نام',saveName:'نام محفوظ کریں',joinCode:'شامل ہونے کا کوڈ',joinCodeNote:'یہ کوڈ روم میٹس کے ساتھ شیئر کریں۔ اپنا کوڈ بھی رکھ سکتے ہیں (4–12 حروف/نمبر)۔',newCode:'نیا کوڈ',changeJoinCode:'کوڈ تبدیل کریں',shareWhatsApp:'واٹس ایپ پر شیئر کریں',whatsappDetails:'WhatsApp تفصیلات',waGreeting:'السلام علیکم',waDetailsFor:'آپ کے Mess Ledger کی تفصیلات برائے',waKindly:'براہ کرم جلد از جلد اپنے واجبات ادا کر دیں۔ شکریہ!',waClear:'آپ کے واجبات صاف ہیں — کچھ ادا نہیں کرنا۔ شکریہ!',waAdmin:'ایڈمن',expenseCategories:'خرچ کے زمرے',commaNote:'کوما سے الگ کریں۔',saveCategories:'زمرے محفوظ کریں',deletedEntries:'حذف شدہ اندراج (واپس مل سکتے ہیں)',dataBackup:'ڈیٹا اور بیک اپ',backupNote:'آپ کا ڈیٹا آن لائن (Firebase) محفوظ ہے۔ اندراج ہمیشہ کے لیے حذف نہیں ہوتا، صرف چھپ جاتا ہے۔ مکمل بیک اپ بھی ڈاؤن لوڈ کر سکتے ہیں۔',downloadBackup:'مکمل بیک اپ ڈاؤن لوڈ کریں',
-about:'میس لیجر کے بارے میں',howWorks:'یہ کیسے کام کرتا ہے',contactDev:'ڈویلپر سے رابطہ',contactLabel:'رابطہ',privacy:'پرائیویسی پالیسی',terms:'استعمال کی شرائط',tagline:'مشترکہ کچن اور گھر کے خرچ کا نظام',signIn:'سائن ان',createAccount:'اکاؤنٹ بنائیں',fullName:'پورا نام',email:'ای میل',password:'پاس ورڈ',forgotPassword:'پاس ورڈ بھول گئے؟',continueGoogle:'گوگل سے جاری رکھیں',googleNote:'اگر گوگل نہ کھلے تو یہ صفحہ Chrome یا Safari میں کھولیں (واٹس ایپ کے اندر نہیں)۔',welcome:'خوش آمدید',enterJoinCode:'شامل ہونے کا کوڈ لکھیں',askAdminCode:'اپنے گروپ ایڈمن سے کوڈ مانگیں۔',requestJoin:'شامل ہونے کی درخواست',iamAdmin:'میں ایڈمن ہوں: نیا گروپ بنائیں',createGroupNote:'اپنے فلیٹ / کمرے کے لیے۔ آپ گروپ کے ایڈمن بن جائیں گے۔',createGroup:'گروپ بنائیں',editExpense:'خرچ تبدیل کریں',removeMember:'ممبر ہٹائیں',mergeRemove:'ضم کر کے ہٹائیں',saveDays:'دن محفوظ کریں',allPresent:'سب حاضر لگائیں',savePayment:'ادائیگی محفوظ کریں',present:'حاضر',absent:'غیر حاضر',
+about:'میس لیجر کے بارے میں',howWorks:'یہ کیسے کام کرتا ہے',contactDev:'ڈویلپر سے رابطہ',contactLabel:'رابطہ',privacy:'پرائیویسی پالیسی',terms:'استعمال کی شرائط',tagline:'مشترکہ کچن اور گھر کے خرچ کا نظام',signIn:'سائن ان',createAccount:'اکاؤنٹ بنائیں',fullName:'پورا نام',email:'ای میل',password:'پاس ورڈ',showPassword:'پاس ورڈ دکھائیں',hidePassword:'پاس ورڈ چھپائیں',forgotPassword:'پاس ورڈ بھول گئے؟',continueGoogle:'گوگل سے جاری رکھیں',googleNote:'اگر گوگل نہ کھلے تو یہ صفحہ Chrome یا Safari میں کھولیں (واٹس ایپ کے اندر نہیں)۔',welcome:'خوش آمدید',enterJoinCode:'شامل ہونے کا کوڈ لکھیں',askAdminCode:'اپنے گروپ ایڈمن سے کوڈ مانگیں۔',requestJoin:'شامل ہونے کی درخواست',iamAdmin:'میں ایڈمن ہوں: نیا گروپ بنائیں',createGroupNote:'اپنے فلیٹ / کمرے کے لیے۔ آپ گروپ کے ایڈمن بن جائیں گے۔',createGroup:'گروپ بنائیں',editExpense:'خرچ تبدیل کریں',removeMember:'ممبر ہٹائیں',mergeRemove:'ضم کر کے ہٹائیں',saveDays:'دن محفوظ کریں',allPresent:'سب حاضر لگائیں',savePayment:'ادائیگی محفوظ کریں',present:'حاضر',absent:'غیر حاضر',
 st_Due:'واجب الادا',st_Partial:'جزوی',st_Overdue:'تاخیر شدہ',st_Settled:'سیٹل',st_Receivable:'وصول ہونے والا',st_PaymentReceived:'ادائیگی وصول',st_SettledAdvance:'سیٹل (ایڈوانس)',duesClearMsg:'واجبات صاف ✓ — کچھ ادا نہیں کرنا۔',advanceHeldMsg:'ایڈوانس ایڈمن کے پاس ہے',noExpenses:'اس مہینے کوئی خرچ نہیں۔',noPurchases:'اس مہینے کوئی خریداری نہیں۔',pending:'زیرِ التوا',approved:'منظور شدہ'},
 ps:{nav_summary:'لنډیز',nav_add:'لګښت زیات کړئ',nav_statement:'حساب',nav_bills:'ګډ بیلونه',nav_dues:'پورونه او تادیات',nav_records:'ریکارډونه',nav_reports:'راپورونه',nav_members:'غړي',nav_requests:'غوښتنې',nav_log:'د فعالیت ریکارډ',nav_settings:'تنظیمات',nav_backup:'بیک اپ',nav_help:'مرسته او پیژندنه',admin:'اډمین',member:'غړی',more:'نور',signOut:'وتل',sharedLedger:'د ګډ لګښت حساب',
 liveDateTime:'اوسنۍ نېټه او وخت',dailyExpenses:'ورځنی لګښت',myBalance:'زما بیلانس',categoryChange:'د تېرې میاشتې په پرتله بدلون',spendingTrend:'د لګښت بهیر (6 میاشتې)',spendingCategory:'د کټګورۍ له مخې لګښت',paidByMember:'چا ورکړی',latestExpenses:'وروستي لګښتونه',
@@ -627,7 +620,7 @@ previousDues:'پخواني پورونه',settle:'سیټل کړئ',settlePrevious
 last6:'تېرې 6 میاشتې',recordsNote:'ټول ریکارډونه آنلاین خوندي پاتې کېږي او نه حذف کېږي۔ د زړو میاشتو لپاره ‹ › وکاروئ۔',downloadReports:'راپورونه ډاونلوډ کړئ',monthlyPdf:'میاشتنی حساب (PDF)',sixPdf:'د 6 میاشتو راپور (PDF)',stmtCsv:'حساب (Excel / CSV)',expCsv:'د لګښتونو لړلیک (Excel / CSV)',reportsNote:'په PDF کې بشپړ حساب، د پېرودنې لړلیک او د هر غړي جلا رسید شامل دی۔',
 members:'غړي',addMember:'غړی زیات کړئ',newMemberNote:'نوی غړی له 0 ورځو پیل کوي تر څو اډمین یې ورځې وټاکي۔',joinRequests:'د ګډون غوښتنې',accounts:'حسابونه',activityLog:'د فعالیت ریکارډ',logNote:'وروستي 100 فعالیتونه۔ ثبتونه نه بدلېږي او نه حذف کېږي۔',
 homeMsg:'د کور سکرین پیغام',homeMsgNote:'د ټولو پر کور سکرین چلېږي۔ د پټولو لپاره یې خالي پرېږدئ۔',saveMessage:'پیغام خوندي کړئ',currency:'اسعار',currencyNote:'یوازې نوم بدلېږي۔ مبلغ نه بدلېږي۔',saveCurrency:'اسعار خوندي کړئ',group:'ګروپ',groupName:'د ګروپ نوم',saveName:'نوم خوندي کړئ',joinCode:'د ګډون کوډ',joinCodeNote:'دا کوډ له ملګرو سره شریک کړئ۔ خپل کوډ هم ټاکلی شئ (4–12 توري/شمېرې)۔',newCode:'نوی کوډ',changeJoinCode:'کوډ بدل کړئ',shareWhatsApp:'په واټس اپ شریک کړئ',whatsappDetails:'WhatsApp جزئیات',waGreeting:'السلام علیکم',waDetailsFor:'ستاسو د Mess Ledger جزئیات د',waKindly:'مهرباني وکړئ خپل پورونه ژر تر ژره ادا کړئ۔ مننه!',waClear:'ستاسو پورونه پاک دي — څه نه دي پاتې۔ مننه!',waAdmin:'اډمین',expenseCategories:'د لګښت کټګورۍ',commaNote:'په کاما جلا کړئ۔',saveCategories:'کټګورۍ خوندي کړئ',deletedEntries:'حذف شوي ثبتونه (بېرته ترلاسه کېږي)',dataBackup:'ډیټا او بیک اپ',backupNote:'ستاسو ډیټا آنلاین (Firebase) خوندي دی۔ ثبتونه د تل لپاره نه حذف کېږي، یوازې پټېږي۔ بشپړ بیک اپ هم ډاونلوډ کولی شئ۔',downloadBackup:'بشپړ بیک اپ ډاونلوډ کړئ',
-about:'د میس لیجر په اړه',howWorks:'دا څنګه کار کوي',contactDev:'له ډویلپر سره اړیکه',contactLabel:'اړیکه',privacy:'د محرمیت پالیسي',terms:'د کارولو شرایط',tagline:'د ګډ پخلنځي او کور لګښت نظام',signIn:'ننوتل',createAccount:'حساب جوړ کړئ',fullName:'بشپړ نوم',email:'بریښنالیک',password:'پټ نوم',forgotPassword:'پټ نوم مو هېر شوی؟',continueGoogle:'له ګوګل سره دوام ورکړئ',googleNote:'که ګوګل نه پرانیستل کېږي، دا پاڼه په Chrome یا Safari کې پرانیزئ (د واټس اپ دننه نه)۔',welcome:'ښه راغلاست',enterJoinCode:'د ګډون کوډ ولیکئ',askAdminCode:'له خپل ګروپ اډمین څخه کوډ وغواړئ۔',requestJoin:'د ګډون غوښتنه',iamAdmin:'زه اډمین یم: نوی ګروپ جوړ کړئ',createGroupNote:'د خپل فلیټ / خونې لپاره۔ تاسو به د ګروپ اډمین شئ۔',createGroup:'ګروپ جوړ کړئ',editExpense:'لګښت بدل کړئ',removeMember:'غړی لرې کړئ',mergeRemove:'یوځای او لرې کړئ',saveDays:'ورځې خوندي کړئ',allPresent:'ټول حاضر وټاکئ',savePayment:'تادیه خوندي کړئ',present:'حاضر',absent:'غیر حاضر',
+about:'د میس لیجر په اړه',howWorks:'دا څنګه کار کوي',contactDev:'له ډویلپر سره اړیکه',contactLabel:'اړیکه',privacy:'د محرمیت پالیسي',terms:'د کارولو شرایط',tagline:'د ګډ پخلنځي او کور لګښت نظام',signIn:'ننوتل',createAccount:'حساب جوړ کړئ',fullName:'بشپړ نوم',email:'بریښنالیک',password:'پټ نوم',showPassword:'پټ نوم وښایاست',hidePassword:'پټ نوم پټ کړئ',forgotPassword:'پټ نوم مو هېر شوی؟',continueGoogle:'له ګوګل سره دوام ورکړئ',googleNote:'که ګوګل نه پرانیستل کېږي، دا پاڼه په Chrome یا Safari کې پرانیزئ (د واټس اپ دننه نه)۔',welcome:'ښه راغلاست',enterJoinCode:'د ګډون کوډ ولیکئ',askAdminCode:'له خپل ګروپ اډمین څخه کوډ وغواړئ۔',requestJoin:'د ګډون غوښتنه',iamAdmin:'زه اډمین یم: نوی ګروپ جوړ کړئ',createGroupNote:'د خپل فلیټ / خونې لپاره۔ تاسو به د ګروپ اډمین شئ۔',createGroup:'ګروپ جوړ کړئ',editExpense:'لګښت بدل کړئ',removeMember:'غړی لرې کړئ',mergeRemove:'یوځای او لرې کړئ',saveDays:'ورځې خوندي کړئ',allPresent:'ټول حاضر وټاکئ',savePayment:'تادیه خوندي کړئ',present:'حاضر',absent:'غیر حاضر',
 st_Due:'پور',st_Partial:'جزوي',st_Overdue:'ناوخته',st_Settled:'سیټل',st_Receivable:'ترلاسه کېدونکی',st_PaymentReceived:'تادیه ترلاسه شوه',st_SettledAdvance:'سیټل (مخکې پیسې)',duesClearMsg:'پورونه پاک ✓ — څه ورکول نشته۔',advanceHeldMsg:'مخکې پیسې له اډمین سره دي',noExpenses:'په دې میاشت کې لګښت نشته۔',noPurchases:'په دې میاشت کې پېرودنه نشته۔',pending:'په تمه',approved:'منظور شوی'}};
 var MONTHS_I18N={en:MN,ur:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'],ps:['جنوري','فبروري','مارچ','اپریل','مې','جون','جولای','اګست','سپتمبر','اکتوبر','نومبر','ډسمبر']};
 var DAYS_I18N={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ur:['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'],ps:['یکشنبه','دوشنبه','سه شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه']};
@@ -638,7 +631,7 @@ function applyLang(doRefresh){var l=(G&&G.language)||LANG||'en';LANG=['en','ur',
  document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'))});
  var cr=$('chipRole');if(cr&&started)cr.textContent=ADMIN?t('admin'):t('member');
  var pt=$('pgTitle');if(pt&&curTab)pt.textContent=t('nav_'+curTab);
- tickClock();
+ tickClock();syncPassToggle();
  if(doRefresh&&started)refresh()}
 function saveLanguage(){if(!ADMIN)return;var v=$('sLang').value;if(['en','ur','ps'].indexOf(v)<0||v===(G.language||'en'))return;
  gref().update({language:v}).then(function(){G.language=v;applyLang(true);logA('Language changed',v);toast(t('saveLanguage')+' ✓')}).catch(fail)}
@@ -671,6 +664,8 @@ function csvCell(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return 
 
 /* ---------- AUTH ---------- */
 function show(id){var l=$('loading');if(l)l.classList.add('hide');['auth','onboard','pending','app'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+function syncPassToggle(){var p=$('aPass'),b=$('aPassToggle');if(!p||!b)return;var sh=p.type!=='password';b.setAttribute('aria-label',t(sh?'hidePassword':'showPassword'));b.setAttribute('aria-pressed',sh?'true':'false');var u=$('aPassIcon');if(u)u.setAttribute('href',sh?'#i-eye-off':'#i-eye')}
+function togglePassword(){var p=$('aPass');if(!p)return;p.type=p.type==='password'?'text':'password';syncPassToggle();p.focus()}
 function setMode(m){mode=m;$('aTabL').classList.toggle('on',m==='login');$('aTabS').classList.toggle('on',m==='signup');$('fName').classList.toggle('hide',m==='login');
  $('aBtn').textContent=m==='login'?'Sign In':'Create Account';$('aForgot').classList.toggle('hide',m!=='login');$('aErr').textContent='';$('aPass').autocomplete=m==='login'?'current-password':'new-password'}
 function authErr(e){var c=e&&e.code||'',t='Something went wrong. Please try again.';
@@ -726,8 +721,7 @@ function subWindow(){winUnsubs.forEach(function(f){try{f()}catch(e){}});winUnsub
 function mergeDocs(arr,docs){var by={};arr.forEach(function(x){by[x.id]=x});
  docs.forEach(function(d){by[d.id]=Object.assign({id:d.id},d.data())});
  return Object.keys(by).map(function(k){return by[k]})}
-/* Purana data sirf zaroorat par (Records/Reports/Backup) one-time load hota
-   hai — login par sirf current + previous month aata hai (free plan). */
+
 function loadOlder(m){if(!GID||!dataStart||m>=dataStart)return Promise.resolve();
  if(olderLoading)return olderLoading.then(function(){return loadOlder(m)});
  var from=m,to=dataStart;
@@ -741,10 +735,7 @@ function loadOlder(m){if(!GID||!dataStart||m>=dataStart)return Promise.resolve()
  .catch(function(e){olderLoading=null;fail(e)});
  return olderLoading}
 function ensureWindow(m){if(m<winStart){winStart=mshift(m,-1);if(!dataStart||winStart<dataStart)dataStart=winStart;subWindow()}}
-/* 6-month trend: purane months ke mess totals month doc (messTotal) se aate
-   hain — har login par purane saare expenses nahi parhne parte. Agar kisi
-   purane month ka total save nahi, ek dafa expenses parh kar admin total
-   save kar deta hai, agli dafa zero extra reads. */
+
 function trendVal(m){if(m>=winStart)return compute(m).mess;
  if(trendCache&&trendCache[m]!==undefined)return trendCache[m];
  var mt=md(m).messTotal;if(typeof mt==='number')return mt;
@@ -830,8 +821,7 @@ function refresh(){if(!started)return;maybeSyncPrevAuto();
 /* ---------- DATA HELPERS ---------- */
 function md(m){return mdocs[m]||{}}
 function currentMonth(){return today().slice(0,7)}
-/* Mahina 1 se 30/31 tak: mahina guzar jaye to hisaab band (read-only),
-   jab tak admin khud reopen na kare. Agla mahina fresh shuru hota hai. */
+
 function effectiveLocked(m){return md(m).locked===true||(m<currentMonth()&&md(m).reopened!==true)}
 function isLocked(m){return effectiveLocked(m)}
 function maybeAutoClosePrevMonth(){if(!ADMIN||!membersLoaded||!monthsLoaded||!GID)return;
@@ -848,12 +838,11 @@ function attOf(m,id){var a=(md(m).att||{})[id];if(!Array.isArray(a))return null;
  return out.sort(function(x,y){return x-y})}
 function dayOf(m,id){var a=attOf(m,id);if(a)return a.length;
  var d=(md(m).days||{})[id];if(d!==undefined)return d;
- /* Naya mahina fresh: days 0 jab tak admin calendar mein mark na kare.
-    Legacy 30-days sirf purane (guzre hue) months ke liye hai. */
+ 
  var x=memById(id);return x&&x.legacy&&m<currentMonth()?30:0}
 function daysInMonth(m){var p=m.split('-');return new Date(+p[0],+p[1],0).getDate()}
 function attSeed(m,id){var a=attOf(m,id);if(a)return a.slice();
- /* Purane month mein sirf total number hai: calendar khulne par pehle utne din present dikhayein. */
+ 
  var n=Math.max(0,Math.min(daysInMonth(m),Math.floor(+dayOf(m,id)||0))),out=[];
  for(var i=1;i<=n;i++)out.push(i);return out}
 function shareOf(m,id){var s=(md(m).share||{})[id];return s===undefined?true:s}
@@ -893,29 +882,24 @@ function compute(m){var b=md(m).bills||{},ex=monthExp(m),ms=members.filter(funct
  c.toCollect=rows.reduce(function(s,r){return s+r.due},0);c.received=rows.reduce(function(s,r){return s+r.recv},0);c.remaining=Math.max(0,c.toCollect-c.received);
  return c}
 function stBadge(st){var k={'Payment Received':'b-ok','Settled (Advance)':'b-ok','Settled':'b-n','Receivable':'b-w','Partial':'b-w','Due':'b-w','Overdue':'b-bad'}[st]||'b-n';return'<span class="badge '+k+'">'+statusT(st)+'</span>'}
-/* ---------- SETTLE / AUTO PREVIOUS / ADVANCE ----------
-   Balance = Net - (payments + advance). Positive = dues jo agle mahine
-   Previous mein auto jayenge. Negative = credit / advance bacha hua.
-   Previous ki payment PICHLE mahine mein record hoti hai, is liye
-   current month mein double count nahi hota. */
+/* ---------- SETTLE / AUTO PREVIOUS / ADVANCE ---------- */
 function round2(v){return Math.round((+v||0)*100)/100}
 function paidSideOf(r){var p=+r.pay||0;if(r.flag&&r.net>0)p=Math.max(p,r.due);return p}
 function balanceOfRow(r){var b=round2(r.net-paidSideOf(r));return Math.abs(b)<=0.005?0:b}
-/* My balance: Previous+Mess+Bills+Other-Purchase-payments/advance = My total dues; bacha advance = My advance balance. */
+
 function advBalanceOfRow(r){var pool=round2((+r.adv||0)+Math.max(-(+r.prev||0),0));
  if(pool<=0.005)return 0;
  var obligation=round2(r.net+Math.max(-(+r.prev||0),0));
  var nonAdvPay=round2(Math.max((+r.pay||0)-(+r.adv||0),0));
  var used=Math.min(pool,Math.max(obligation-nonAdvPay,0));
  var left=round2(pool-used);return left<=0.005?0:left}
-/* PDF/CSV: payment (asal, advance ke baghair) aur advance alag.
-   Paid-flag tick + payment record na ho to baaki dues payment mana jata hai. */
+
 function paySplitOfRow(r){var adv=round2(+r.adv||0);
  var payment=round2(Math.max((+r.pay||0)-adv,0));
  if(r.flag&&(+r.due||0)>0.005){var implied=round2(Math.max((+r.due||0)-adv,0));
   if(implied>payment)payment=implied}
  return{payment:payment,advance:adv,advanceBalance:advBalanceOfRow(r),
-  remaining:round2(+r.rem||0)}}
+  remaining:balanceOfRow(r)}}
 function balLine(label,val,cls,tot){var c=cls||(val>0.005?'pos':(val<-0.005?'neg':'mu'));
  return'<div class="balrowline'+(tot?' tot':'')+'"><span class="k">'+label+'</span><b class="'+c+'">'+n2(val)+' '+cc()+'</b></div>'}
 function balanceRowsHtml(r){var advBal=advBalanceOfRow(r),totalDues=round2(Math.max(balanceOfRow(r),0));
@@ -942,8 +926,7 @@ function maybeSyncPrevAuto(){if(!ADMIN||!started||!membersLoaded||!monthsLoaded|
  var m=currentMonth();if(isLocked(m))return;
  var doc=md(m),prev=doc.prev||{};
  var hasPrev=Object.keys(prev).some(function(k){return Math.abs(+prev[k]||0)>0.005});
- /* Purana manual Previous (v7) chherna nahi: sirf prevAuto month ya
-    naya month (prev khaali) auto hota hai. */
+ 
  if(doc.prevAuto!==true&&hasPrev)return;
  var desired=carryPrevFor(m),diff=doc.prevAuto!==true;
  Object.keys(desired).forEach(function(k){
@@ -962,8 +945,7 @@ function renderSummary(){var c=compute(cur),mine=myMid()?c.rows.find(function(r)
   (mine?'<div class="stat"><div class="k">'+(mine.rem>0.005?t('myTotalDues'):(mine.net<-0.005?t('myCredit'):t('duesClear')))+'</div><div class="v '+(mine.rem>0.005?'pos':'neg')+'">'+n2(mine.rem>0.005?mine.rem:(mine.net<-0.005?-mine.net:0))+' <small>'+cc()+'</small></div></div>':'<div class="stat"><div class="k">'+t('entries')+'</div><div class="v">'+c.ex.length+'</div></div>')+
   '<div class="stat"><div class="k">'+t('toCollect')+'</div><div class="v">'+n2(c.toCollect)+' <small>'+cc()+'</small></div></div><div class="stat"><div class="k">'+t('received')+'</div><div class="v neg">'+n2(c.received)+' <small>'+cc()+'</small></div></div><div class="stat"><div class="k">'+t('remaining')+'</div><div class="v '+(c.remaining>0.005?'pos':'')+'">'+n2(c.remaining)+' <small>'+cc()+'</small></div></div>';
  drawDaily(c);
- /* Dashboard par sirf apna balance — baaki kisi ka nahi.
-    Sab members ka hisaab Statement table aur (admin ke liye) Dues mein hai. */
+ 
  $('yourBalance').innerHTML=mine?balRowHtml(mine):'<div class="small" style="margin-top:8px">'+(myMid()?'No balance for you this month.':'Your account is not linked to a member yet. Please contact your group admin. Once linked, only your own balance will appear here.')+'</div>';
  var ms=last6().reverse(),vals=ms.map(function(m){return trendVal(m)}),mx=Math.max.apply(null,vals.concat([1]));
  $('trendChart').innerHTML='<div class="bars">'+ms.map(function(m,i){var p=Math.max(Math.round(vals[i]/mx*100),2);return'<div class="bcol"><div class="bval">'+Math.round(vals[i])+'</div><div class="bwrap"><div class="bar'+(m===cur?' cur':'')+'" style="height:'+p+'%"></div></div><div class="blab">'+MN[+m.split('-')[1]-1].slice(0,3)+'</div></div>'}).join('')+'</div>';
@@ -984,7 +966,6 @@ function drawCompare(c){var a={},b={},k={};c.ex.forEach(function(e){var n=e.cat|
 function drawDaily(c){var p=c.m.split('-'),n=new Date(+p[0],+p[1],0).getDate(),v=[],i;for(i=0;i<n;i++)v.push(0);
  c.ex.forEach(function(e){v[+e.date.slice(8,10)-1]+=+e.amt||0});var mx=Math.max.apply(null,v.concat([1]));
  $('dayChart').innerHTML=v.map(function(a,i){return'<div style="flex:0 0 28px;text-align:center;font-size:10px"><div style="height:14px">'+(a?Math.round(a):'')+'</div><div style="height:90px;display:flex;align-items:flex-end"><div style="width:100%;border-radius:4px 4px 0 0;background:var(--ac);height:'+(a?Math.max(a/mx*100,3):0)+'%"></div></div><div style="color:var(--mu)">'+(i+1)+'</div></div>'}).join('');}
-
 
 /* ---------- ADD EXPENSE ---------- */
 function memberOptions(all){return members.filter(function(m){return all||!hidden(m)}).map(function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'}).join('')}
@@ -1053,8 +1034,7 @@ function mset(o,allowLocked){if(!ADMIN)return Promise.resolve();
  /* Free plan: value wahi ho to write nahi bhejna. */
  if(samePatch(md(cur),o))return Promise.resolve();
  return col('months').doc(cur).set(o,{merge:true}).catch(fail)}
-/* Rapid changes (bills inputs, share/disc toggles, Aaj ka day) ek hi write
-   mein batch ho jate hain; screen par foran local update dikhta hai. */
+
 function mergeLocalMonth(o){var d=mdocs[cur]=mdocs[cur]||{};
  Object.keys(o).forEach(function(k){var v=o[k];
   if(v&&typeof v==='object'&&!Array.isArray(v)){d[k]=d[k]||{};
@@ -1080,8 +1060,7 @@ function saveBills(){msetQueued({bills:{rent:parseFloat($('bRent').value)||0,ele
 function setPrev(id,v){if(prevAutoMonth(cur)){toast('Previous dues are added automatically and become 0 when settled.');refresh();return}var o={};o[id]=parseFloat(v)||0;msetQueued({prev:o})}
 function setShare(id,c){var o={};o[id]=c;msetQueued({share:o})}
 function setDisc(id,v){var p=Math.min(100,Math.max(0,parseFloat(v)||0)),o={};o[id]=p;msetQueued({disc:o},'Discount set',mname(id)+' · '+p+'% · '+mtitle(cur))}
-/* Calendar days: att[memberId] = present day numbers; days number bhi saath update
-   hota hai taake purani app/exports mein count waisa hi rahe. */
+
 function saveAtt(id,list){var max=daysInMonth(cur),seen={},clean=[];
  list.forEach(function(d){d=+d;if(d>=1&&d<=max&&d===Math.floor(d)&&!seen[d]){seen[d]=1;clean.push(d)}});
  clean.sort(function(a,b){return a-b});
@@ -1161,11 +1140,11 @@ function renderMonth(){var b=md(cur).bills||{},lk=isLocked(cur),ro=!ADMIN||lk;
  calcTable()}
 function calcTable(){var c=compute(cur),mine=myMid();
  $('mRate').textContent=t('totalMess')+': '+n2(c.mess)+' '+cc()+' · '+t('totalDays')+': '+c.days+' · '+t('ratePerDay')+': '+n2(c.rate)+' '+cc()+''+(c.due?' · '+t('due')+': '+c.due:'')+(isLocked(cur)?' · '+t('closed'):'');
- var h='<tr><th>'+t('member')+'</th><th>'+t('days')+'</th><th>'+t('mess')+'</th><th>'+t('rent')+'</th><th>'+t('elec')+'</th><th>'+t('water')+'</th><th>Wi-Fi</th><th>'+(LANG==='ur'?'دیگر':(LANG==='ps'?'نور':'Other'))+'</th><th>'+t('prev')+'</th><th>'+t('total')+'</th><th>'+t('bought')+'</th><th>'+t('net')+'</th><th>'+t('received')+'</th><th>'+t('upToDateDues')+'</th><th>'+t('status')+'</th></tr>';
- var T={mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,days:0,recv:0,rem:0},myRow=null;
- c.rows.forEach(function(r){for(var k in T)T[k]+=r[k];if(r.id===mine)myRow=r;
-  h+='<tr'+(r.id===mine?' class="me"':'')+'><td>'+esc(r.name)+'</td><td>'+r.days+'</td><td>'+n2(r.mess)+'</td><td>'+n2(r.rent)+'</td><td>'+n2(r.elec)+'</td><td>'+n2(r.water)+'</td><td>'+n2(r.wifi)+'</td><td>'+n2(r.other)+'</td><td>'+n2(r.prev)+'</td><td>'+n2(r.total)+'</td><td>'+n2(r.spent)+'</td><td class="'+netCls(r.net)+'"><b>'+netFmt(r.net)+'</b></td><td>'+n2(r.recv)+'</td><td class="'+(r.rem>0.005?'pos':'neg')+'"><b>'+n2(r.rem)+'</b></td><td>'+stBadge(r.st)+'</td></tr>'});
- h+='<tr><th>'+t('total')+'</th><th>'+T.days+'</th><th>'+n2(T.mess)+'</th><th>'+n2(T.rent)+'</th><th>'+n2(T.elec)+'</th><th>'+n2(T.water)+'</th><th>'+n2(T.wifi)+'</th><th>'+n2(T.other)+'</th><th>'+n2(T.prev)+'</th><th>'+n2(T.total)+'</th><th>'+n2(T.spent)+'</th><th class="'+netCls(T.net)+'">'+netFmt(T.net)+'</th><th>'+n2(T.recv)+'</th><th>'+n2(T.rem)+'</th><th></th></tr>';
+ var h='<tr><th>'+t('member')+'</th><th>'+t('days')+'</th><th>'+t('mess')+'</th><th>'+t('rent')+'</th><th>'+t('elec')+'</th><th>'+t('water')+'</th><th>Wi-Fi</th><th>'+(LANG==='ur'?'دیگر':(LANG==='ps'?'نور':'Other'))+'</th><th>'+t('prev')+'</th><th>'+t('total')+'</th><th>'+t('bought')+'</th><th>'+t('net')+'</th><th>'+t('received')+'</th><th>'+t('advance')+'</th><th>'+t('upToDateDues')+'</th><th>'+t('status')+'</th></tr>';
+ var T={mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,days:0,recv:0,adv:0,bal:0},myRow=null;
+ c.rows.forEach(function(r){for(var k in T)if(k!=='bal')T[k]+=r[k];T.bal+=balanceOfRow(r);if(r.id===mine)myRow=r;
+  h+='<tr'+(r.id===mine?' class="me"':'')+'><td>'+esc(r.name)+'</td><td>'+r.days+'</td><td>'+n2(r.mess)+'</td><td>'+n2(r.rent)+'</td><td>'+n2(r.elec)+'</td><td>'+n2(r.water)+'</td><td>'+n2(r.wifi)+'</td><td>'+n2(r.other)+'</td><td>'+n2(r.prev)+'</td><td>'+n2(r.total)+'</td><td>'+n2(r.spent)+'</td><td class="'+netCls(r.net)+'"><b>'+netFmt(r.net)+'</b></td><td>'+n2(r.recv)+'</td><td>'+n2(r.adv)+'</td><td class="'+netCls(balanceOfRow(r))+'"><b>'+netFmt(balanceOfRow(r))+'</b></td><td>'+stBadge(r.st)+'</td></tr>'});
+ h+='<tr><th>'+t('total')+'</th><th>'+T.days+'</th><th>'+n2(T.mess)+'</th><th>'+n2(T.rent)+'</th><th>'+n2(T.elec)+'</th><th>'+n2(T.water)+'</th><th>'+n2(T.wifi)+'</th><th>'+n2(T.other)+'</th><th>'+n2(T.prev)+'</th><th>'+n2(T.total)+'</th><th>'+n2(T.spent)+'</th><th class="'+netCls(T.net)+'">'+netFmt(T.net)+'</th><th>'+n2(T.recv)+'</th><th>'+n2(T.adv)+'</th><th class="'+netCls(T.bal)+'">'+netFmt(T.bal)+'</th><th></th></tr>';
  $('mTable').innerHTML=h;
  $('myCard').innerHTML=myRow?'<div class="card"><h2>'+t('myAccount')+' – '+esc(myRow.name)+'</h2>'+balanceRowsHtml(myRow)+'<div style="margin-top:10px">'+stBadge(myRow.st)+'</div>'+(c.due&&myRow.rem>0?'<div class="note" style="margin:10px 0 0">Payment due by '+c.due+(late(c)?' (overdue)':'')+'</div>':'')+'</div>':''}
 
@@ -1223,8 +1202,7 @@ function payLabel(p){if(p.type==='advance')return t('advance');
  if((p.note||'').indexOf('Previous')===0)return t('previousDues');
  return t('payment')}
 function renderDues(){var c=compute(cur),mp=pays.filter(function(p){return p.month===cur&&!p.deleted}),pm=mshift(cur,-1),mineId=myMid(),mine=mineId?c.rows.find(function(r){return r.id===mineId}):null;
- /* Member ko Dues mein sirf apna hisaab — baaki kisi ka nahi.
-    Admin ko sab members (settle/advance/payment ke liye). */
+ 
  $('dueStats').innerHTML=ADMIN?'<div class="stat"><div class="k">'+t('toCollect')+'</div><div class="v">'+n2(c.toCollect)+'</div></div><div class="stat"><div class="k">'+t('received')+'</div><div class="v neg">'+n2(c.received)+'</div></div><div class="stat"><div class="k">Remaining</div><div class="v '+(c.remaining>0.005?'pos':'')+'">'+n2(c.remaining)+'</div></div>'
   :'<div class="stat"><div class="k">'+t('myTotalDues')+'</div><div class="v '+((mine&&mine.rem>0.005)?'pos':'neg')+'">'+n2(mine?mine.rem:0)+'</div></div><div class="stat"><div class="k">'+t('received')+'</div><div class="v neg">'+n2(mine?mine.recv:0)+'</div></div><div class="stat"><div class="k">'+t('myAdvanceBalance')+'</div><div class="v neg">'+n2(mine?mine.adv:0)+'</div></div>';
  var rows=c.rows.filter(function(r){return (ADMIN||r.id===mineId)&&(r.due>0.005||r.net<-0.005)}).sort(function(a,b){return b.rem-a.rem});
@@ -1291,8 +1269,7 @@ function savePay(){if(!ADMIN){toast('All accounting is handled by the admin.');r
 function undoPay(id){if(!ADMIN)return;var p=pays.find(function(x){return x.id===id});
  confirmAction('Undo this payment?','The payment record will be removed and the dues will be recalculated.','Undo',true).then(function(ok){if(!ok)return;
  col('payments').doc(id).update({deleted:true}).then(function(){
-  /* Manual Previous month mein undo par Previous wapas barha dein;
-     prevAuto month mein sync khud theek kar deta hai. */
+  
   var cm=currentMonth();
   if(p&&p.month===mshift(cm,-1)&&(p.note||'').indexOf('Previous')===0&&!prevAutoMonth(cm)){
    var o={};o[p.memberId]=round2(prevOf(cm,p.memberId)+(+p.amount||0));
@@ -1329,8 +1306,7 @@ function renderRec(){$('recList').innerHTML=last6().map(function(m){var c=comput
 /* ---------- MEMBERS ---------- */
 function renderMembers(){var linked={};users.forEach(function(u){if(u.memberId&&u.status==='approved')linked[u.memberId]=u});
  $('memAdd').classList.toggle('hide',!ADMIN);
- /* Member ko sirf member list (naam) dikhegi — email, number, days,
-    status sab sirf admin dekh sakta hai. */
+ 
  if(!ADMIN){$('memList').innerHTML=members.filter(function(m){return !m.removed}).map(function(m){var u=linked[m.id];
    return'<div class="it"><div class="n"><div>'+esc(m.name)+(u&&u.role==='admin'?' <span class="badge b-ok">Admin</span>':'')+'</div></div></div>'}).join('')||'<div class="small">No members yet.</div>';return}
  $('memList').innerHTML=members.filter(function(m){return !m.removed}).map(function(m){var u=linked[m.id],dy=dayOf(cur,m.id);
@@ -1383,10 +1359,7 @@ function rejectU(uid){confirmAction('Remove this account’s access?','They will
 function reopenU(uid){db.collection('users').doc(uid).update({status:'approved'}).catch(fail)}
 
 /* ---------- SETTINGS / LOG / BACKUP ---------- */
-/* ---------- SETTINGS: PAYMENT LIST (admin) ----------
-   Admin yahan member ki payment ya advance add karta hai; dues status
-   foran update hota hai aur member ko Dues/My balance mein
-   "Dues clear" / advance balance saaf nazar aata hai. */
+
 var plEditId=null;
 function renderPaymentList(){
  var sel=$('plMember');if(!sel)return;
@@ -1462,7 +1435,7 @@ function backupNow(){var blob=new Blob([JSON.stringify({group:G,members:members,
 
 /* ---------- CSV ---------- */
 function stmtCsv(){var c=compute(cur),h=['Member','Days','Mess','Rent','Electricity','Water','Wi-Fi','Other','Previous','Total','Bought','Net','Received','Advance','Advance Balance','Up-to-date dues','Status'];
- var rows=[h].concat(c.rows.map(function(r){var sp=paySplitOfRow(r);return[r.name,r.days,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),n2(r.recv),n2(sp.advance),n2(sp.advanceBalance),n2(r.rem),r.st]}));
+ var rows=[h].concat(c.rows.map(function(r){var sp=paySplitOfRow(r);return[r.name,r.days,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),n2(r.recv),n2(sp.advance),n2(sp.advanceBalance),n2(sp.remaining),r.st]}));
  dl('Statement_'+cur+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n'))}
 function expCsv(){var c=compute(cur),rows=[['Date','Time','Item','Category','Paid by','Amount ('+cc()+')']].concat(c.ex.map(function(e){return[e.date,e.time||'',e.item,e.cat||'',mname(e.by),n2(e.amt)]}));
  dl('Expenses_'+cur+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n'))}
@@ -1486,8 +1459,8 @@ function receipt(doc,c,r){doc.addPage('a4','portrait');pdfHead(doc,'Member Recei
   rows.push(['Payment received',n2(sp.payment)+' '+cc()+'']);
   if(sp.advance>0.005)rows.push(['Advance added (held by admin)',n2(sp.advance)+' '+cc()+'']);
   if(sp.advance>0.005||sp.advanceBalance>0.005)rows.push(['My advance balance',n2(sp.advanceBalance)+' '+cc()+'']);
-  rows.push(['Up-to-date dues',n2(sp.remaining)+' '+cc()+''])}
- doc.autoTable(tblOpts(doc,{startY:44,head:[['Description','Amount ('+cc()+')']],body:rows,styles:{fontSize:10,cellPadding:2.6},columnStyles:{1:{halign:'right'}},didParseCell:function(d){if(d.section!=='body')return;if(d.row.index===bi+1||d.row.index===bi+3)d.cell.styles.fontStyle='bold';if(d.row.index===bi+3&&Math.abs(r.net)>0.005)d.cell.styles.textColor=r.net>0?[192,57,43]:[29,138,92]}}));
+  rows.push(['Up-to-date dues',netFmt(sp.remaining)+' '+cc()+''])}
+ doc.autoTable(tblOpts(doc,{startY:44,head:[['Description','Amount ('+cc()+')']],body:rows,styles:{fontSize:10,cellPadding:2.6},columnStyles:{1:{halign:'right'}},didParseCell:function(d){if(d.section!=='body')return;if(d.row.index===bi+1||d.row.index===bi+3)d.cell.styles.fontStyle='bold';if(d.row.index===bi+3&&Math.abs(r.net)>0.005)d.cell.styles.textColor=r.net>0?[192,57,43]:[29,138,92];if(d.row.raw&&d.row.raw[0]==='Up-to-date dues'){d.cell.styles.fontStyle='bold';if(Math.abs(sp.remaining)>0.005)d.cell.styles.textColor=sp.remaining>0?[192,57,43]:[29,138,92]}}}));
  var y=doc.lastAutoTable.finalY+8;doc.setFontSize(10);doc.text('Status: '+r.st,14,y);
  var mine=c.ex.filter(function(e){return e.by===r.id}).concat(c.cb.filter(function(x){return x.paidBy===r.id}).map(function(x){return{date:'Bill',item:x.name,amt:x.amount}}));
  if(mine.length){doc.setFontSize(11);doc.text('Purchases made by '+r.name,14,y+9);
@@ -1511,12 +1484,12 @@ function monthPdf(m){loadPdfLibs().then(function(){monthPdfNow(m)}).catch(functi
 function monthPdfNow(m,action){if(!window.jspdf){toast('PDF library not loaded. Check internet.');return}
  var c=compute(m),doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
  pdfHead(doc,'Monthly Statement - '+mtitleEn(m),'Total mess: '+n2(c.mess)+' '+cc()+'   |   Bills & charges: '+n2(c.bills)+' '+cc()+''+(c.due?'   |   Due date: '+c.due:''));
- var T={mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,recv:0,rem:0};
- var body=c.rows.map(function(r,i){for(var k in T)T[k]+=r[k];return[i+1,r.name,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),netFmt(r.net),n2(r.recv),n2(r.rem),r.st]});
- body.push(['','Total',n2(T.mess),n2(T.rent),n2(T.elec),n2(T.water),n2(T.wifi),n2(T.other),n2(T.prev),n2(T.total),n2(T.spent),netFmt(T.net),n2(T.recv),n2(T.rem),'']);
- doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Member','Mess','Rent','Elec.','Water','Wi-Fi','Other','Prev.','Total','Bought','Net','Received','Up-to-date dues','Status']],body:body,styles:{fontSize:7.2,halign:'right',cellPadding:1.6},columnStyles:{1:{halign:'left'},14:{halign:'left'}},didParseCell:function(d){if(d.section!=='body')return;if(d.row.index===body.length-1)d.cell.styles.fontStyle='bold';if(d.column.index===11){var nv=d.row.index<c.rows.length?c.rows[d.row.index].net:T.net;d.cell.styles.fontStyle='bold';if(Math.abs(nv)>0.005)d.cell.styles.textColor=nv>0?[192,57,43]:[29,138,92]}}}));
+ var T={mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,recv:0,adv:0,bal:0};
+ var body=c.rows.map(function(r,i){for(var k in T)if(k!=='bal')T[k]+=r[k];T.bal+=balanceOfRow(r);return[i+1,r.name,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),netFmt(r.net),n2(r.recv),n2(r.adv),netFmt(balanceOfRow(r)),r.st]});
+ body.push(['','Total',n2(T.mess),n2(T.rent),n2(T.elec),n2(T.water),n2(T.wifi),n2(T.other),n2(T.prev),n2(T.total),n2(T.spent),netFmt(T.net),n2(T.recv),n2(T.adv),netFmt(T.bal),'']);
+ doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Member','Mess','Rent','Elec.','Water','Wi-Fi','Other','Prev.','Total','Bought','Net','Received','Advance','Up-to-date dues','Status']],body:body,margin:{left:10,right:10},styles:{fontSize:6.9,halign:'right',cellPadding:1.4},columnStyles:{1:{halign:'left'},15:{halign:'left'}},didParseCell:function(d){if(d.section!=='body')return;if(d.row.index===body.length-1)d.cell.styles.fontStyle='bold';if(d.column.index===11||d.column.index===14){var nv=d.column.index===11?(d.row.index<c.rows.length?c.rows[d.row.index].net:T.net):(d.row.index<c.rows.length?balanceOfRow(c.rows[d.row.index]):T.bal);d.cell.styles.fontStyle='bold';if(Math.abs(nv)>0.005)d.cell.styles.textColor=nv>0?[192,57,43]:[29,138,92]}}}));
  var noteY=doc.lastAutoTable.finalY+6;
- doc.setFontSize(8.5);doc.setTextColor(100,110,104);doc.text('Net in red: amount payable by the member.   Net in green (brackets): amount receivable by the member.   Received includes payments and advance applied.   All amounts in '+cc()+'.',14,noteY);
+ doc.setFontSize(8.5);doc.setTextColor(100,110,104);doc.text('Red: amount payable by the member.   Green (brackets): amount to return to the member.   Advance is deducted from dues; Up-to-date dues shows what is left.   All amounts in '+cc()+'.',10,noteY);
  var payRows=c.rows.map(function(r){return{r:r,sp:paySplitOfRow(r)}})
   .filter(function(x){return x.sp.payment>0.005||x.sp.advance>0.005||x.sp.advanceBalance>0.005});
  if(payRows.length){var sy=noteY+9;
@@ -1524,9 +1497,9 @@ function monthPdfNow(m,action){if(!window.jspdf){toast('PDF library not loaded. 
   doc.setFontSize(11);doc.setTextColor(25,35,29);doc.text('Payments & Advance',14,sy);
   var pT={payment:0,advance:0,advanceBalance:0,remaining:0};
   var pBody=payRows.map(function(x){for(var k in pT)pT[k]+=x.sp[k];
-   return[x.r.name,n2(x.sp.payment),n2(x.sp.advance),n2(x.sp.advanceBalance),n2(x.sp.remaining)]});
-  pBody.push(['Total',n2(pT.payment),n2(pT.advance),n2(pT.advanceBalance),n2(pT.remaining)]);
-  doc.autoTable(tblOpts(doc,{startY:sy+3,head:[['Member','Payment received','Advance added','Advance balance','Up-to-date dues']],body:pBody,styles:{fontSize:8.5,halign:'right',cellPadding:2},columnStyles:{0:{halign:'left'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===pBody.length-1)d.cell.styles.fontStyle='bold'}}))}
+   return[x.r.name,n2(x.sp.payment),n2(x.sp.advance),n2(x.sp.advanceBalance),netFmt(x.sp.remaining)]});
+  pBody.push(['Total',n2(pT.payment),n2(pT.advance),n2(pT.advanceBalance),netFmt(pT.remaining)]);
+  doc.autoTable(tblOpts(doc,{startY:sy+3,head:[['Member','Payment received','Advance added','Advance balance','Up-to-date dues']],body:pBody,styles:{fontSize:8.5,halign:'right',cellPadding:2},columnStyles:{0:{halign:'left'}},didParseCell:function(d){if(d.section!=='body')return;if(d.row.index===pBody.length-1)d.cell.styles.fontStyle='bold';if(d.column.index===4){var nv=d.row.index<payRows.length?payRows[d.row.index].sp.remaining:pT.remaining;d.cell.styles.fontStyle='bold';if(Math.abs(nv)>0.005)d.cell.styles.textColor=nv>0?[192,57,43]:[29,138,92]}}}))}
  doc.addPage('a4','landscape');pdfHead(doc,'Purchase details - '+mtitleEn(m),c.ex.length+' entries');
  var eb=c.ex.map(function(e,i){return[i+1,e.date+(e.time?' '+fmtTime12(e.time):''),e.item,e.cat||'',mname(e.by),n2(e.amt)]});eb.push(['','','','','Total',n2(c.mess)]);
  doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Date','Item','Category','Paid by','Amount ('+cc()+')']],body:eb,styles:{fontSize:9,cellPadding:2},columnStyles:{5:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===eb.length-1)d.cell.styles.fontStyle='bold'}}));
