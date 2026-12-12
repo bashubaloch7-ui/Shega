@@ -592,7 +592,7 @@ var LANG='en';try{var _cl=localStorage.getItem('ml-lang');if(_cl==='ur'||_cl==='
 var I18N={
 en:{nav_summary:'Summary',nav_add:'Add Expense',nav_statement:'Statement',nav_bills:'Shared Bills',nav_dues:'Dues & Payments',nav_records:'Records',nav_reports:'Reports',nav_members:'Members',nav_requests:'Requests',nav_log:'Activity Log',nav_settings:'Settings',nav_backup:'Backup',nav_help:'Help & About',admin:'Admin',member:'Member',more:'More',signOut:'Sign Out',sharedLedger:'Shared expense ledger',
 liveDateTime:'Live date & time',dailyExpenses:'Daily expenses',myBalance:'My balance',categoryChange:'Category change vs last month',spendingTrend:'Spending trend (6 months)',spendingCategory:'Spending by category',paidByMember:'Paid by member',latestExpenses:'Latest expenses',
-totalExpenses:'Total expenses',ratePerDay:'Rate per day',myTotalDues:'My total dues',myCredit:'My credit',duesClear:'Dues clear',entries:'Entries',toCollect:'To collect',received:'Received',remaining:'Remaining',
+totalExpenses:'Total expenses',ratePerDay:'Rate per day',myTotalDues:'My total dues',myCredit:'My credit',duesClear:'Dues clear',entries:'Entries',toCollect:'To collect',received:'Received',remaining:'Remaining',upToDateDues:'Up-to-date dues',
 addExpense:'Add Expense',date:'Date',time:'Time',amount:'Amount',item:'Item',category:'Category',paidBy:'Paid by',saveExpense:'Save Expense',sendApproval:'Send for Approval',waitingApproval:'Waiting for approval',expensesMonth:'Expenses this month',total:'Total',approve:'Approve',reject:'Reject',edit:'Edit',delete:'Delete',cancel:'Cancel',save:'Save',saveChanges:'Save Changes',add:'Add',clear:'Clear',confirm:'Confirm',refresh:'Refresh',copy:'Copy',
 monthlyBills:'Monthly Bills',rent:'Rent',electricity:'Electricity',water:'Water',dueDate:'Payment due date',daysPrevBal:'Days & Previous Balance',monthlyStatement:'Monthly Statement',downloadPdf:'Download Statement (PDF)',sharePdf:'Share Statement (PDF)',shareSixPdf:'Share 6-Month Report (PDF)',closeMonth:'Close this month',reopenMonth:'Reopen this month',setAll30:'Set all to 30 days',copyDays:"Copy last month's days",billsNote:'These bills are split equally among members marked “Bills”. Other shared bills (gas, cleaning…) go in the Shared Bills section.',days:'Days',mess:'Mess',elec:'Elec.',prev:'Prev.',bought:'Bought',net:'Net',status:'Status',myAccount:'My Account',closed:'CLOSED',totalMess:'Total mess',totalDays:'Total days',due:'Due',paymentDueBy:'Payment due by',overdue:'overdue',
 sharedBillsCharges:'Shared bills & personal charges',addBill:'Add a bill / charge',name:'Name',type:'Type',sharedAll:'Shared – all members',sharedSel:'Shared – selected',personalOne:'Personal – one member',paidByWho:'Paid by (who spent the money)',addThisMonth:'Add to this month',sharedBillsNote:'Shared bills (e.g. gas, cleaning, Wi-Fi top-up) are divided equally among the selected members. Personal charges go only to one member.',noBills:'No shared bills or personal charges this month.',shared:'Shared',personal:'Personal',allMembers:'all members',membersWord:'members',selectMembers:'Select members',editBill:'Edit bill / charge',
@@ -605,7 +605,7 @@ about:'About Mess Ledger',howWorks:'How it works',contactDev:'Contact the develo
 st_Due:'Due',st_Partial:'Partial',st_Overdue:'Overdue',st_Settled:'Settled',st_Receivable:'Receivable',st_PaymentReceived:'Payment Received',st_SettledAdvance:'Settled (Advance)',duesClearMsg:'Dues clear ✓ — nothing to pay.',advanceHeldMsg:'Advance held by admin',noExpenses:'No expenses this month.',noPurchases:'No purchases this month.',pending:'Pending',approved:'Approved'},
 ur:{nav_summary:'خلاصہ',nav_add:'خرچ شامل کریں',nav_statement:'حساب کتاب',nav_bills:'مشترکہ بل',nav_dues:'واجبات اور ادائیگیاں',nav_records:'ریکارڈ',nav_reports:'رپورٹس',nav_members:'ممبر',nav_requests:'درخواستیں',nav_log:'سرگرمی کا ریکارڈ',nav_settings:'ترتیبات',nav_backup:'بیک اپ',nav_help:'مدد اور تعارف',admin:'ایڈمن',member:'ممبر',more:'مزید',signOut:'سائن آؤٹ',sharedLedger:'مشترکہ خرچ کا حساب',
 liveDateTime:'موجودہ تاریخ اور وقت',dailyExpenses:'روزانہ خرچ',myBalance:'میرا بیلنس',categoryChange:'پچھلے مہینے سے زمرے کی تبدیلی',spendingTrend:'خرچ کا رجحان (6 مہینے)',spendingCategory:'زمرے کے حساب سے خرچ',paidByMember:'کس نے ادا کیا',latestExpenses:'تازہ خرچ',
-totalExpenses:'کل خرچ',ratePerDay:'فی دن شرح',myTotalDues:'میرے کل واجبات',myCredit:'میرا کریڈٹ',duesClear:'واجبات صاف',entries:'اندراج',toCollect:'وصول کرنا ہے',received:'وصول شدہ',remaining:'باقی',
+totalExpenses:'کل خرچ',ratePerDay:'فی دن شرح',myTotalDues:'میرے کل واجبات',myCredit:'میرا کریڈٹ',duesClear:'واجبات صاف',entries:'اندراج',toCollect:'وصول کرنا ہے',received:'وصول شدہ',remaining:'باقی',upToDateDues:'تازہ واجبات',
 addExpense:'خرچ شامل کریں',date:'تاریخ',time:'وقت',amount:'رقم',item:'چیز',category:'زمرہ',paidBy:'ادا کرنے والا',saveExpense:'خرچ محفوظ کریں',sendApproval:'منظوری کے لیے بھیجیں',waitingApproval:'منظوری کا انتظار',expensesMonth:'اس مہینے کے خرچ',total:'کل',approve:'منظور کریں',reject:'مسترد کریں',edit:'تبدیل کریں',delete:'حذف کریں',cancel:'منسوخ کریں',save:'محفوظ کریں',saveChanges:'تبدیلیاں محفوظ کریں',add:'شامل کریں',clear:'صاف کریں',confirm:'تصدیق کریں',refresh:'تازہ کریں',copy:'کاپی کریں',
 monthlyBills:'ماہانہ بل',rent:'کرایہ',electricity:'بجلی',water:'پانی',dueDate:'ادائیگی کی آخری تاریخ',daysPrevBal:'دن اور پچھلا بیلنس',monthlyStatement:'ماہانہ حساب',downloadPdf:'حساب ڈاؤن لوڈ کریں (PDF)',sharePdf:'حساب شیئر کریں (PDF)',shareSixPdf:'6 مہینے کی رپورٹ شیئر کریں (PDF)',closeMonth:'یہ مہینہ بند کریں',reopenMonth:'یہ مہینہ دوبارہ کھولیں',setAll30:'سب کے 30 دن لگائیں',copyDays:'پچھلے مہینے کے دن کاپی کریں',billsNote:'یہ بل صرف “Bills” نشان والے ممبروں میں برابر تقسیم ہوتے ہیں۔ دوسرے مشترکہ بل مشترکہ بل والے حصے میں جاتے ہیں۔',days:'دن',mess:'میس',elec:'بجلی',prev:'پچھلا',bought:'خریداری',net:'خالص',status:'حالت',myAccount:'میرا اکاؤنٹ',closed:'بند',totalMess:'کل میس',totalDays:'کل دن',due:'آخری تاریخ',paymentDueBy:'ادائیگی کی تاریخ',overdue:'تاخیر شدہ',
 sharedBillsCharges:'مشترکہ بل اور ذاتی چارجز',addBill:'بل / چارج شامل کریں',name:'نام',type:'قسم',sharedAll:'مشترکہ – سب ممبر',sharedSel:'مشترکہ – منتخب',personalOne:'ذاتی – ایک ممبر',paidByWho:'ادا کرنے والا (کس نے خرچ کیا)',addThisMonth:'اس مہینے میں شامل کریں',sharedBillsNote:'مشترکہ بل منتخب ممبروں میں برابر تقسیم ہوتے ہیں۔ ذاتی چارج صرف ایک ممبر پر لگتا ہے۔',noBills:'اس مہینے کوئی مشترکہ بل یا ذاتی چارج نہیں۔',shared:'مشترکہ',personal:'ذاتی',allMembers:'سب ممبر',membersWord:'ممبر',selectMembers:'ممبر منتخب کریں',editBill:'بل / چارج تبدیل کریں',
@@ -618,7 +618,7 @@ about:'میس لیجر کے بارے میں',howWorks:'یہ کیسے کام کر
 st_Due:'واجب الادا',st_Partial:'جزوی',st_Overdue:'تاخیر شدہ',st_Settled:'سیٹل',st_Receivable:'وصول ہونے والا',st_PaymentReceived:'ادائیگی وصول',st_SettledAdvance:'سیٹل (ایڈوانس)',duesClearMsg:'واجبات صاف ✓ — کچھ ادا نہیں کرنا۔',advanceHeldMsg:'ایڈوانس ایڈمن کے پاس ہے',noExpenses:'اس مہینے کوئی خرچ نہیں۔',noPurchases:'اس مہینے کوئی خریداری نہیں۔',pending:'زیرِ التوا',approved:'منظور شدہ'},
 ps:{nav_summary:'لنډیز',nav_add:'لګښت زیات کړئ',nav_statement:'حساب',nav_bills:'ګډ بیلونه',nav_dues:'پورونه او تادیات',nav_records:'ریکارډونه',nav_reports:'راپورونه',nav_members:'غړي',nav_requests:'غوښتنې',nav_log:'د فعالیت ریکارډ',nav_settings:'تنظیمات',nav_backup:'بیک اپ',nav_help:'مرسته او پیژندنه',admin:'اډمین',member:'غړی',more:'نور',signOut:'وتل',sharedLedger:'د ګډ لګښت حساب',
 liveDateTime:'اوسنۍ نېټه او وخت',dailyExpenses:'ورځنی لګښت',myBalance:'زما بیلانس',categoryChange:'د تېرې میاشتې په پرتله بدلون',spendingTrend:'د لګښت بهیر (6 میاشتې)',spendingCategory:'د کټګورۍ له مخې لګښت',paidByMember:'چا ورکړی',latestExpenses:'وروستي لګښتونه',
-totalExpenses:'ټول لګښت',ratePerDay:'د ورځې نرخ',myTotalDues:'زما ټول پورونه',myCredit:'زما کریډټ',duesClear:'پورونه پاک',entries:'ثبتونه',toCollect:'راټولول دي',received:'ترلاسه شوي',remaining:'پاتې',
+totalExpenses:'ټول لګښت',ratePerDay:'د ورځې نرخ',myTotalDues:'زما ټول پورونه',myCredit:'زما کریډټ',duesClear:'پورونه پاک',entries:'ثبتونه',toCollect:'راټولول دي',received:'ترلاسه شوي',remaining:'پاتې',upToDateDues:'تازه پورونه',
 addExpense:'لګښت زیات کړئ',date:'نېټه',time:'وخت',amount:'مبلغ',item:'شی',category:'کټګوري',paidBy:'ورکوونکی',saveExpense:'لګښت خوندي کړئ',sendApproval:'د منظورۍ لپاره واستوئ',waitingApproval:'د منظورۍ په تمه',expensesMonth:'د دې میاشتې لګښتونه',total:'ټول',approve:'منظور کړئ',reject:'رد کړئ',edit:'بدل کړئ',delete:'حذف کړئ',cancel:'لغوه کړئ',save:'خوندي کړئ',saveChanges:'بدلونونه خوندي کړئ',add:'زیات کړئ',clear:'پاک کړئ',confirm:'تایید کړئ',refresh:'تازه کړئ',copy:'کاپي کړئ',
 monthlyBills:'میاشتنی بیلونه',rent:'کرایه',electricity:'برېښنا',water:'اوبه',dueDate:'د تادیې وروستۍ نېټه',daysPrevBal:'ورځې او پخوانی بیلانس',monthlyStatement:'میاشتنی حساب',downloadPdf:'حساب ډاونلوډ کړئ (PDF)',sharePdf:'حساب شریک کړئ (PDF)',shareSixPdf:'د 6 میاشتو راپور شریک کړئ (PDF)',closeMonth:'دا میاشت بنده کړئ',reopenMonth:'دا میاشت بیا پرانیزئ',setAll30:'ټولو ته 30 ورځې وټاکئ',copyDays:'د تېرې میاشتې ورځې کاپي کړئ',billsNote:'دا بیلونه یوازې د “Bills” نښه شویو غړو ترمنځ په برابر ډول وېشل کېږي۔ نور ګډ بیلونه د ګډ بیلونو په برخه کې ځي۔',days:'ورځې',mess:'میس',elec:'برېښنا',prev:'پخوانی',bought:'پېرودنه',net:'خالص',status:'حالت',myAccount:'زما حساب',closed:'بنده',totalMess:'ټول میس',totalDays:'ټولې ورځې',due:'وروستۍ نېټه',paymentDueBy:'د تادیې نېټه',overdue:'ناوخته',
 sharedBillsCharges:'ګډ بیلونه او شخصي چارجونه',addBill:'بیل / چارج زیات کړئ',name:'نوم',type:'ډول',sharedAll:'ګډ – ټول غړي',sharedSel:'ګډ – ټاکلي',personalOne:'شخصي – یو غړی',paidByWho:'ورکوونکی (چا لګښت کړی)',addThisMonth:'په دې میاشت کې زیات کړئ',sharedBillsNote:'ګډ بیلونه د ټاکلو غړو ترمنځ په برابر ډول وېشل کېږي۔ شخصي چارج یوازې پر یوه غړي لګېږي۔',noBills:'په دې میاشت کې ګډ بیل یا شخصي چارج نشته۔',shared:'ګډ',personal:'شخصي',allMembers:'ټول غړي',membersWord:'غړي',selectMembers:'غړي وټاکئ',editBill:'بیل / چارج بدل کړئ',
@@ -644,6 +644,9 @@ function saveLanguage(){if(!ADMIN)return;var v=$('sLang').value;if(['en','ur','p
  gref().update({language:v}).then(function(){G.language=v;applyLang(true);logA('Language changed',v);toast(t('saveLanguage')+' ✓')}).catch(fail)}
 function $(i){return document.getElementById(i)}
 function n2(v){return (Math.round((+v||0)*100)/100).toFixed(2)}
+/* Net: payable red, receivable green (brackets mein), zero normal */
+function netFmt(v){v=Math.round((+v||0)*100)/100;return v<-0.005?'('+n2(-v)+')':n2(v)}
+function netCls(v){return v>0.005?'pos':v<-0.005?'neg':''}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 var cur=today().slice(0,7),winStart=null;
@@ -898,31 +901,21 @@ function stBadge(st){var k={'Payment Received':'b-ok','Settled (Advance)':'b-ok'
 function round2(v){return Math.round((+v||0)*100)/100}
 function paidSideOf(r){var p=+r.pay||0;if(r.flag&&r.net>0)p=Math.max(p,r.due);return p}
 function balanceOfRow(r){var b=round2(r.net-paidSideOf(r));return Math.abs(b)<=0.005?0:b}
-/* My balance list — poori detail, user ki tarteeb, bilkul aise:
-     Previous due            00
-     My mess expense       000
-     My bills              000
-     Other charges         000
-     My purchase           000
-     My advance balance    000
-     My total dues         000
-   Previous due = pichle mahine ka balance (minus = credit/advance).
-   My mess expense = is mahine ka mess share (discount ke baad, row.mess).
-   My bills = rent + electricity + water + Wi-Fi ka share.
-   Other charges = shared bills / personal charges ka share (row.other).
-   My purchase = is mahine ki khareedari (expenses + bills paidBy).
-   Hisaab: Previous + Mess + Bills + Other - Purchase
-     - payments/advance applied = My total dues (balance).
-   My advance balance = admin ke paas bacha hua advance jo dues se
-     minus honay ke baad reh gaya (0 agar advance nahi / poora use ho gaya).
-   My total dues = payments + advance minus karne ke baad abhi dena
-     baaki (0 agar settle / advance ne cover kar liya). */
+/* My balance: Previous+Mess+Bills+Other-Purchase-payments/advance = My total dues; bacha advance = My advance balance. */
 function advBalanceOfRow(r){var pool=round2((+r.adv||0)+Math.max(-(+r.prev||0),0));
  if(pool<=0.005)return 0;
  var obligation=round2(r.net+Math.max(-(+r.prev||0),0));
  var nonAdvPay=round2(Math.max((+r.pay||0)-(+r.adv||0),0));
  var used=Math.min(pool,Math.max(obligation-nonAdvPay,0));
  var left=round2(pool-used);return left<=0.005?0:left}
+/* PDF/CSV: payment (asal, advance ke baghair) aur advance alag.
+   Paid-flag tick + payment record na ho to baaki dues payment mana jata hai. */
+function paySplitOfRow(r){var adv=round2(+r.adv||0);
+ var payment=round2(Math.max((+r.pay||0)-adv,0));
+ if(r.flag&&(+r.due||0)>0.005){var implied=round2(Math.max((+r.due||0)-adv,0));
+  if(implied>payment)payment=implied}
+ return{payment:payment,advance:adv,advanceBalance:advBalanceOfRow(r),
+  remaining:round2(+r.rem||0)}}
 function balLine(label,val,cls,tot){var c=cls||(val>0.005?'pos':(val<-0.005?'neg':'mu'));
  return'<div class="balrowline'+(tot?' tot':'')+'"><span class="k">'+label+'</span><b class="'+c+'">'+n2(val)+' '+cc()+'</b></div>'}
 function balanceRowsHtml(r){var advBal=advBalanceOfRow(r),totalDues=round2(Math.max(balanceOfRow(r),0));
@@ -1168,11 +1161,11 @@ function renderMonth(){var b=md(cur).bills||{},lk=isLocked(cur),ro=!ADMIN||lk;
  calcTable()}
 function calcTable(){var c=compute(cur),mine=myMid();
  $('mRate').textContent=t('totalMess')+': '+n2(c.mess)+' '+cc()+' · '+t('totalDays')+': '+c.days+' · '+t('ratePerDay')+': '+n2(c.rate)+' '+cc()+''+(c.due?' · '+t('due')+': '+c.due:'')+(isLocked(cur)?' · '+t('closed'):'');
- var h='<tr><th>'+t('member')+'</th><th>'+t('days')+'</th><th>'+t('mess')+'</th><th>'+t('rent')+'</th><th>'+t('elec')+'</th><th>'+t('water')+'</th><th>Wi-Fi</th><th>'+(LANG==='ur'?'دیگر':(LANG==='ps'?'نور':'Other'))+'</th><th>'+t('prev')+'</th><th>'+t('total')+'</th><th>'+t('bought')+'</th><th>'+t('net')+'</th><th>'+t('received')+'</th><th>'+t('status')+'</th></tr>';
- var T={mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,days:0,recv:0},myRow=null;
+ var h='<tr><th>'+t('member')+'</th><th>'+t('days')+'</th><th>'+t('mess')+'</th><th>'+t('rent')+'</th><th>'+t('elec')+'</th><th>'+t('water')+'</th><th>Wi-Fi</th><th>'+(LANG==='ur'?'دیگر':(LANG==='ps'?'نور':'Other'))+'</th><th>'+t('prev')+'</th><th>'+t('total')+'</th><th>'+t('bought')+'</th><th>'+t('net')+'</th><th>'+t('received')+'</th><th>'+t('upToDateDues')+'</th><th>'+t('status')+'</th></tr>';
+ var T={mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,days:0,recv:0,rem:0},myRow=null;
  c.rows.forEach(function(r){for(var k in T)T[k]+=r[k];if(r.id===mine)myRow=r;
-  h+='<tr'+(r.id===mine?' class="me"':'')+'><td>'+esc(r.name)+'</td><td>'+r.days+'</td><td>'+n2(r.mess)+'</td><td>'+n2(r.rent)+'</td><td>'+n2(r.elec)+'</td><td>'+n2(r.water)+'</td><td>'+n2(r.wifi)+'</td><td>'+n2(r.other)+'</td><td>'+n2(r.prev)+'</td><td>'+n2(r.total)+'</td><td>'+n2(r.spent)+'</td><td class="'+(r.net>0?'pos':'neg')+'"><b>'+n2(r.net)+'</b></td><td>'+n2(r.recv)+'</td><td>'+stBadge(r.st)+'</td></tr>'});
- h+='<tr><th>'+t('total')+'</th><th>'+T.days+'</th><th>'+n2(T.mess)+'</th><th>'+n2(T.rent)+'</th><th>'+n2(T.elec)+'</th><th>'+n2(T.water)+'</th><th>'+n2(T.wifi)+'</th><th>'+n2(T.other)+'</th><th>'+n2(T.prev)+'</th><th>'+n2(T.total)+'</th><th>'+n2(T.spent)+'</th><th>'+n2(T.net)+'</th><th>'+n2(T.recv)+'</th><th></th></tr>';
+  h+='<tr'+(r.id===mine?' class="me"':'')+'><td>'+esc(r.name)+'</td><td>'+r.days+'</td><td>'+n2(r.mess)+'</td><td>'+n2(r.rent)+'</td><td>'+n2(r.elec)+'</td><td>'+n2(r.water)+'</td><td>'+n2(r.wifi)+'</td><td>'+n2(r.other)+'</td><td>'+n2(r.prev)+'</td><td>'+n2(r.total)+'</td><td>'+n2(r.spent)+'</td><td class="'+netCls(r.net)+'"><b>'+netFmt(r.net)+'</b></td><td>'+n2(r.recv)+'</td><td class="'+(r.rem>0.005?'pos':'neg')+'"><b>'+n2(r.rem)+'</b></td><td>'+stBadge(r.st)+'</td></tr>'});
+ h+='<tr><th>'+t('total')+'</th><th>'+T.days+'</th><th>'+n2(T.mess)+'</th><th>'+n2(T.rent)+'</th><th>'+n2(T.elec)+'</th><th>'+n2(T.water)+'</th><th>'+n2(T.wifi)+'</th><th>'+n2(T.other)+'</th><th>'+n2(T.prev)+'</th><th>'+n2(T.total)+'</th><th>'+n2(T.spent)+'</th><th class="'+netCls(T.net)+'">'+netFmt(T.net)+'</th><th>'+n2(T.recv)+'</th><th>'+n2(T.rem)+'</th><th></th></tr>';
  $('mTable').innerHTML=h;
  $('myCard').innerHTML=myRow?'<div class="card"><h2>'+t('myAccount')+' – '+esc(myRow.name)+'</h2>'+balanceRowsHtml(myRow)+'<div style="margin-top:10px">'+stBadge(myRow.st)+'</div>'+(c.due&&myRow.rem>0?'<div class="note" style="margin:10px 0 0">Payment due by '+c.due+(late(c)?' (overdue)':'')+'</div>':'')+'</div>':''}
 
@@ -1468,8 +1461,8 @@ function backup(){toast('Loading full backup…');loadOlder('2000-01').then(func
 function backupNow(){var blob=new Blob([JSON.stringify({group:G,members:members,expenses:exps,bills:bills,payments:pays,months:mdocs,exportedAt:new Date().toISOString()},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mess_ledger_backup_'+today()+'.json';a.click()}
 
 /* ---------- CSV ---------- */
-function stmtCsv(){var c=compute(cur),h=['Member','Days','Mess','Rent','Electricity','Water','Wi-Fi','Other','Previous','Total','Bought','Net','Received','Remaining','Status'];
- var rows=[h].concat(c.rows.map(function(r){return[r.name,r.days,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),n2(r.recv),n2(r.rem),r.st]}));
+function stmtCsv(){var c=compute(cur),h=['Member','Days','Mess','Rent','Electricity','Water','Wi-Fi','Other','Previous','Total','Bought','Net','Received','Advance','Advance Balance','Up-to-date dues','Status'];
+ var rows=[h].concat(c.rows.map(function(r){var sp=paySplitOfRow(r);return[r.name,r.days,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),n2(r.recv),n2(sp.advance),n2(sp.advanceBalance),n2(r.rem),r.st]}));
  dl('Statement_'+cur+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n'))}
 function expCsv(){var c=compute(cur),rows=[['Date','Time','Item','Category','Paid by','Amount ('+cc()+')']].concat(c.ex.map(function(e){return[e.date,e.time||'',e.item,e.cat||'',mname(e.by),n2(e.amt)]}));
  dl('Expenses_'+cur+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n'))}
@@ -1487,9 +1480,14 @@ function stampPdfFooters(doc){var n=doc.getNumberOfPages?doc.getNumberOfPages():
 function receipt(doc,c,r){doc.addPage('a4','portrait');pdfHead(doc,'Member Receipt - '+r.name,mtitleEn(c.m)+(c.due?'   |   Payment due: '+c.due:''));
  var rows=[['Mess share',n2(r.mess)],['Rent share',n2(r.rent)],['Electricity share',n2(r.elec)],['Water share',n2(r.water)],['Wi-Fi share',n2(r.wifi)]];
  r.items.forEach(function(i){rows.push([i.name,n2(i.amt)])});
- var bi=rows.length;rows.push(['Previous balance',n2(r.prev)],['Total charges',n2(r.total)],['Less: purchases paid by you','-'+n2(r.spent)],[r.net>0.005?'NET AMOUNT PAYABLE':'NET AMOUNT RECEIVABLE',n2(Math.abs(r.net))+' '+cc()+'']);
- if(r.due>0.005){rows.push(['Payment received',n2(r.recv)+' '+cc()+''],['Remaining balance',n2(r.rem)+' '+cc()+''])}
- doc.autoTable(tblOpts(doc,{startY:44,head:[['Description','Amount ('+cc()+')']],body:rows,styles:{fontSize:10,cellPadding:2.6},columnStyles:{1:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&(d.row.index===bi+1||d.row.index===bi+3))d.cell.styles.fontStyle='bold'}}));
+ var bi=rows.length;rows.push(['Previous balance',n2(r.prev)],['Total charges',n2(r.total)],['Less: purchases paid by you','-'+n2(r.spent)],[r.net>0.005?'NET AMOUNT PAYABLE':r.net<-0.005?'NET AMOUNT RECEIVABLE':'NET AMOUNT',netFmt(r.net)+' '+cc()+'']);
+ var sp=paySplitOfRow(r);
+ if(r.due>0.005||sp.payment>0.005||sp.advance>0.005||sp.advanceBalance>0.005){
+  rows.push(['Payment received',n2(sp.payment)+' '+cc()+'']);
+  if(sp.advance>0.005)rows.push(['Advance added (held by admin)',n2(sp.advance)+' '+cc()+'']);
+  if(sp.advance>0.005||sp.advanceBalance>0.005)rows.push(['My advance balance',n2(sp.advanceBalance)+' '+cc()+'']);
+  rows.push(['Up-to-date dues',n2(sp.remaining)+' '+cc()+''])}
+ doc.autoTable(tblOpts(doc,{startY:44,head:[['Description','Amount ('+cc()+')']],body:rows,styles:{fontSize:10,cellPadding:2.6},columnStyles:{1:{halign:'right'}},didParseCell:function(d){if(d.section!=='body')return;if(d.row.index===bi+1||d.row.index===bi+3)d.cell.styles.fontStyle='bold';if(d.row.index===bi+3&&Math.abs(r.net)>0.005)d.cell.styles.textColor=r.net>0?[192,57,43]:[29,138,92]}}));
  var y=doc.lastAutoTable.finalY+8;doc.setFontSize(10);doc.text('Status: '+r.st,14,y);
  var mine=c.ex.filter(function(e){return e.by===r.id}).concat(c.cb.filter(function(x){return x.paidBy===r.id}).map(function(x){return{date:'Bill',item:x.name,amt:x.amount}}));
  if(mine.length){doc.setFontSize(11);doc.text('Purchases made by '+r.name,14,y+9);
@@ -1513,11 +1511,22 @@ function monthPdf(m){loadPdfLibs().then(function(){monthPdfNow(m)}).catch(functi
 function monthPdfNow(m,action){if(!window.jspdf){toast('PDF library not loaded. Check internet.');return}
  var c=compute(m),doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
  pdfHead(doc,'Monthly Statement - '+mtitleEn(m),'Total mess: '+n2(c.mess)+' '+cc()+'   |   Bills & charges: '+n2(c.bills)+' '+cc()+''+(c.due?'   |   Due date: '+c.due:''));
- var T={mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,recv:0};
- var body=c.rows.map(function(r,i){for(var k in T)T[k]+=r[k];return[i+1,r.name,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),n2(r.net),n2(r.recv),r.st]});
- body.push(['','Total',n2(T.mess),n2(T.rent),n2(T.elec),n2(T.water),n2(T.wifi),n2(T.other),n2(T.prev),n2(T.total),n2(T.spent),n2(T.net),n2(T.recv),'']);
- doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Member','Mess','Rent','Elec.','Water','Wi-Fi','Other','Prev.','Total','Bought','Net','Received','Status']],body:body,styles:{fontSize:7.5,halign:'right',cellPadding:1.8},columnStyles:{1:{halign:'left'},13:{halign:'left'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===body.length-1)d.cell.styles.fontStyle='bold'}}));
- doc.setFontSize(8.5);doc.setTextColor(100,110,104);doc.text('Net > 0: amount payable by the member.   Net < 0: amount receivable by the member.   All amounts in '+cc()+'.',14,doc.lastAutoTable.finalY+6);
+ var T={mess:0,rent:0,elec:0,water:0,wifi:0,other:0,prev:0,total:0,spent:0,net:0,recv:0,rem:0};
+ var body=c.rows.map(function(r,i){for(var k in T)T[k]+=r[k];return[i+1,r.name,n2(r.mess),n2(r.rent),n2(r.elec),n2(r.water),n2(r.wifi),n2(r.other),n2(r.prev),n2(r.total),n2(r.spent),netFmt(r.net),n2(r.recv),n2(r.rem),r.st]});
+ body.push(['','Total',n2(T.mess),n2(T.rent),n2(T.elec),n2(T.water),n2(T.wifi),n2(T.other),n2(T.prev),n2(T.total),n2(T.spent),netFmt(T.net),n2(T.recv),n2(T.rem),'']);
+ doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Member','Mess','Rent','Elec.','Water','Wi-Fi','Other','Prev.','Total','Bought','Net','Received','Up-to-date dues','Status']],body:body,styles:{fontSize:7.2,halign:'right',cellPadding:1.6},columnStyles:{1:{halign:'left'},14:{halign:'left'}},didParseCell:function(d){if(d.section!=='body')return;if(d.row.index===body.length-1)d.cell.styles.fontStyle='bold';if(d.column.index===11){var nv=d.row.index<c.rows.length?c.rows[d.row.index].net:T.net;d.cell.styles.fontStyle='bold';if(Math.abs(nv)>0.005)d.cell.styles.textColor=nv>0?[192,57,43]:[29,138,92]}}}));
+ var noteY=doc.lastAutoTable.finalY+6;
+ doc.setFontSize(8.5);doc.setTextColor(100,110,104);doc.text('Net in red: amount payable by the member.   Net in green (brackets): amount receivable by the member.   Received includes payments and advance applied.   All amounts in '+cc()+'.',14,noteY);
+ var payRows=c.rows.map(function(r){return{r:r,sp:paySplitOfRow(r)}})
+  .filter(function(x){return x.sp.payment>0.005||x.sp.advance>0.005||x.sp.advanceBalance>0.005});
+ if(payRows.length){var sy=noteY+9;
+  if(sy>PH(doc)-48){doc.addPage('a4','landscape');sy=20}
+  doc.setFontSize(11);doc.setTextColor(25,35,29);doc.text('Payments & Advance',14,sy);
+  var pT={payment:0,advance:0,advanceBalance:0,remaining:0};
+  var pBody=payRows.map(function(x){for(var k in pT)pT[k]+=x.sp[k];
+   return[x.r.name,n2(x.sp.payment),n2(x.sp.advance),n2(x.sp.advanceBalance),n2(x.sp.remaining)]});
+  pBody.push(['Total',n2(pT.payment),n2(pT.advance),n2(pT.advanceBalance),n2(pT.remaining)]);
+  doc.autoTable(tblOpts(doc,{startY:sy+3,head:[['Member','Payment received','Advance added','Advance balance','Up-to-date dues']],body:pBody,styles:{fontSize:8.5,halign:'right',cellPadding:2},columnStyles:{0:{halign:'left'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===pBody.length-1)d.cell.styles.fontStyle='bold'}}))}
  doc.addPage('a4','landscape');pdfHead(doc,'Purchase details - '+mtitleEn(m),c.ex.length+' entries');
  var eb=c.ex.map(function(e,i){return[i+1,e.date+(e.time?' '+fmtTime12(e.time):''),e.item,e.cat||'',mname(e.by),n2(e.amt)]});eb.push(['','','','','Total',n2(c.mess)]);
  doc.autoTable(tblOpts(doc,{startY:42,head:[['#','Date','Item','Category','Paid by','Amount ('+cc()+')']],body:eb,styles:{fontSize:9,cellPadding:2},columnStyles:{5:{halign:'right'}},didParseCell:function(d){if(d.section==='body'&&d.row.index===eb.length-1)d.cell.styles.fontStyle='bold'}}));
