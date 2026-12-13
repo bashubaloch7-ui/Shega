@@ -1,6 +1,6 @@
 {
   "background_color": "#f3f5f2",
-  "description": "Shared kitchen and household expense manager for roommates.",
+  "description": "Mess Ledger \u2014 shared expenses, clear hisaab. Daily Meal and common expense hisaab for roommates.",
   "display": "standalone",
   "icons": [
     {
@@ -27,5 +27,5 @@
   "scope": "./",
   "short_name": "Mess Ledger",
   "start_url": "./index.html",
-  "theme_color": "#145a40"
+  "theme_color": "#0e4d33"
 }
