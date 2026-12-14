@@ -3,12 +3,5 @@
     <stop offset="0" stop-color="#0e4d33"/><stop offset="1" stop-color="#1d8a5f"/>
   </linearGradient></defs>
   <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <g transform="translate(56,56) scale(8.333)">
-    <g fill="none" stroke="#f0b04a" stroke-width="3.2" stroke-linecap="round"><path d="M17.5 5.5c-1.8 2.6 1.8 3.4 0 6M30.5 5.5c-1.8 2.6 1.8 3.4 0 6"/></g>
-    <path d="M7 17.5h34" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
-    <path d="M10 20h28c0 8.6-5.8 14.5-14 14.5S10 28.6 10 20Z" fill="#fff"/>
-    <g stroke="#0e4d33" stroke-width="2.7" stroke-linecap="round"><path d="M17 25.5h14M17 29.8h9.5"/></g>
-    <circle cx="29.5" cy="29.8" r="1.7" fill="#e8a33d"/>
-    <path d="M17.5 39h13" stroke="#f0b04a" stroke-width="3.2" stroke-linecap="round"/>
-  </g>
+  <g transform="translate(41,41) scale(8.96)"><g class="steam" fill="none" stroke="#fff" stroke-linecap="round"><path opacity=".55" d="M16 13c-2-2.4 2-3.6 0-6.2"/><path opacity=".9" d="M23.5 12.5c-2.2-2.6 2.2-3.8 0-6.6"/><path opacity=".4" d="M31 13c-2-2.4 2-3.6 0-6.2"/></g><ellipse cx="24" cy="38.5" rx="16.5" ry="4.6" fill="#fff"/><ellipse cx="24" cy="37.8" rx="12.5" ry="3.2" fill="#e7efe9"/><g fill="#2e9e63"><ellipse cx="11" cy="34.5" rx="4.6" ry="1.9" transform="rotate(-24 11 34.5)"/><ellipse cx="37" cy="34.8" rx="4.4" ry="1.8" transform="rotate(20 37 34.8)"/></g><path d="M8.5 30.5C11 23.5 18.5 19.5 27 20.8l9.5-5.2-1.8 7 3 6.8-9.8-3.2c-6.4 4.6-15.8 6.4-19.4 4.3Z" fill="#e8a33d"/><path d="M8.5 30.5C11 23.5 18.5 19.5 27 20.8c-5.5 1-11 4.6-13.6 10.2-2.2.4-3.9.2-4.9-.5Z" fill="#f6c453"/><path d="M18 21.6c2.4-2.8 6-4.2 9.4-3.9-1.8 1.9-4.4 3.2-7.4 3.8Z" fill="#c97b1e"/><path d="M20.5 29.5c1.8 2.4 4.4 3.6 7.2 3.4-1.4 1.8-3.8 2.6-6.2 2Z" fill="#c97b1e"/><g fill="none" stroke="#b96f16" stroke-width="1.15" stroke-linecap="round" opacity=".75"><path d="M17 24.5c1.6 1.4 1.6 3.4 0 5M21.5 23.4c1.7 1.7 1.7 4 0 5.8M26 23c1.6 1.5 1.6 3.6 0 5.2M14.8 22.6c-1.8 2.2-1.8 5.4 0 7.8"/></g><circle cx="12.6" cy="26.6" r="1.55" fill="#123528"/><circle cx="12.1" cy="26.1" r=".5" fill="#fff"/><path d="M8.8 29.6c1.2.7 2.6.7 3.8 0" fill="none" stroke="#b96f16" stroke-width="1.1" stroke-linecap="round"/><g><circle cx="37.5" cy="32.8" r="3.1" fill="#f7d154"/><circle cx="37.5" cy="32.8" r="2.2" fill="#fbe58a"/><path d="M37.5 30.6v4.4M35.3 32.8h4.4" stroke="#e8a33d" stroke-width=".8"/></g></g>
 </svg>
