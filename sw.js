@@ -2,8 +2,8 @@
 // Pages: network-first (never serve stale HTML when online).
 // Same-origin static files: stale-while-revalidate.
 // Firebase/Auth/API traffic is never cached.
-var CACHE = 'mess-ledger-v8-12';
-var SHELL = ['./index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html', './terms.html'];
+var CACHE = 'mess-ledger-v8-13';
+var SHELL = ['./index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html', './terms.html', './about.html'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
