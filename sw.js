@@ -1,8 +1,8 @@
-// Mess Ledger v8 service worker.
+// Mess Ledger v9 service worker.
 // Pages: network-first (never serve stale HTML when online).
 // Same-origin static files: stale-while-revalidate.
 // Firebase/Auth/API traffic is never cached.
-var CACHE = 'mess-ledger-v8-15';
+var CACHE = 'mess-ledger-v9-1';
 var SHELL = ['./index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html', './terms.html', './about.html'];
 
 self.addEventListener('install', function (event) {

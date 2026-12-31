@@ -331,6 +331,22 @@ section.tabon .card,section.tabon .stats{animation:fadeUp .35s ease both}
 .fishlogo .st2{animation-delay:-.9s}.fishlogo .st3{animation-delay:-1.8s}.fishlogo .st4{animation-delay:-2.7s}
 @keyframes steamrise{0%{opacity:0;transform:translateY(2.5px) scaleY(.75)}35%{opacity:.95}70%{opacity:.45}100%{opacity:0;transform:translateY(-3.5px) translateX(1px) scaleY(1.18)}}
 @media (prefers-reduced-motion:reduce){.fishlogo .stw{animation:none;opacity:.55}}
+
+/* Personal Hisaab */
+.phero{background:linear-gradient(120deg,#0f4d36,#1d7a57);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+.phero .amt{font-size:32px;font-weight:800}
+.pbar{height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.pbar i{display:block;height:100%;background:#e8a33d;border-radius:99px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px}
+.pcard .v{font-size:19px;font-weight:800;margin-top:3px}
+.pquick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pcat{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd)}
+.pcat:last-child{border:0}.pcat .bar{flex:1;height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
+.pcat .bar i{display:block;height:100%;background:#1d8a5c}
+.pin{font-size:26px;letter-spacing:12px;text-align:center}
+#saveLinkBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;background:#17231d;color:#fff;border-radius:14px;padding:13px 15px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px}
+#saveLinkBar a{color:#ffd98a;font-weight:800}
 </style>
 </head>
 <body>
@@ -422,6 +438,7 @@ section.tabon .card,section.tabon .stats{animation:fadeUp .35s ease both}
   <button class="sitem" data-t="records" onclick="tab('records')"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span data-i18n="nav_records">Records</span></button>
   <button class="sitem" data-t="reports" onclick="tab('reports')"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span data-i18n="nav_reports">Reports</span></button>
   <button class="sitem" data-t="members" onclick="tab('members')"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="nav_members">Members</span></button>
+  <button class="sitem" data-t="personal" onclick="tab('personal')"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span>Personal Hisaab</span></button>
   <div class="ssep adm" data-i18n="admin">Admin</div>
   <button class="sitem adm" data-t="requests" onclick="tab('requests')"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg><span data-i18n="nav_requests">Requests</span><span class="dot hide" id="pendDot">0</span></button>
   <button class="sitem adm" data-t="log" onclick="tab('log')"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="nav_log">Activity Log</span></button>
@@ -430,7 +447,7 @@ section.tabon .card,section.tabon .stats{animation:fadeUp .35s ease both}
   <div class="ssep" data-i18n="more">More</div>
   <button class="sitem" data-t="help" onclick="tab('help')"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span data-i18n="nav_help">Help &amp; About</span></button>
   <button class="sitem" onclick="auth.signOut()"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span data-i18n="signOut">Sign Out</span></button>
-  <div class="sfoot"><div class="powered">Powered by <b>MUBASHER HABIB</b><br><span data-i18n="contactLabel">Contact</span>: <a href="https://wa.me/966554317612" target="_blank" rel="noopener" dir="ltr">+966554317612</a><br><a href="https://www.chill-grill.com" target="_blank" rel="noopener" dir="ltr">www.chill-grill.com</a></div>Mess Ledger · Version 8<br><a href="privacy.html" data-i18n="privacy">Privacy</a> · <a href="terms.html" data-i18n="terms">Terms</a> · <a href="about.html">About</a></div>
+  <div class="sfoot"><div class="powered">Powered by <b>MUBASHER HABIB</b><br><span data-i18n="contactLabel">Contact</span>: <a href="https://wa.me/966554317612" target="_blank" rel="noopener" dir="ltr">+966554317612</a><br><a href="https://www.chill-grill.com" target="_blank" rel="noopener" dir="ltr">www.chill-grill.com</a></div>Mess Ledger · Version 9<br><a href="privacy.html" data-i18n="privacy">Privacy</a> · <a href="terms.html" data-i18n="terms">Terms</a> · <a href="about.html">About</a></div>
 </aside>
 <div id="scrim" class="hide" onclick="toggleSide(false)"></div>
 
@@ -585,9 +602,78 @@ section.tabon .card,section.tabon .stats{animation:fadeUp .35s ease both}
   <div class="card"><h2 data-i18n="deletedEntries">Deleted entries (recoverable)</h2><div id="delBox"></div></div>
 </section>
 
+
+<section id="t-personal" class="hide">
+  <div class="note">🔒 <b>Full privacy:</b> Your Personal Hisaab is private. Only you can see it — no other member and not even the Admin Manager can see it.</div>
+  <div id="pLockBox"></div>
+  <div id="pMain" class="hide">
+    <div class="row" style="align-items:center;margin-bottom:12px">
+      <button class="btn s sm" onclick="pShiftMonth(-1)" aria-label="Previous month">‹</button>
+      <div style="flex:1;text-align:center;font-weight:800" id="pMonthTitle"></div>
+      <button class="btn s sm" onclick="pShiftMonth(1)" aria-label="Next month">›</button>
+    </div>
+    <div class="phero"><div>Remaining Balance</div><div class="amt" id="pRemaining">0.00</div>
+      <div class="pbar"><i id="pSpentBar" style="width:0%"></i></div>
+      <div class="small" style="color:#dff3e8" id="pSpentPct"></div></div>
+    <div class="pgrid">
+      <div class="pcard"><div class="small">Salary Received</div><div class="v" id="pSalary">0.00</div></div>
+      <div class="pcard"><div class="small">Total Spent</div><div class="v" id="pSpent">0.00</div></div>
+      <div class="pcard"><div class="small">To Receive</div><div class="v" id="pReceive">0.00</div></div>
+      <div class="pcard"><div class="small">To Pay (Dues)</div><div class="v" id="pPay">0.00</div></div>
+    </div>
+    <div class="card"><h2>Net Position</h2><div style="font-size:22px;font-weight:800" id="pNet">0.00</div>
+      <div class="small">Remaining Balance + To Receive − To Pay</div></div>
+    <div class="pquick">
+      <button class="btn" onclick="pQuick('salary')">Add Salary</button>
+      <button class="btn" onclick="pQuick('spent')">Add Spent</button>
+      <button class="btn s" onclick="pQuick('receive')">Add To Receive</button>
+      <button class="btn s" onclick="pQuick('pay')">Add To Pay</button>
+    </div>
+    <div class="card" id="pFormCard">
+      <h2 id="pFormTitle">Add Entry</h2>
+      <label for="pType">Type</label>
+      <select id="pType" onchange="pTypeUI()">
+        <option value="salary">Salary Received</option>
+        <option value="spent">Spent</option>
+        <option value="receive">To Receive (lena hai)</option>
+        <option value="pay">To Pay / Dues (dena hai)</option>
+      </select>
+      <div class="row"><div><label for="ppAmt">Amount (<span class="cc">SAR</span>)</label><input type="number" id="ppAmt" inputmode="decimal" min="0" step="0.01"></div>
+      <div><label for="ppDate">Date</label><input type="date" id="ppDate"></div></div>
+      <div id="pCatWrap"><label for="pCat">Category</label><select id="pCat"></select></div>
+      <div id="pPersonWrap" class="hide"><label for="pPerson">Person name</label><input id="pPerson" maxlength="80" placeholder="e.g. Ahmad"></div>
+      <label for="ppNote">Note (optional)</label><input id="ppNote" maxlength="160" placeholder="e.g. mobile load, khana">
+      <div class="ferr" id="pErr"></div>
+      <button class="btn" id="pSaveBtn" onclick="pSaveEntry()">Save Entry</button>
+      <button class="btn s hide" id="pCancelEdit" onclick="pCancelEditFn()">Cancel Edit</button>
+    </div>
+    <div class="card"><h2>Spending by Category</h2><div id="pCats"></div></div>
+    <div class="card"><h2>Recent Entries</h2><div id="pRecent"></div></div>
+    <div class="card"><h2>Monthly Record</h2><div id="pMonths"></div></div>
+    <div class="card"><h2>Statement, Security &amp; Backup</h2>
+      <button class="btn" onclick="pPdf()">Download Personal Statement (PDF)</button>
+      <button class="btn s" onclick="pBackup()">Download My Personal Backup</button>
+      <label for="pRestoreFile" style="margin-top:10px">Restore my personal backup (.json)</label>
+      <input type="file" id="pRestoreFile" accept=".json,application/json" onchange="pRestore(this)">
+      <button class="btn s" onclick="pShowChangePin()">Change PIN</button>
+      <div id="pChangePin" class="hide">
+        <label for="pOldPin">Current PIN</label><input id="pOldPin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+        <label for="pNewPin">New 4-digit PIN</label><input id="pNewPin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+        <label for="pNewPin2">Confirm new PIN</label><input id="pNewPin2" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+        <div class="ferr" id="pPinErr"></div>
+        <button class="btn" onclick="pChangePinFn()">Save New PIN</button>
+      </div>
+      <button class="btn s red" onclick="pLock(true)">Lock Now</button>
+      <div class="small" style="margin-top:8px">Personal data loads only when you open this page. It locks automatically when you leave this page or after 2 minutes of inactivity.</div>
+    </div>
+  </div>
+</section>
+
 <section id="t-backup" class="hide">
   <div class="card"><h2 data-i18n="dataBackup">Data &amp; backup</h2><div class="small" data-i18n="backupNote">Your data is stored online (Firebase). Entries are never permanently erased: “delete” only hides them. You can also download a full backup file.</div>
-    <button class="btn" onclick="backup()" data-i18n="downloadBackup">Download Full Backup</button></div>
+    <button class="btn" onclick="backup()" data-i18n="downloadBackup">Download Full Backup</button>
+    <div class="small" style="margin-top:8px">On iPhone, choose “Save to Files” from the share sheet. If the download does not start, a “Tap here to save” link will appear at the bottom — tap it to save the file.</div>
+    <div id="backupLink"></div></div>
 </section>
 
 <section id="t-help" class="hide">
@@ -618,7 +704,7 @@ section.tabon .card,section.tabon .stats{animation:fadeUp .35s ease both}
     <div class="small" style="margin-top:10px"><a href="privacy.html" data-i18n="privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="terms">Terms of Use</a></div></div>
 </section>
 
-<div class="pw"><div class="powered">Powered by <b>MUBASHER HABIB</b><br><span data-i18n="contactLabel">Contact</span>: <a href="https://wa.me/966554317612" target="_blank" rel="noopener" dir="ltr">+966554317612</a><br><a href="https://www.chill-grill.com" target="_blank" rel="noopener" dir="ltr">www.chill-grill.com</a></div>Mess Ledger · Version 8<br><a href="privacy.html" data-i18n="privacy">Privacy</a> · <a href="terms.html" data-i18n="terms">Terms</a> · <a href="about.html">About</a></div>
+<div class="pw"><div class="powered">Powered by <b>MUBASHER HABIB</b><br><span data-i18n="contactLabel">Contact</span>: <a href="https://wa.me/966554317612" target="_blank" rel="noopener" dir="ltr">+966554317612</a><br><a href="https://www.chill-grill.com" target="_blank" rel="noopener" dir="ltr">www.chill-grill.com</a></div>Mess Ledger · Version 9<br><a href="privacy.html" data-i18n="privacy">Privacy</a> · <a href="terms.html" data-i18n="terms">Terms</a> · <a href="about.html">About</a></div>
 </main>
 </div>
 
@@ -723,12 +809,12 @@ var auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValu
 try{if(db.enablePersistence)db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
 var pendingCred=null,pendingEmail='',ME=null,UD=null,GID=null,G={},ADMIN=false,members=[],exps=[],mdocs={},bills=[],pays=[],users=[],unsubs=[],winUnsubs=[],userUnsub=null,started=false,mode='login',editId=null,curTab='summary',payFor=null,payMode='payment',payMonth=null,mergeFor=null,billEditId=null,ebState={members:[],memberId:''},membersLoaded=false,monthsLoaded=false,autoCloseTried={},winLoaded={expenses:false,bills:false,payments:false},prevSyncSig='',dataStart=null,trendCache=null,trendLoading=false,olderLoading=null,msetQueue=null,msetTimer=null,msetLogQueue=[],msetQueueMonth=null;
 var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-var TITLES={summary:'Summary',add:'Add Expense',statement:'Statement',bills:'Shared Bills',dues:'Dues & Payments',records:'Records',reports:'Reports',members:'Members',requests:'Join Requests',log:'Activity Log',settings:'Settings',backup:'Backup',help:'Help & About'};
+var TITLES={summary:'Summary',add:'Add Expense',statement:'Statement',bills:'Shared Bills',dues:'Dues & Payments',records:'Records',reports:'Reports',members:'Members',personal:'Personal Hisaab',requests:'Join Requests',log:'Activity Log',settings:'Settings',backup:'Backup',help:'Help & About'};
 var ADMIN_TABS={requests:1,log:1,settings:1,backup:1};
 
 var LANG='en';try{var _cl=localStorage.getItem('ml-lang');if(_cl==='ur'||_cl==='en')LANG=_cl}catch(e){}
 var I18N={
-en:{nav_summary:'Summary',nav_add:'Add Expense',nav_statement:'Statement',nav_bills:'Shared Bills',nav_dues:'Dues & Payments',nav_records:'Records',nav_reports:'Reports',nav_members:'Members',nav_requests:'Requests',nav_log:'Activity Log',nav_settings:'Settings',nav_backup:'Backup',nav_help:'Help & About',admin:'Admin',member:'Member',more:'More',signOut:'Sign Out',sharedLedger:'Shared expense ledger',
+en:{nav_summary:'Summary',nav_add:'Add Expense',nav_statement:'Statement',nav_bills:'Shared Bills',nav_dues:'Dues & Payments',nav_records:'Records',nav_reports:'Reports',nav_members:'Members',nav_personal:'Personal Hisaab',nav_requests:'Requests',nav_log:'Activity Log',nav_settings:'Settings',nav_backup:'Backup',nav_help:'Help & About',admin:'Admin',member:'Member',more:'More',signOut:'Sign Out',sharedLedger:'Shared expense ledger',
 liveDateTime:'Live date & time',dailyExpenses:'Daily expenses',myBalance:'My balance',categoryChange:'Category change vs last month',spendingTrend:'Spending trend (6 months)',spendingCategory:'Spending by category',paidByMember:'Paid by member',latestExpenses:'Latest expenses',
 totalExpenses:'Total expenses',ratePerDay:'Rate per day',myTotalDues:'My total dues',myCredit:'My credit',duesClear:'Dues clear',entries:'Entries',toCollect:'To collect',received:'Received',remaining:'Remaining',upToDateDues:'Up-to-date dues',
 addExpense:'Add Expense',date:'Date',time:'Time',amount:'Amount',item:'Item',category:'Category',paidBy:'Paid by',saveExpense:'Save Expense',sendApproval:'Send for Approval',waitingApproval:'Waiting for approval',expensesMonth:'Expenses this month',total:'Total',approve:'Approve',reject:'Reject',edit:'Edit',delete:'Delete',cancel:'Cancel',save:'Save',saveChanges:'Save Changes',add:'Add',clear:'Clear',confirm:'Confirm',refresh:'Refresh',copy:'Copy',
@@ -741,7 +827,7 @@ members:'Members',addMember:'Add member',newMemberNote:'New members start with 0
 homeMsg:'Home screen message',homeMsgNote:'Scrolls on everyone’s Home. Leave empty to hide.',saveMessage:'Save message',currency:'Currency',currencyNote:'Changes the label only. Amounts are not converted.',saveCurrency:'Save currency',group:'Group',groupName:'Group name',saveName:'Save name',joinCode:'Join code',joinCodeNote:'Share this code with roommates. You can set your own code (4–12 letters/numbers).',newCode:'New code',changeJoinCode:'Change join code',shareWhatsApp:'Share on WhatsApp',whatsappDetails:'WhatsApp details',waGreeting:'Assalam-o-Alaikum',waDetailsFor:'Your Mess Ledger details for',waKindly:'Kindly clear your dues at your earliest convenience. Thank you!',waClear:'Your dues are clear — nothing to pay. Thank you!',waAdmin:'Admin',expenseCategories:'Expense categories',commaNote:'Comma separated.',saveCategories:'Save categories',deletedEntries:'Deleted entries (recoverable)',dataBackup:'Data & backup',backupNote:'Your data is stored online (Firebase). Entries are never permanently erased: “delete” only hides them. You can also download a full backup file.',downloadBackup:'Download Full Backup',
 about:'About Mess Ledger',howWorks:'How it works',contactDev:'Contact the developer',contactLabel:'Contact',privacy:'Privacy Policy',terms:'Terms of Use',tagline:'Shared kitchen & household expense manager',signIn:'Sign In',createAccount:'Create Account',fullName:'Full name',email:'Email',password:'Password',showPassword:'Show password',hidePassword:'Hide password',forgotPassword:'Forgot password?',continueGoogle:'Continue with Google',googleNote:'If Google does not open, open this page in Chrome or Safari (not inside WhatsApp).',welcome:'Welcome',enterJoinCode:'Enter join code',askAdminCode:'Ask your group admin for the join code.',requestJoin:'Request to Join',iamAdmin:'I am an admin: create a new group',createGroupNote:'For your own flat / room. You become the group admin.',createGroup:'Create Group',editExpense:'Edit expense',removeMember:'Remove member',mergeRemove:'Merge & Remove',saveDays:'Save Days',allPresent:'Mark all present',savePayment:'Save Payment',present:'Present',absent:'Absent',
 st_Due:'Due',st_Partial:'Partial',st_Overdue:'Overdue',st_Settled:'Settled',st_Receivable:'Receivable',st_PaymentReceived:'Payment Received',st_SettledAdvance:'Settled (Advance)',duesClearMsg:'Dues clear ✓ — nothing to pay.',advanceHeldMsg:'Advance held by admin',noExpenses:'No expenses this month.',noPurchases:'No purchases this month.',pending:'Pending',approved:'Approved',dailyMeal:'Daily Meal',commonExpense:'Common (all)',commonWord:'Common',whoAte:'Who ate? Tick the members',presentAutoNote:'Present on this date are ticked. Untick = did not eat · Tick an absent member = guest ate.',dailyMealHelp:'Daily Meal: split only among ticked members who ate. Example: meat 100, 5 ate = 20 each; absent pay 0 for this meal.',commonHelp:'Common: oil, spices, rice — split by days in month, as before.',approveExpense:'Approve expense',approveSplitNote:'The member only wrote this expense. You (admin) decide: Daily Meal or Common? For Daily Meal, tick who ate — members present on this date are already ticked.',autoDaily:'Auto: Daily Meal — you can change it',autoCommon:'Auto: Common — you can change it',autoDefault:'Auto: Common (default) — you can change it',autoKept:'Auto suggested {auto} — your choice ({choice}) is kept',eatersWord:'Eaters',ateWord:'ate',eachWord:'each',selectEaters:'Tick at least one member who ate.',membersTicked:'members ticked',dailyMealLine:'Daily meal',commonMessLine:'Common mess',pendAlertTxt:'Expenses waiting for your approval — tap to review',duesCollected:'Dues collected',monthReport:'Month report card',guideSub:'3 quick steps to use Mess Ledger',gotIt:'Got it',myExpensesMonth:'My expenses this month',myApprovedTotal:'My approved total',searchItem:'Search item…',highestDay:'Highest day',topPurchaser:'Top purchaser',guideAdmin1:'Mark present/absent daily on the calendar (Statement).',guideAdmin2:'Approve member expenses — choose Daily Meal or Common and tick who ate.',guideAdmin3:'Settle dues or add advance from Dues; send WhatsApp details.',guideMem1:'Add your expense — it goes to admin for approval.',guideMem2:'See only your own balance and your own expenses.',guideMem3:'Download/share the monthly statement PDF from Statement.',freePlanTips:'Free plan — data kam, website tez',showGuide:'Show 3-step guide',makeAdmin:'Make Admin',removeAdmin:'Remove Admin',ownerAdmin:'Admin Manager',adminOnlyOwnerNote:'Only the Admin Manager can make or remove admins. The Admin Manager can never be removed.',makeAdminQ:'Make this member an admin?',makeAdminMsg:'They will be able to run the full hisaab like an admin. Only you (the owner) can remove them from admin later.',removeAdminQ:'Remove admin rights?',removeAdminMsg:'They will become a normal member again. Their hisaab and records stay the same.'},
-ur:{nav_summary:'خلاصہ',nav_add:'خرچ شامل کریں',nav_statement:'حساب کتاب',nav_bills:'مشترکہ بل',nav_dues:'واجبات اور ادائیگیاں',nav_records:'ریکارڈ',nav_reports:'رپورٹس',nav_members:'ممبر',nav_requests:'درخواستیں',nav_log:'سرگرمی کا ریکارڈ',nav_settings:'ترتیبات',nav_backup:'بیک اپ',nav_help:'مدد اور تعارف',admin:'ایڈمن',member:'ممبر',more:'مزید',signOut:'سائن آؤٹ',sharedLedger:'مشترکہ خرچ کا حساب',
+ur:{nav_summary:'خلاصہ',nav_add:'خرچ شامل کریں',nav_statement:'حساب کتاب',nav_bills:'مشترکہ بل',nav_dues:'واجبات اور ادائیگیاں',nav_records:'ریکارڈ',nav_reports:'رپورٹس',nav_members:'ممبر',nav_personal:'ذاتی حساب',nav_requests:'درخواستیں',nav_log:'سرگرمی کا ریکارڈ',nav_settings:'ترتیبات',nav_backup:'بیک اپ',nav_help:'مدد اور تعارف',admin:'ایڈمن',member:'ممبر',more:'مزید',signOut:'سائن آؤٹ',sharedLedger:'مشترکہ خرچ کا حساب',
 liveDateTime:'موجودہ تاریخ اور وقت',dailyExpenses:'روزانہ خرچ',myBalance:'میرا بیلنس',categoryChange:'پچھلے مہینے سے زمرے کی تبدیلی',spendingTrend:'خرچ کا رجحان (6 مہینے)',spendingCategory:'زمرے کے حساب سے خرچ',paidByMember:'کس نے ادا کیا',latestExpenses:'تازہ خرچ',
 totalExpenses:'کل خرچ',ratePerDay:'فی دن شرح',myTotalDues:'میرے کل واجبات',myCredit:'میرا کریڈٹ',duesClear:'واجبات صاف',entries:'اندراج',toCollect:'وصول کرنا ہے',received:'وصول شدہ',remaining:'باقی',upToDateDues:'تازہ واجبات',
 addExpense:'خرچ شامل کریں',date:'تاریخ',time:'وقت',amount:'رقم',item:'چیز',category:'زمرہ',paidBy:'ادا کرنے والا',saveExpense:'خرچ محفوظ کریں',sendApproval:'منظوری کے لیے بھیجیں',waitingApproval:'منظوری کا انتظار',expensesMonth:'اس مہینے کے خرچ',total:'کل',approve:'منظور کریں',reject:'مسترد کریں',edit:'تبدیل کریں',delete:'حذف کریں',cancel:'منسوخ کریں',save:'محفوظ کریں',saveChanges:'تبدیلیاں محفوظ کریں',add:'شامل کریں',clear:'صاف کریں',confirm:'تصدیق کریں',refresh:'تازہ کریں',copy:'کاپی کریں',
@@ -790,8 +876,8 @@ function myMid(){return UD&&UD.memberId||''}
 function gref(){return db.collection('groups').doc(GID)}
 function col(n){return gref().collection(n)}
 function logA(action,detail){if(!GID||!ME)return;col('log').add({ts:Date.now(),uid:ME.uid,user:String((UD&&UD.name)||ME.email||'').slice(0,120),action:String(action||'').slice(0,80),detail:String(detail||'').slice(0,300)}).catch(function(){})}
-document.querySelectorAll('.foot').forEach(function(e){e.innerHTML='<div class="powered">Powered by <b>MUBASHER HABIB</b><br><span data-i18n="contactLabel">Contact</span>: <a href="https://wa.me/966554317612" target="_blank" rel="noopener" dir="ltr">+966554317612</a><br><a href="https://www.chill-grill.com" target="_blank" rel="noopener" dir="ltr">www.chill-grill.com</a></div>Mess Ledger · Version 8<br><a href="privacy.html" data-i18n="privacy">Privacy</a> · <a href="terms.html" data-i18n="terms">Terms</a> · <a href="about.html">About</a>'});
-function dl(name,text,type){var b=new Blob([text],{type:type||'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)}
+document.querySelectorAll('.foot').forEach(function(e){e.innerHTML='<div class="powered">Powered by <b>MUBASHER HABIB</b><br><span data-i18n="contactLabel">Contact</span>: <a href="https://wa.me/966554317612" target="_blank" rel="noopener" dir="ltr">+966554317612</a><br><a href="https://www.chill-grill.com" target="_blank" rel="noopener" dir="ltr">www.chill-grill.com</a></div>Mess Ledger · Version 9<br><a href="privacy.html" data-i18n="privacy">Privacy</a> · <a href="terms.html" data-i18n="terms">Terms</a> · <a href="about.html">About</a>'});
+function dl(name,text,type){saveFileBlob(new Blob([text],{type:type||'text/csv'}),name)}
 function csvCell(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 
 /* ---------- AUTH ---------- */
@@ -828,7 +914,7 @@ function googleLogin(){$('aErr').textContent='';var done=setBusy('googleBtn','Op
   else authErr(e)}).then(done,done)}
 function forgot(){var e=$('aEmail').value.trim();if(!e){$('aErr').textContent='Enter your email first, then tap “Forgot password?”.';return}
  auth.sendPasswordResetEmail(e).then(function(){$('aErr').textContent='';toast('Password reset link sent to your email')}).catch(authErr)}
-function stopAll(){var bn=$('bottomNav'),qa=$('quickAdd');if(bn)bn.classList.add('hide');if(qa)qa.classList.add('hide');unsubs.forEach(function(f){try{f()}catch(e){}});winUnsubs.forEach(function(f){try{f()}catch(e){}});unsubs=[];winUnsubs=[];started=false;members=[];exps=[];mdocs={};bills=[];pays=[];users=[];G={};GID=null;membersLoaded=false;monthsLoaded=false;winLoaded={expenses:false,bills:false,payments:false};prevSyncSig='';dataStart=null;trendCache=null;trendLoading=false;olderLoading=null;if(msetTimer)clearTimeout(msetTimer);msetTimer=null;msetQueue=null;msetLogQueue=[];msetQueueMonth=null}
+function stopAll(){pLock(false);pSettings=null;pLoadedFor=null;var bn=$('bottomNav'),qa=$('quickAdd');if(bn)bn.classList.add('hide');if(qa)qa.classList.add('hide');unsubs.forEach(function(f){try{f()}catch(e){}});winUnsubs.forEach(function(f){try{f()}catch(e){}});unsubs=[];winUnsubs=[];started=false;members=[];exps=[];mdocs={};bills=[];pays=[];users=[];G={};GID=null;membersLoaded=false;monthsLoaded=false;winLoaded={expenses:false,bills:false,payments:false};prevSyncSig='';dataStart=null;trendCache=null;trendLoading=false;olderLoading=null;if(msetTimer)clearTimeout(msetTimer);msetTimer=null;msetQueue=null;msetLogQueue=[];msetQueueMonth=null}
 
 auth.onAuthStateChanged(function(u){
  if(userUnsub){userUnsub();userUnsub=null}
@@ -927,12 +1013,12 @@ function joinGroup(){var c=$('gCode').value.trim().toUpperCase();$('obErr').text
 
 /* ---------- NAV ---------- */
 function toggleSide(f){var o=f===undefined?!$('side').classList.contains('open'):f;$('side').classList.toggle('open',o);$('scrim').classList.toggle('hide',!o)}
-function tab(tb){if(ADMIN_TABS[tb]&&!ADMIN)return;curTab=tb;
+function tab(tb){if(ADMIN_TABS[tb]&&!ADMIN)return;if(curTab==='personal'&&tb!=='personal')pLock(false);curTab=tb;
  Object.keys(TITLES).forEach(function(x){$('t-'+x).classList.toggle('hide',x!==tb)});
  document.querySelectorAll('.sitem[data-t]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===tb)});
  document.querySelectorAll('.bottomnav button[data-b]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-b')===tb)});
  Object.keys(TITLES).forEach(function(x){$('t-'+x).classList.toggle('tabon',x===tb)});
- $('pgTitle').textContent=t('nav_'+tb);toggleSide(false);if(tb==='log')loadLog();if(tb==='records'||tb==='reports')loadOlder(mshift(currentMonth(),-5));if(tb==='add'){$('dDate').value=today();if($('dTime'))$('dTime').value=nowTime();dSplit='common';dEaters=null;dAutoManual=false}refresh();window.scrollTo(0,0)}
+ $('pgTitle').textContent=t('nav_'+tb);toggleSide(false);if(tb==='log')loadLog();if(tb==='personal')pOpen();if(tb==='backup')loadOlder('2000-01');if(tb==='records'||tb==='reports')loadOlder(mshift(currentMonth(),-5));if(tb==='add'){$('dDate').value=today();if($('dTime'))$('dTime').value=nowTime();dSplit='common';dEaters=null;dAutoManual=false}refresh();window.scrollTo(0,0)}
 function shiftM(d){flushMsetQueue();cur=mshift(cur,d);ensureWindow(cur);refresh()}
 function refresh(){if(!started)return;maybeSyncPrevAuto();
  document.querySelectorAll('.mlabel').forEach(function(e){e.textContent=mtitle(cur)});
@@ -950,6 +1036,7 @@ function refresh(){if(!started)return;maybeSyncPrevAuto();
  if(t==='dues')renderDues();
  if(t==='records')renderRec();
  if(t==='members')renderMembers();
+ if(t==='personal'&&pUnlocked)renderPersonal();
  if(ADMIN){if(t==='requests')renderRequests();if(t==='settings')renderSettings();
   var p=users.filter(function(u){return u.status==='pending'}).length;$('pendDot').textContent=p;$('pendDot').classList.toggle('hide',!p)}
 }
@@ -1819,8 +1906,26 @@ function shareCode(){var t='Join our group "'+(G.name||'')+'" on Mess Ledger.\nO
 function restoreExp(id){if(!ADMIN)return;col('expenses').doc(id).update({deleted:false}).then(function(){logA('Expense restored','');toast('Restored ✓')}).catch(fail)}
 function loadLog(){if(!ADMIN)return;$('logList').innerHTML='<div class="small">Loading…</div>';
  col('log').orderBy('ts','desc').limit(50).get().then(function(q){$('logList').innerHTML=q.docs.length?q.docs.map(function(d){var x=d.data(),t=new Date(x.ts);return'<div class="it"><div class="n"><div>'+esc(x.action)+'</div><div class="m">'+esc(x.detail||'')+'</div><div class="m">'+esc(x.user)+' · '+t.toLocaleDateString()+' '+t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</div></div></div>'}).join(''):'<div class="small">No activity yet.</div>'}).catch(fail)}
-function backup(){toast('Loading full backup…');loadOlder('2000-01').then(function(){backupNow()})}
-function backupNow(){var blob=new Blob([JSON.stringify({group:G,members:members,expenses:exps,bills:bills,payments:pays,months:mdocs,exportedAt:new Date().toISOString()},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mess_ledger_backup_'+today()+'.json';a.click()}
+function backup(){if(dataStart&&dataStart<='2000-01'){backupNow();return}toast('Loading full backup…');loadOlder('2000-01').then(function(){if(dataStart&&dataStart<='2000-01'){backupNow()}else{toast('Backup data could not load fully. Check internet and try again.')}}).catch(function(){toast('Backup could not load. Check internet and try again.')})}
+function backupNow(){try{var blob=new Blob([JSON.stringify({group:G,members:members,expenses:exps,bills:bills,payments:pays,months:mdocs,exportedAt:new Date().toISOString()},null,1)],{type:'application/json'});saveFileBlob(blob,'mess_ledger_backup_'+today()+'.json','Mess Ledger Full Backup')}catch(e){console.error(e);toast('Backup file could not be created. Please try again.')}}
+/* Mobile-safe file save: iPhone Safari par a.download fail hota hai, is liye
+   pehle share sheet (Save to Files), warna tap-to-save link dikhao. */
+function saveFileBlob(blob,filename,title){
+ var file=null;try{file=new File([blob],filename,{type:blob.type||'application/octet-stream'})}catch(e){}
+ if(file&&navigator.canShare&&navigator.share){var can=false;try{can=navigator.canShare({files:[file]})}catch(e){}
+  if(can){navigator.share({files:[file],title:title||filename}).then(function(){toast('File ready ✓ Choose Save to Files to keep it.')}).catch(function(e){if(e&&e.name==='AbortError'){toast('Save cancelled. Tap Download again to save the file.');return}showSaveLink(blob,filename)});return}}
+ var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);
+ try{a.click()}catch(e){}
+ showSaveLink(blob,filename,url);setTimeout(function(){a.remove()},1000)}
+function showSaveLink(blob,filename,url){
+ url=url||URL.createObjectURL(blob);
+ var old=$('saveLinkBar');if(old)old.remove();
+ var bar=document.createElement('div');bar.id='saveLinkBar';
+ bar.innerHTML='File tayyar hai: <a href="'+url+'" download="'+esc(filename)+'" target="_blank" rel="noopener">Tap here to save '+esc(filename)+'</a> <button type="button" style="float:right;background:none;border:0;color:#fff;font-size:16px" aria-label="Close">✕</button>';
+ document.body.appendChild(bar);
+ bar.querySelector('button').onclick=function(){bar.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000)};
+ setTimeout(function(){if(bar.parentNode)bar.remove();URL.revokeObjectURL(url)},300000);
+ toast('Agar download shuru na ho to neeche wale link par tap karke file save karein.')}
 
 /* ---------- CSV ---------- */
 function stmtCsv(){var c=compute(cur),h=['Member','Days','Mess','Rent','Electricity','Water','Wi-Fi','Other','Previous','Total','Bought','Net','Received','Advance','Advance Balance','Up-to-date dues','Status','Daily Meal','Common Mess'];
@@ -1873,7 +1978,7 @@ function sharePdfDoc(doc,filename,title,text){
   return}
  downloadPdfBlob(blob,filename);openWhatsAppText(text);
  toast('PDF downloaded. Attach it in WhatsApp to share.')}
-function downloadPdfBlob(blob,filename){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)}
+function downloadPdfBlob(blob,filename){saveFileBlob(blob,filename,'Mess Ledger PDF')}
 function openWhatsAppText(text){window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
 function monthShareText(m){var c=compute(m);return (G.name||'Mess Ledger')+' — Monthly Statement '+mtitleEn(m)+'\nTotal mess: '+n2(c.mess)+' '+cc()+'\nTo collect: '+n2(c.toCollect)+' '+cc()+'\nReceived: '+n2(c.received)+' '+cc()+'\nRemaining: '+n2(c.remaining)+' '+cc()+(c.due?'\nPayment due date: '+c.due:'')}
 function shareMonthPdf(m){loadPdfLibs().then(function(){monthPdfNow(m,'share')}).catch(function(){toast('PDF library could not load. Check internet.')})}
@@ -1964,6 +2069,249 @@ function loadPdfLibs(){if(window.jspdf&&window.jspdf.jsPDF&&document.querySelect
   .then(function(){var m=document.createElement('meta');m.setAttribute('data-autotable','1');document.head.appendChild(m)})
   .catch(function(e){pdfLoading=null;throw e});
  return pdfLoading}
+
+/* ===== Personal Hisaab (private per user; Admin bhi nahi dekh sakta) =====
+   Data: personal/{uid} (PIN hash + security question) aur
+   personal/{uid}/entries/{id}. Firestore rules sirf owner uid ko ijazat
+   deti hain. Data sirf page khulne par load hota hai. */
+var P_CATS=['Food','Mobile Load/Recharge','Transport','Shopping','Sent Home','Bills','Health','Other'];
+var P_TYPES={salary:'Salary Received',spent:'Spent',receive:'To Receive',pay:'To Pay (Dues)'};
+var P_QUESTIONS=['What is your date of birth?','What is your mother\'s name?','What was your first school?','What is your favourite city?','Write your own question'];
+var pSettings=null,pEntries=[],pUnlocked=false,pLoadedFor=null,pMonth=today().slice(0,7),pEditId=null,pFails=0,pLockUntil=0,pIdleTimer=null,pLoading=false;
+function pRef(){return db.collection('personal').doc(ME.uid)}
+function pNormAns(a){return String(a||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function pSalt(){var a=new Uint8Array(16);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256)});return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function pHash(text,salt){
+ if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+text)).then(function(buf){
+   return Array.from(new Uint8Array(buf)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+ /* Purana browser fallback (SHA-256 na ho to): phir bhi plain kabhi save nahi. */
+ var h1=0x811c9dc5,h2=0x01000193,str=salt+'|'+text;
+ for(var r=0;r<1000;r++)for(var i=0;i<str.length;i++){h1=Math.imul(h1^str.charCodeAt(i),0x01000193);h2=Math.imul(h2+str.charCodeAt(i)+r,0x85ebca6b)}
+ return Promise.resolve('fb'+(h1>>>0).toString(16)+(h2>>>0).toString(16))}
+function pTotals(entries,month){
+ var t={salary:0,spent:0,receive:0,pay:0,cats:{}};
+ P_CATS.forEach(function(c){t.cats[c]=0});
+ entries.forEach(function(e){if(e.month!==month)return;var a=+e.amount||0;
+  if(e.type==='salary')t.salary+=a;else if(e.type==='spent'){t.spent+=a;var c=P_CATS.indexOf(e.category)>=0?e.category:'Other';t.cats[c]+=a}
+  else if(e.type==='receive')t.receive+=a;else if(e.type==='pay')t.pay+=a});
+ t.remaining=t.salary-t.spent;t.net=t.remaining+t.receive-t.pay;
+ t.spentPct=t.salary>0?Math.min(100,Math.round(t.spent/t.salary*100)):0;
+ return t}
+function pValidEntry(e){
+ return e&&P_TYPES.hasOwnProperty(e.type)&&isFinite(+e.amount)&&+e.amount>0&&+e.amount<10000000
+  &&/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&/^\d{4}-(0[1-9]|1[0-2])$/.test(e.month||'')
+  &&String(e.category||'').length<=60&&String(e.note||'').length<=160&&String(e.person||'').length<=80}
+function pOpen(){
+ if(!ME||pLoading)return;pArmIdle();
+ if(pLoadedFor===ME.uid&&pSettings!==null){renderPersonalLock();if(pUnlocked)renderPersonal();return}
+ pLoading=true;$('pLockBox').innerHTML='<div class="card"><div class="small">Loading your private Personal Hisaab…</div></div>';$('pMain').classList.add('hide');
+ pRef().get().then(function(snap){pLoading=false;pLoadedFor=ME.uid;pSettings=snap.exists?snap.data():false;renderPersonalLock()})
+ .catch(function(e){pLoading=false;console.error(e);$('pLockBox').innerHTML='<div class="card"><div class="ferr">Personal Hisaab could not load. '+(e&&e.code==='permission-denied'?'Please make sure the latest Firestore rules are published, then try again.':'Check your internet connection and open this page again.')+'</div></div>'})}
+function renderPersonalLock(){
+ var box=$('pLockBox');if(!box)return;
+ if(pUnlocked){box.innerHTML='';$('pMain').classList.remove('hide');return}
+ $('pMain').classList.add('hide');
+ if(!pSettings){
+  box.innerHTML='<div class="card"><h2>Set Your Personal PIN</h2><div class="small" style="margin-bottom:8px">Pehli dafa 4-digit PIN banayein. Ye PIN sirf aap ke Personal Hisaab ke liye hai.</div>'
+  +'<label for="pSetPin">4-digit PIN</label><input id="pSetPin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">'
+  +'<label for="pSetPin2">Confirm PIN</label><input id="pSetPin2" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">'
+  +'<label for="pQ">Security question (PIN bhool jayein to reset ke liye)</label><select id="pQ" onchange="pQChanged()">'
+  +P_QUESTIONS.map(function(q,i){return '<option value="'+i+'">'+esc(q)+'</option>'}).join('')+'</select>'
+  +'<div id="pOwnQWrap" class="hide"><label for="pOwnQ">Your question</label><input id="pOwnQ" maxlength="120"></div>'
+  +'<label for="pAns">Answer</label><input id="pAns" maxlength="120" autocomplete="off">'
+  +'<div class="ferr" id="pLockErr"></div><button class="btn" onclick="pSetupPin()">Save PIN &amp; Open</button></div>';return}
+ box.innerHTML='<div class="card"><h2>Enter Your PIN</h2><div class="small" style="margin-bottom:8px">Apna 4-digit PIN likhein. Sirf aap apna Personal Hisaab dekh sakte hain.</div>'
+ +'<input id="pPinIn" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit PIN">'
+ +'<div class="ferr" id="pLockErr"></div><button class="btn" onclick="pUnlock()">Open Personal Hisaab</button>'
+ +'<button class="btn s" onclick="pShowForgot()">Forgot PIN?</button><div id="pForgot"></div></div>'}
+function pQChanged(){$('pOwnQWrap').classList.toggle('hide',$('pQ').value!=='4')}
+function pSetupPin(){
+ var pin=$('pSetPin').value,pin2=$('pSetPin2').value,ans=pNormAns($('pAns').value);
+ var q=$('pQ').value==='4'?$('pOwnQ').value.trim():P_QUESTIONS[+$('pQ').value];
+ if(!/^\d{4}$/.test(pin)){$('pLockErr').textContent='PIN must be exactly 4 digits.';return}
+ if(pin!==pin2){$('pLockErr').textContent='PIN and Confirm PIN do not match.';return}
+ if(!q){$('pLockErr').textContent='Please write your security question.';return}
+ if(ans.length<2){$('pLockErr').textContent='Please write the answer to your security question.';return}
+ var salt=pSalt();
+ Promise.all([pHash(pin,salt),pHash(ans,salt)]).then(function(h){
+  var doc={pinHash:h[0],ansHash:h[1],salt:salt,question:q.slice(0,120),createdAt:Date.now(),updatedAt:Date.now()};
+  return pRef().set(doc).then(function(){pSettings=doc;pUnlocked=true;pFails=0;return pLoadEntries()})})
+ .then(function(){renderPersonalLock();renderPersonal();toast('Personal Hisaab ready ✓')})
+ .catch(function(e){console.error(e);$('pLockErr').textContent='Could not save PIN. Check internet and try again.'})}
+function pUnlock(){
+ var now=Date.now();
+ if(now<pLockUntil){$('pLockErr').textContent='Too many wrong PINs. Wait '+Math.ceil((pLockUntil-now)/1000)+' seconds.';return}
+ var pin=$('pPinIn').value;
+ if(!/^\d{4}$/.test(pin)){$('pLockErr').textContent='PIN must be exactly 4 digits.';return}
+ pHash(pin,pSettings.salt).then(function(h){
+  if(h!==pSettings.pinHash){pFails++;if(pFails>=5){pLockUntil=Date.now()+60000;pFails=0;$('pLockErr').textContent='5 wrong PINs. Locked for 60 seconds.'}else $('pLockErr').textContent='Wrong PIN. Try again.';return}
+  pFails=0;pUnlocked=true;return pLoadEntries().then(function(){renderPersonalLock();renderPersonal()})})
+ .catch(function(e){console.error(e);toast('Could not open. Check internet and try again.')})}
+function pShowForgot(){
+ $('pForgot').innerHTML='<div style="margin-top:12px"><b>'+esc(pSettings.question||'Security question')+'</b>'
+ +'<label for="pFAns">Answer</label><input id="pFAns" maxlength="120" autocomplete="off">'
+ +'<label for="pFPin">New 4-digit PIN</label><input id="pFPin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">'
+ +'<label for="pFPin2">Confirm new PIN</label><input id="pFPin2" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">'
+ +'<div class="ferr" id="pFErr"></div><button class="btn" onclick="pResetPin()">Reset PIN</button></div>'}
+function pResetPin(){
+ var ans=pNormAns($('pFAns').value),pin=$('pFPin').value,pin2=$('pFPin2').value;
+ if(!/^\d{4}$/.test(pin)){$('pFErr').textContent='New PIN must be exactly 4 digits.';return}
+ if(pin!==pin2){$('pFErr').textContent='New PIN and Confirm PIN do not match.';return}
+ pHash(ans,pSettings.salt).then(function(h){
+  if(h!==pSettings.ansHash){$('pFErr').textContent='Wrong answer. PIN was not reset.';return}
+  return pHash(pin,pSettings.salt).then(function(ph){
+   return pRef().update({pinHash:ph,updatedAt:Date.now()}).then(function(){
+    pSettings.pinHash=ph;pFails=0;pLockUntil=0;toast('PIN reset ✓ Ab naya PIN likh kar kholein.');renderPersonalLock()})})})
+ .catch(function(e){console.error(e);$('pFErr').textContent='Could not reset PIN. Check internet and try again.'})}
+function pLoadEntries(){
+ return pRef().collection('entries').get().then(function(q){
+  pEntries=q.docs.map(function(d){return Object.assign({id:d.id},d.data())})
+   .sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0)})})}
+function pLock(announce){
+ if(pIdleTimer){clearTimeout(pIdleTimer);pIdleTimer=null}
+ if(!pUnlocked)return;pUnlocked=false;pEntries=[];pEditId=null;
+ var m=$('pMain');if(m)m.classList.add('hide');
+ if(curTab==='personal')renderPersonalLock();
+ if(announce)toast('Personal Hisaab locked 🔒')}
+function pArmIdle(){
+ if(pIdleTimer)clearTimeout(pIdleTimer);
+ pIdleTimer=setTimeout(function(){pLock(false);if(curTab==='personal')toast('2 minutes ho gaye, Personal Hisaab lock ho gaya 🔒')},120000)}
+['click','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){if(curTab==='personal'&&pUnlocked)pArmIdle()},{passive:true})});
+document.addEventListener('visibilitychange',function(){if(document.hidden)pLock(false)});
+function pShiftMonth(d){pMonth=mshift(pMonth,d);renderPersonal()}
+function pQuick(type){$('pType').value=type;pTypeUI();$('ppAmt').focus();$('pFormCard').scrollIntoView({behavior:'smooth',block:'start'})}
+function pTypeUI(){
+ var t=$('pType').value;
+ $('pCatWrap').classList.toggle('hide',t!=='spent');
+ $('pPersonWrap').classList.toggle('hide',!(t==='receive'||t==='pay'))}
+function pEntryRow(e){
+ var sign=e.type==='spent'||e.type==='pay'?'−':'+';
+ var sub=[P_TYPES[e.type]||e.type,e.category||'',e.person||'',e.note||''].filter(Boolean).join(' · ');
+ return '<div class="it"><div class="n"><div>'+esc(sub)+'</div><div class="m">'+esc(e.date)+'</div></div>'
+ +'<div style="text-align:right"><b>'+sign+n2(e.amount)+' '+cc()+'</b><div>'
+ +'<button class="btn s sm" onclick="pEditEntry(\''+e.id+'\')">Edit</button> '
+ +'<button class="btn s sm red" onclick="pDeleteEntry(\''+e.id+'\')">Delete</button></div></div></div>'}
+function renderPersonal(){
+ if(!pUnlocked)return;
+ var catSel=$('pCat');
+ if(catSel&&!catSel.options.length)catSel.innerHTML=P_CATS.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
+ if(!$('ppDate').value)$('ppDate').value=today();
+ pTypeUI();
+ var t=pTotals(pEntries,pMonth);
+ $('pMonthTitle').textContent=mtitle(pMonth);
+ $('pRemaining').textContent=n2(t.remaining)+' '+cc();
+ $('pSpentBar').style.width=t.spentPct+'%';
+ $('pSpentPct').textContent=t.salary>0?('Salary ka '+t.spentPct+'% kharch ho gaya'):'Is mahine salary abhi nahi likhi';
+ $('pSalary').textContent=n2(t.salary)+' '+cc();$('pSpent').textContent=n2(t.spent)+' '+cc();
+ $('pReceive').textContent=n2(t.receive)+' '+cc();$('pPay').textContent=n2(t.pay)+' '+cc();
+ $('pNet').textContent=n2(t.net)+' '+cc();
+ var maxCat=Math.max.apply(null,P_CATS.map(function(c){return t.cats[c]}).concat([1]));
+ $('pCats').innerHTML=P_CATS.map(function(c){
+  return '<div class="pcat"><div style="width:38%">'+esc(c)+'</div><div class="bar"><i style="width:'+Math.round(t.cats[c]/maxCat*100)+'%"></i></div><b>'+n2(t.cats[c])+'</b></div>'}).join('');
+ var mine=pEntries.filter(function(e){return e.month===pMonth});
+ $('pRecent').innerHTML=mine.length?mine.slice(0,10).map(pEntryRow).join(''):'<div class="small">Is mahine abhi koi entry nahi. Upar Quick Add se pehli entry likhein.</div>';
+ var months={};months[currentMonth()]=1;pEntries.forEach(function(e){months[e.month]=1});
+ $('pMonths').innerHTML=Object.keys(months).sort().reverse().map(function(m){
+  var mt=pTotals(pEntries,m);
+  return '<div class="it"><div class="n"><div><b>'+esc(mtitle(m))+'</b></div><div class="m">Salary '+n2(mt.salary)+' · Spent '+n2(mt.spent)+' · Remaining '+n2(mt.remaining)+'</div></div>'
+  +'<button class="btn s sm" onclick="pMonth=\''+m+'\';renderPersonal()">Open</button></div>'}).join('')}
+function pSaveEntry(){
+ if(!pUnlocked)return;
+ var type=$('pType').value,amt=parseFloat($('ppAmt').value),date=$('ppDate').value||today();
+ var e={type:type,amount:Math.round(amt*100)/100,date:date,month:date.slice(0,7),
+  category:type==='spent'?$('pCat').value:(type==='salary'?'Salary':''),
+  person:(type==='receive'||type==='pay')?$('pPerson').value.trim().slice(0,80):'',
+  note:$('ppNote').value.trim().slice(0,160),updatedAt:Date.now()};
+ if(!pValidEntry(e)){$('pErr').textContent='Sahi amount aur date likhein. Amount 0 se zyada ho.';return}
+ if((type==='receive'||type==='pay')&&!e.person){$('pErr').textContent='Person ka naam likhein (kis se lena / kis ko dena hai).';return}
+ $('pErr').textContent='';
+ var done=setBusy('pSaveBtn','Saving…');if(!done)return;
+ var job;
+ if(pEditId){job=pRef().collection('entries').doc(pEditId).update(e)}
+ else{e.createdAt=Date.now();job=pRef().collection('entries').add(e)}
+ job.then(function(){return pLoadEntries()}).then(function(){
+  pMonth=e.month;pCancelEditFn();renderPersonal();toast('Entry saved ✓')})
+ .catch(function(err){console.error(err);$('pErr').textContent='Entry save nahi hui. Check internet and try again.'})
+ .then(done,done)}
+function pEditEntry(id){
+ var e=pEntries.find(function(x){return x.id===id});if(!e)return;
+ pEditId=id;$('pFormTitle').textContent='Edit Entry';$('pType').value=e.type;$('ppAmt').value=e.amount;
+ $('ppDate').value=e.date;if(e.category&&P_CATS.indexOf(e.category)>=0)$('pCat').value=e.category;
+ $('pPerson').value=e.person||'';$('ppNote').value=e.note||'';pTypeUI();
+ $('pCancelEdit').classList.remove('hide');$('pFormCard').scrollIntoView({behavior:'smooth',block:'start'})}
+function pCancelEditFn(){
+ pEditId=null;$('pFormTitle').textContent='Add Entry';$('ppAmt').value='';$('pPerson').value='';$('ppNote').value='';
+ $('pCancelEdit').classList.add('hide')}
+function pDeleteEntry(id){
+ confirmAction('Delete this entry?','Ye personal entry delete ho jayegi.','Delete',true).then(function(ok){
+  if(!ok)return;
+  pRef().collection('entries').doc(id).delete().then(pLoadEntries).then(function(){renderPersonal();toast('Entry deleted')})
+  .catch(function(e){console.error(e);toast('Delete nahi hua. Check internet and try again.')})})}
+function pShowChangePin(){$('pChangePin').classList.toggle('hide')}
+function pChangePinFn(){
+ var oldPin=$('pOldPin').value,np=$('pNewPin').value,np2=$('pNewPin2').value;
+ if(!/^\d{4}$/.test(np)){$('pPinErr').textContent='New PIN must be exactly 4 digits.';return}
+ if(np!==np2){$('pPinErr').textContent='New PIN and Confirm PIN do not match.';return}
+ pHash(oldPin,pSettings.salt).then(function(h){
+  if(h!==pSettings.pinHash){$('pPinErr').textContent='Current PIN is wrong.';return}
+  return pHash(np,pSettings.salt).then(function(ph){
+   return pRef().update({pinHash:ph,updatedAt:Date.now()}).then(function(){
+    pSettings.pinHash=ph;$('pOldPin').value='';$('pNewPin').value='';$('pNewPin2').value='';
+    $('pChangePin').classList.add('hide');toast('PIN changed ✓')})})})
+ .catch(function(e){console.error(e);$('pPinErr').textContent='PIN change nahi hua. Check internet and try again.'})}
+function pBackup(){
+ if(!pUnlocked)return;
+ try{var data={app:'Mess Ledger Personal Hisaab',version:1,ownerUid:ME.uid,exportedAt:new Date().toISOString(),
+  entries:pEntries.map(function(e){return{type:e.type,amount:+e.amount,date:e.date,month:e.month,category:e.category||'',person:e.person||'',note:e.note||'',createdAt:e.createdAt||0}})};
+  saveFileBlob(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),'my_personal_hisaab_backup_'+today()+'.json','My Personal Hisaab Backup')}
+ catch(e){console.error(e);toast('Personal backup file could not be created. Please try again.')}}
+function pRestore(input){
+ var f=input.files&&input.files[0];input.value='';if(!f||!pUnlocked)return;
+ f.text().then(function(txt){
+  var data;try{data=JSON.parse(txt)}catch(e){toast('Ye file sahi backup nahi hai. Restore nahi hua.');return}
+  if(!data||data.app!=='Mess Ledger Personal Hisaab'||!Array.isArray(data.entries)){toast('Ye Personal Hisaab backup file nahi hai. Restore nahi hua.');return}
+  if(data.ownerUid!==ME.uid){toast('Ye kisi aur member ki backup file hai. Restore nahi hua.');return}
+  var clean=[];
+  for(var i=0;i<data.entries.length;i++){var e=data.entries[i];
+   var c={type:e.type,amount:Math.round((+e.amount)*100)/100,date:e.date,month:String(e.date||'').slice(0,7),
+    category:String(e.category||'').slice(0,60),person:String(e.person||'').slice(0,80),
+    note:String(e.note||'').slice(0,160),createdAt:+e.createdAt||Date.now(),updatedAt:Date.now()};
+   if(!pValidEntry(c)){toast('Backup file mein ghalat entry hai. Restore nahi hua.');return}
+   clean.push(c)}
+  confirmAction('Restore personal backup?','Aap ki mojooda personal entries is backup ('+clean.length+' entries) se badal jayengi.','Restore',true).then(function(ok){
+   if(!ok)return;
+   var colRef=pRef().collection('entries');
+   colRef.get().then(function(q){
+    var ops=q.docs.map(function(d){return{del:d.ref}}).concat(clean.map(function(c){return{add:c}}));
+    var chain=Promise.resolve();
+    for(var s=0;s<ops.length;s+=400){(function(chunk){
+     chain=chain.then(function(){var b=db.batch();chunk.forEach(function(o){if(o.del)b.delete(o.del);else b.set(colRef.doc(),o.add)});return b.commit()})})(ops.slice(s,s+400))}
+    return chain}).then(pLoadEntries).then(function(){renderPersonal();toast('Personal backup restore ho gaya ✓')})
+   .catch(function(e){console.error(e);toast('Restore nahi hua. Check internet and try again.')})})})
+ .catch(function(){toast('File parhi nahi ja saki. Dobara try karein.')})}
+function pPdf(){
+ if(!pUnlocked)return;
+ loadPdfLibs().then(function(){
+  var t=pTotals(pEntries,pMonth);
+  var doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  pdfHead(doc,'My Personal Hisaab - '+mtitleEn(pMonth),'Private statement — only for you');
+  var rows=[['Salary Received',n2(t.salary)],['Total Spent',n2(t.spent)],['Remaining Balance',n2(t.remaining)],
+   ['To Receive',n2(t.receive)],['To Pay (Dues)',n2(t.pay)],['Net Position',n2(t.net)]];
+  doc.autoTable(tblOpts(doc,{startY:44,head:[['Summary','Amount ('+cc()+')']],body:rows,styles:{fontSize:10,cellPadding:2.6},columnStyles:{1:{halign:'right'}}}));
+  var y=doc.lastAutoTable.finalY+8;
+  var catRows=P_CATS.filter(function(c){return t.cats[c]>0}).map(function(c){return[c,n2(t.cats[c])]});
+  if(catRows.length){doc.setFontSize(11);doc.text('Spending by Category',14,y);
+   doc.autoTable(tblOpts(doc,{startY:y+3,head:[['Category','Amount ('+cc()+')']],body:catRows,styles:{fontSize:9,cellPadding:2},columnStyles:{1:{halign:'right'}}}));
+   y=doc.lastAutoTable.finalY+8}
+  var mine=pEntries.filter(function(e){return e.month===pMonth});
+  doc.setFontSize(11);doc.text('Entries',14,y);
+  var erows=mine.length?mine.map(function(e){return[e.date,P_TYPES[e.type]||e.type,[e.category,e.person,e.note].filter(Boolean).join(' · '),n2(e.amount)]}):[['','No entries this month','','']];
+  doc.autoTable(tblOpts(doc,{startY:y+3,head:[['Date','Type','Detail','Amount ('+cc()+')']],body:erows,styles:{fontSize:9,cellPadding:2},columnStyles:{3:{halign:'right'}}}));
+  stampPdfFooters(doc);
+  saveFileBlob(doc.output('blob'),'My_Personal_Hisaab_'+pMonth+'.pdf','My Personal Hisaab Statement')})
+ .catch(function(){toast('PDF library could not load. Check internet.')})}
+
 /* Service worker sirf tez/offline load ke liye hai (https par); koi install UI nahi. */
 if(location.protocol==='https:'&&'serviceWorker' in navigator){
  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
